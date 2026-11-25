@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "evaluated_models": 240,
+  "row_predictions": 31680,
+  "full_reference_records_verified": 60,
+  "nested_subsets_verified": true,
+  "fixed_validation_verified": true,
+  "protocol_sha256": "1ff9d3ba7f5904d6fe88a196f45fb0943c60f0fc4084346201ff262352042081"
+}

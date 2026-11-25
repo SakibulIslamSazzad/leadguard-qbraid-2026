@@ -39,3 +39,9 @@ Read `RESULTS.md` and `baseline_protocol.json` before running experiments. Basel
 For macOS/Linux, use `python3.12 -m venv .venv` and `.venv/bin/python` in place of the Windows interpreter path; compiled package versions may require a platform-specific lock. No qBraid credentials or paid quantum jobs are needed.
 
 Use separate Git branches for experiments. Agree on the split-membership hash and feature pipeline before comparing quantum and classical models. Test labels have now been evaluated by the baseline run: future model development must remain validation-driven, and any later test comparison should be described as exploratory unless independently confirmed.
+
+## Low-data learning curves
+
+Read `LEARNING_CURVES.md`. To reproduce these curves, first reproduce the baseline in a fresh project copy (the ignored full-data fitted model files must exist). Then run `run_learning_curves.py` and `summarize_learning_curves.py`. Exclude any prior `results/learning-curves/` when creating the reproduction copy. The protocol uses shared nested 64/128/256/full training subsets and fixed additional validation labels. Existing baseline results are preserved.
+
+The repository's `.gitattributes` preserves exact file bytes so Windows line-ending conversion does not invalidate scientific source and results checksums.

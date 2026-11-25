@@ -7,7 +7,8 @@ root = Path(__file__).resolve().parent
 output = root / "deliverables"
 output.mkdir(exist_ok=True)
 names = [".gitignore", "README.md", "RESULTS.md", "TEAM_SETUP.md", "requirements.txt", "requirements-lock.txt", "environment-check.json", "baseline_protocol.json", "fetch_benchmark.py", "audit_dataset.py", "run_baselines.py", "summarize_results.py", "smoke_check.py", "build_handoff.py", "vendor/tdc_scaffold.py", "vendor/TDC-LICENSE.txt"]
-for path in sorted((root / "results").iterdir()):
+names.extend([".gitattributes", "learning_curve_protocol.json", "run_learning_curves.py", "summarize_learning_curves.py", "LEARNING_CURVES.md"])
+for path in sorted((root / "results").rglob("*")):
     if path.is_file() and path.suffix in [".json", ".csv", ".png", ".pdf"]:
         names.append(path.relative_to(root).as_posix())
 archive = output / "leadguard-team-source.zip"

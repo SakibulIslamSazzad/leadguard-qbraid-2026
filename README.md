@@ -6,6 +6,8 @@ Private team repository: https://github.com/SakibulIslamSazzad/leadguard-qbraid-
 
 The initial audit and six classical baseline families are documented in [RESULTS.md](RESULTS.md). See [TEAM_SETUP.md](TEAM_SETUP.md) to share the prepared source bundle through a private GitHub repository and reproduce the environment.
 
+The 64/128/256/full training-size experiment is documented in [LEARNING_CURVES.md](LEARNING_CURVES.md), with saved protocol and aggregate results under `results/learning-curves/`.
+
 ## Challenge requirements reviewed November 25, 2026
 
 Official source: https://account.qbraid.com/hackathons/2026/quantum-applications

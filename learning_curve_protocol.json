@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "regimes": [
+    "official",
+    "parent_clean"
+  ],
+  "models": [
+    "morgan_logistic",
+    "morgan_random_forest",
+    "morgan_rbf_svm",
+    "morgan_tanimoto_svm",
+    "pca4_rbf_svm",
+    "pca8_rbf_svm"
+  ],
+  "fingerprint": {
+    "kind": "Morgan bit",
+    "radius": 2,
+    "bits": 2048,
+    "include_chirality": false
+  },
+  "C_grid": [
+    0.1,
+    1,
+    10
+  ],
+  "forest_min_samples_leaf_grid": [
+    1,
+    2,
+    4
+  ],
+  "forest_trees": 300,
+  "class_weight": "balanced",
+  "selection_metric": "validation AUROC; first candidate wins exact ties",
+  "svm_gamma": "scale",
+  "compression": "training-only randomized PCA then StandardScaler, inside every fit including calibration folds",
+  "calibration": "sigmoid; 3-fold StratifiedGroupKFold grouped by raw nonchiral Murcko scaffold, training only; ensemble=False",
+  "threshold": "highest validation threshold achieving sensitivity >= 0.90 after calibration",
+  "test_policy": "Original test set already inspected in earlier baseline study. Freeze all new low-data choices before additional test predictions. Results are exploratory, not a new independent holdout.",
+  "parent_clean_policy": "Remove validation rows sharing neutral nonstereo fragment-parent identity with test; remove within-validation parent label conflicts then deduplicate parent. Remove training rows sharing parent identity with remaining validation or test; remove within-training parent label conflicts then deduplicate parent. Never use test labels to clean training. This audit-informed sensitivity analysis is not the official leaderboard protocol.",
+  "bootstrap": "1000 paired test-scaffold cluster resamples of mean per-seed AUROC, shared across budgets and models; report paired changes versus each model's full-data reference. Conditional on fitted models and this test set.",
+  "training_budgets": [
+    64,
+    128,
+    256,
+    "full"
+  ],
+  "subset_seed_offset": 20261125,
+  "subset_policy": "For each regime/seed, independently shuffle training indices within each class using numpy default_rng(offset+seed). For n training rows, take floor(n*positive_fraction) positives and the remainder negatives from these fixed class orders. Sort selected frame indices before fitting. This yields nested approximately class-stratified subsets shared by all models.",
+  "validation_policy": "Keep each regime/seed's validation rows fixed across budgets. Validation labels are additional to the reported training budget. Calibration folds use only each training subset.",
+  "full_reference": "Reuse all 60 original frozen full-data fitted models and choices without refitting or retuning. Verify original source, protocol, choices, and model artifacts' protocol hashes."
+}

@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-25T21:59:24.812028+00:00",
+  "protocol_sha256": "1ff9d3ba7f5904d6fe88a196f45fb0943c60f0fc4084346201ff262352042081",
+  "model_count": 240,
+  "choices_sha256": "ad194cf3faef6764866d7e7be15a659105f2a754bbb4903e0477eed7b48fad55",
+  "statement": "New low-data choices frozen before additional test predictions; full-data models reused from previous evaluated baseline. Same test set: exploratory results.",
+  "source_hashes": {
+    "run_learning_curves.py": "b349938ef94715bbaee8ae48ba482ad2611d3be172098a27b194ceb9336e029f",
+    "audit_dataset.py": "f97d8eb38546494b1c1e2e82c2ae141acdf046ca86d1c5d084c2946082ca24a3",
+    "requirements-lock.txt": "db039cdaf5929c8bdbdbe175b2871b1a27dac8c68f3feb1b591ef0ca28196640"
+  },
+  "subset_membership_sha256": "dd26b88b6419023585e242428673562070b83b5b93896b095ad0d024f8ceb109",
+  "baseline_choices_sha256": "df52d6188d5ee54a375e193fc8ec99e9c880c0cf64914e75dce06868bd768bb3",
+  "new_model_count": 180
+}
