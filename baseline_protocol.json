@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "seeds": [1, 2, 3, 4, 5],
+  "regimes": ["official", "parent_clean"],
+  "models": ["morgan_logistic", "morgan_random_forest", "morgan_rbf_svm", "morgan_tanimoto_svm", "pca4_rbf_svm", "pca8_rbf_svm"],
+  "fingerprint": {"kind": "Morgan bit", "radius": 2, "bits": 2048, "include_chirality": false},
+  "C_grid": [0.1, 1.0, 10.0],
+  "forest_min_samples_leaf_grid": [1, 2, 4],
+  "forest_trees": 300,
+  "class_weight": "balanced",
+  "selection_metric": "validation AUROC; first candidate wins exact ties",
+  "svm_gamma": "scale",
+  "compression": "training-only randomized PCA then StandardScaler, inside every fit including calibration folds",
+  "calibration": "sigmoid; 3-fold StratifiedGroupKFold grouped by raw nonchiral Murcko scaffold, training only; ensemble=False",
+  "threshold": "highest validation threshold achieving sensitivity >= 0.90 after calibration",
+  "test_policy": "all model choices saved before any test predictions or performance; same untouched 132 official test rows in both regimes",
+  "parent_clean_policy": "Remove validation rows sharing neutral nonstereo fragment-parent identity with test; remove within-validation parent label conflicts then deduplicate parent. Remove training rows sharing parent identity with remaining validation or test; remove within-training parent label conflicts then deduplicate parent. Never use test labels to clean training. This audit-informed sensitivity analysis is not the official leaderboard protocol.",
+  "bootstrap": "1000 paired test-scaffold cluster resamples of mean per-seed AUROC, same sampled rows for all models; conditional on fitted models and this test set"
+}

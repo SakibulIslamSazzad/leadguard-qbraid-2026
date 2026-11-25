@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-25T21:19:25.022245+00:00",
+  "protocol_sha256": "9abbbb966deb64a13dc3bd29753a061bc5c3b41f2606a3c1303fce854d280662",
+  "model_count": 60,
+  "choices_sha256": "df52d6188d5ee54a375e193fc8ec99e9c880c0cf64914e75dce06868bd768bb3",
+  "statement": "All model choices and thresholds frozen before test predictions and metrics",
+  "source_hashes": {
+    "run_baselines.py": "862f2eafd6a7a3c4bdc8af38c89c4229f5ccaeabd21049d95fa881e3bd18059a",
+    "audit_dataset.py": "f97d8eb38546494b1c1e2e82c2ae141acdf046ca86d1c5d084c2946082ca24a3",
+    "requirements-lock.txt": "db039cdaf5929c8bdbdbe175b2871b1a27dac8c68f3feb1b591ef0ca28196640"
+  }
+}

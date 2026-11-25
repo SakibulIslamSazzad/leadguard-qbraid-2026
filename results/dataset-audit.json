@@ -1,0 +1,196 @@
+{
+  "total_rows": 655,
+  "webpage_expected_rows": 648,
+  "missing_labels": 0,
+  "invalid_smiles": 0,
+  "partitions": {
+    "train_val": {
+      "rows": 523,
+      "positive": 354,
+      "negative": 169,
+      "positive_fraction": 0.6768642447418738,
+      "unique_scaffolds": 324,
+      "acyclic_rows": 18,
+      "multifragment_rows": 10,
+      "charged_rows": 224,
+      "molecular_weight_min_max": [
+        94.11699999999999,
+        838.0659999999999
+      ]
+    },
+    "test": {
+      "rows": 132,
+      "positive": 97,
+      "negative": 35,
+      "positive_fraction": 0.7348484848484849,
+      "unique_scaffolds": 69,
+      "acyclic_rows": 0,
+      "multifragment_rows": 2,
+      "charged_rows": 49,
+      "molecular_weight_min_max": [
+        173.25900000000001,
+        1111.930999999999
+      ]
+    }
+  },
+  "duplicates": {
+    "Drug": {
+      "duplicate_groups": 7,
+      "extra_rows": 7,
+      "conflicting_label_groups": 3,
+      "cross_partition_groups": 0
+    },
+    "canonical_isomeric": {
+      "duplicate_groups": 7,
+      "extra_rows": 7,
+      "conflicting_label_groups": 3,
+      "cross_partition_groups": 0
+    },
+    "canonical_no_stereo": {
+      "duplicate_groups": 49,
+      "extra_rows": 49,
+      "conflicting_label_groups": 7,
+      "cross_partition_groups": 0
+    },
+    "neutral_parent": {
+      "duplicate_groups": 85,
+      "extra_rows": 87,
+      "conflicting_label_groups": 14,
+      "cross_partition_groups": 6
+    },
+    "scaffold": {
+      "duplicate_groups": 87,
+      "extra_rows": 262,
+      "conflicting_label_groups": 25,
+      "cross_partition_groups": 0
+    }
+  },
+  "split_audits": [
+    {
+      "seed": 1,
+      "train_rows": 457,
+      "valid_rows": 66,
+      "train_positive": 304,
+      "valid_positive": 50,
+      "train_valid_canonical_isomeric_overlap": 0,
+      "train_valid_neutral_parent_overlap": 4,
+      "train_valid_scaffold_overlap": 0,
+      "train_test_canonical_isomeric_overlap": 0,
+      "train_test_neutral_parent_overlap": 4,
+      "train_test_scaffold_overlap": 0,
+      "valid_test_canonical_isomeric_overlap": 0,
+      "valid_test_neutral_parent_overlap": 2,
+      "valid_test_scaffold_overlap": 0
+    },
+    {
+      "seed": 2,
+      "train_rows": 457,
+      "valid_rows": 66,
+      "train_positive": 307,
+      "valid_positive": 47,
+      "train_valid_canonical_isomeric_overlap": 0,
+      "train_valid_neutral_parent_overlap": 3,
+      "train_valid_scaffold_overlap": 0,
+      "train_test_canonical_isomeric_overlap": 0,
+      "train_test_neutral_parent_overlap": 6,
+      "train_test_scaffold_overlap": 0,
+      "valid_test_canonical_isomeric_overlap": 0,
+      "valid_test_neutral_parent_overlap": 0,
+      "valid_test_scaffold_overlap": 0
+    },
+    {
+      "seed": 3,
+      "train_rows": 457,
+      "valid_rows": 66,
+      "train_positive": 311,
+      "valid_positive": 43,
+      "train_valid_canonical_isomeric_overlap": 0,
+      "train_valid_neutral_parent_overlap": 3,
+      "train_valid_scaffold_overlap": 0,
+      "train_test_canonical_isomeric_overlap": 0,
+      "train_test_neutral_parent_overlap": 4,
+      "train_test_scaffold_overlap": 0,
+      "valid_test_canonical_isomeric_overlap": 0,
+      "valid_test_neutral_parent_overlap": 2,
+      "valid_test_scaffold_overlap": 0
+    },
+    {
+      "seed": 4,
+      "train_rows": 457,
+      "valid_rows": 66,
+      "train_positive": 305,
+      "valid_positive": 49,
+      "train_valid_canonical_isomeric_overlap": 0,
+      "train_valid_neutral_parent_overlap": 5,
+      "train_valid_scaffold_overlap": 0,
+      "train_test_canonical_isomeric_overlap": 0,
+      "train_test_neutral_parent_overlap": 6,
+      "train_test_scaffold_overlap": 0,
+      "valid_test_canonical_isomeric_overlap": 0,
+      "valid_test_neutral_parent_overlap": 0,
+      "valid_test_scaffold_overlap": 0
+    },
+    {
+      "seed": 5,
+      "train_rows": 457,
+      "valid_rows": 66,
+      "train_positive": 315,
+      "valid_positive": 39,
+      "train_valid_canonical_isomeric_overlap": 0,
+      "train_valid_neutral_parent_overlap": 0,
+      "train_valid_scaffold_overlap": 0,
+      "train_test_canonical_isomeric_overlap": 0,
+      "train_test_neutral_parent_overlap": 5,
+      "train_test_scaffold_overlap": 0,
+      "valid_test_canonical_isomeric_overlap": 0,
+      "valid_test_neutral_parent_overlap": 1,
+      "valid_test_scaffold_overlap": 0
+    }
+  ],
+  "warnings": [
+    "Official benchmark archive has 655 rows versus 648 advertised on the task page; preserve official files and disclose discrepancy.",
+    "Seed 1: train/valid overlap under neutral_parent (4 groups).",
+    "Seed 1: train/test overlap under neutral_parent (4 groups).",
+    "Seed 1: valid/test overlap under neutral_parent (2 groups).",
+    "Seed 2: train/valid overlap under neutral_parent (3 groups).",
+    "Seed 2: train/test overlap under neutral_parent (6 groups).",
+    "Seed 3: train/valid overlap under neutral_parent (3 groups).",
+    "Seed 3: train/test overlap under neutral_parent (4 groups).",
+    "Seed 3: valid/test overlap under neutral_parent (2 groups).",
+    "Seed 4: train/valid overlap under neutral_parent (5 groups).",
+    "Seed 4: train/test overlap under neutral_parent (6 groups).",
+    "Seed 5: train/test overlap under neutral_parent (5 groups).",
+    "Seed 5: valid/test overlap under neutral_parent (1 groups).",
+    "Duplicates under canonical_isomeric; official partitions preserved; inspect local duplicate CSV.",
+    "Duplicates under neutral_parent; official partitions preserved; inspect local duplicate CSV.",
+    "Data license is ambiguous on the task page; raw data is kept local."
+  ],
+  "test_nearest_trainval_similarity": {
+    "min": 0.13513513513513514,
+    "median": 0.5,
+    "max": 0.8571428571428571,
+    "fraction_at_least_0.8": 0.022727272727272728
+  },
+  "cleaning_policy": "No rows removed or structures standardized for training; canonical and neutral-parent forms are audit keys only. Official file membership is preserved.",
+  "provenance": {
+    "retrieved_utc": "2026-11-25T21:13:28.408282+00:00",
+    "dataset": "TDC ADMET Group / hERG (not hERG Central or hERG Karim)",
+    "url": "https://dataverse.harvard.edu/api/access/datafile/4426004",
+    "archive_sha256": "bd0005246cb6f1672333c28ad202112a8bf071ab65d847848715030308faf1f1",
+    "files_sha256": {
+      "test.csv": "14277bd932dce885e2f7a8d706effb455816f983e05b230f4f1c9590eb6c4248",
+      "train_val.csv": "22fc4c4b6079f72b392cf2ae675d99c6927a6351377ee50c4f9f98c586a3f206"
+    },
+    "loader_source": "PyTDC 1.1.15 source distribution, benchmark2id['admet_group']=4426004",
+    "loader_archive_sha256": "cd6164859af7b9b6f60e0c6d6e50679eacaffd09cfdea1acfc8bb7360e8e2205",
+    "splitter_sha256": "6843933d8ab11a0c016777ce1b404ac0574f90948a77dd14b99a20575993a832",
+    "split_protocol": "TDC default scaffold split of train_val, fractions [0.875,0.125,0], seeds 1..5; official test CSV preserved",
+    "labels": "1 = hERG blocker; 0 = non-blocker, per TDC task page",
+    "data_license": "TDC task page says 'Not Specified' beside a CC BY 4.0 link; underlying dataset reuse terms unresolved. Data remains local and ignored by git.",
+    "sources": [
+      "https://tdcommons.ai/benchmark/overview/",
+      "https://tdcommons.ai/single_pred_tasks/tox/"
+    ]
+  },
+  "split_membership_sha256": "04bce7a9eec6a0e558f82ced77acaf9b01ed22ae39eebc4a6b2c752dc0aed783"
+}

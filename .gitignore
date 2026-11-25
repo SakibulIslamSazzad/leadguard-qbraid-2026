@@ -1,0 +1,7 @@
+.venv/
+data/
+__pycache__/
+.env
+*.key
+vendor/pytdc-*/
+vendor/*.tar.gz

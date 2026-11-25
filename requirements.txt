@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+scikit-learn
+rdkit
+qiskit
+qbraid>=0.11
+matplotlib
+tqdm
