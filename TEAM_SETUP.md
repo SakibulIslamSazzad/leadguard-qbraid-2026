@@ -51,3 +51,7 @@ The repository's `.gitattributes` preserves exact file bytes so Windows line-end
 Read `QUANTUM_RESULTS.md` and `quantum_kernel_protocol.json`. After reproducing the low-data fitted artifacts, run `run_quantum_kernels.py`, `summarize_quantum_results.py`, and `plot_quantum_results.py` in a copy without existing quantum results. Circuits are simulated locally; no credentials or paid jobs are required. Keep test-driven circuit tuning out of model development.
 
 All figures use Times New Roman. Install that font through an authorized system source on your machine; font files are not included. `plot_learning_curves.py` regenerates the RGB learning-curve figure, and `summarize_results.py` renders the initial baseline figure. PNG, PDF and SVG exports are included. The quantum plot script requires Times New Roman explicitly rather than silently substituting another font.
+
+## Validation-only feature study
+
+Read `FEATURE_VALIDATION.md` and `feature_validation_protocol.json`. Run `run_feature_validation.py`, `summarize_feature_validation.py`, and `plot_feature_validation.py` in a copy without existing feature-study outputs. This study requires only the official development file, saved training/validation membership and non-outcome provenance metadata, not earlier fitted models or test files. It uses nested scaffold CV for regularization selection, then freezes classical feature selection before fixed quantum-map validation. No test evaluation is authorized by these scripts.

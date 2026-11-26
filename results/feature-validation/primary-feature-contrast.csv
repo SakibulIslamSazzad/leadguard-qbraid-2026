@@ -1,0 +1,5 @@
+regime,budget,contrast,validation_auroc_delta,conditional_cluster_ci_low,conditional_cluster_ci_high,valid_bootstrap_resamples,validation_scaffold_pool
+official,64,chem8_angle_rbf_minus_pca8_angle_rbf,0.1879711643855757,0.08305947571581414,0.2821965613347537,1000,158
+official,128,chem8_angle_rbf_minus_pca8_angle_rbf,0.15650326959672634,0.07350167518347861,0.2361356848341685,1000,158
+parent_clean,64,chem8_angle_rbf_minus_pca8_angle_rbf,0.12250894380147448,0.03018650524307061,0.21340404453821799,1000,155
+parent_clean,128,chem8_angle_rbf_minus_pca8_angle_rbf,0.13021616499612276,0.03431753851946523,0.21119692331893025,1000,155

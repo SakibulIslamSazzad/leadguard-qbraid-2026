@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "classical_models": 200,
+  "quantum_models": 80,
+  "validation_prediction_rows": 17108,
+  "inner_candidates": 840,
+  "qiskit_checks": 640,
+  "kernel_blocks": 320,
+  "independent_pairwise_auc_checks": 40,
+  "selected_representation": "chem8",
+  "new_test_data_access": false,
+  "qpu_calls": 0
+}

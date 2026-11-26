@@ -18,7 +18,9 @@ for path in sorted((root / "results").rglob("*.svg")):
     assert "Times New Roman" in content
     assert "DejaVu" not in content
     checks.append({"file": path.relative_to(root).as_posix(), "font_family": "Times New Roman"})
-assert len(checks) == 10, "Expected five PDF and five SVG figures"
-report = {"status": "passed", "figures_checked": 10, "checks": checks}
+pdf_count = len(list((root / "results").rglob("*.pdf")))
+svg_count = len(list((root / "results").rglob("*.svg")))
+assert pdf_count >= 5 and svg_count == pdf_count, "Expected paired PDF/SVG figure exports"
+report = {"status": "passed", "figures_checked": len(checks), "checks": checks}
 (root / "results/figure-font-check.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 print(json.dumps(report, indent=2))

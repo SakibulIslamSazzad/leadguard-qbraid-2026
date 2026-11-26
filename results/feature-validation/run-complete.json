@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-26T16:58:15.823641+00:00",
+  "seconds": 82.80133950000163,
+  "classical_models": 200,
+  "quantum_models": 80,
+  "selected_representation": "chem8",
+  "qiskit_checks": 640,
+  "quantum_kernel_blocks": 320,
+  "test_data_access": false,
+  "qpu_calls": 0,
+  "inputs": [
+    "data/herg/train_val.csv",
+    "data/learning-curve-membership.csv",
+    "results/learning-curves/learning-curve-freeze.json",
+    "feature_validation_protocol.json",
+    "requirements-lock.txt",
+    "run_feature_validation.py"
+  ]
+}

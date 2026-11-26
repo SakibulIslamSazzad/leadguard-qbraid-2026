@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-26T16:57:46.923605+00:00",
+  "selected_representation": "chem8",
+  "selection_basis": "Mean classical angle-RBF outer validation AUROC over 20 settings; inner-only C selection",
+  "protocol_sha256": "6f16bab3e379f3dd78212753c3a694cf3fb53aaf90db865e859dc630a3806d88",
+  "source_sha256": "c034af1e406b3bcfc4fd88f6a6ea15532be7ceeb25419603f5ec8fb845dab0ad",
+  "membership_sha256": "dd26b88b6419023585e242428673562070b83b5b93896b095ad0d024f8ceb109",
+  "trainval_sha256": "22fc4c4b6079f72b392cf2ae675d99c6927a6351377ee50c4f9f98c586a3f206",
+  "classical_choices_sha256": "93b56bf84e3f8c982f5a449c639f0f7901c468e878909dcb244d0451f6e25a16",
+  "test_data_access": false,
+  "classical_model_count": 200,
+  "requirements_sha256": "db039cdaf5929c8bdbdbe175b2871b1a27dac8c68f3feb1b591ef0ca28196640"
+}

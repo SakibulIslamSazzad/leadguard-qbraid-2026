@@ -12,6 +12,8 @@ The first exact-simulation 4/8-qubit kernel comparison at 64 and 128 training ex
 
 Figures use **Times New Roman**, a red/green/blue palette and vector PDF/SVG exports. See [FIGURE_STYLE.md](FIGURE_STYLE.md).
 
+A subsequent **validation-only feature study** selected eight chemical descriptors (chem8), improving mean development AUROC to 0.816 versus 0.667 for PCA-8. No new test data was accessed. The fixed quantum maps still show no consistent improvement over the matched chem8 RBF. See [FEATURE_VALIDATION.md](FEATURE_VALIDATION.md); these are selection-stage development results requiring independent confirmation.
+
 ## Challenge requirements reviewed November 25, 2026
 
 Official source: https://account.qbraid.com/hackathons/2026/quantum-applications

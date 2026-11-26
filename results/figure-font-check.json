@@ -1,12 +1,26 @@
 {
   "status": "passed",
-  "figures_checked": 10,
+  "figures_checked": 14,
   "checks": [
     {
       "file": "results/classical-baselines.pdf",
       "embedded_fonts": [
         "CJHEFR+TimesNewRomanPS-BoldMT",
         "EBFLER+TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "file": "results/feature-validation/feature-comparison.pdf",
+      "embedded_fonts": [
+        "FHFVXI+TimesNewRomanPS-BoldMT",
+        "FXRCBB+TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "file": "results/feature-validation/selected-feature-quantum.pdf",
+      "embedded_fonts": [
+        "CSTWPS+TimesNewRomanPS-BoldMT",
+        "PKSOIK+TimesNewRomanPSMT"
       ]
     },
     {
@@ -41,6 +55,14 @@
     },
     {
       "file": "results/classical-baselines.svg",
+      "font_family": "Times New Roman"
+    },
+    {
+      "file": "results/feature-validation/feature-comparison.svg",
+      "font_family": "Times New Roman"
+    },
+    {
+      "file": "results/feature-validation/selected-feature-quantum.svg",
       "font_family": "Times New Roman"
     },
     {
