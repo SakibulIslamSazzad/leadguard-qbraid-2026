@@ -1,0 +1,15 @@
+{
+  "completed_utc": "2026-11-26T17:21:42.369243+00:00",
+  "output_sha256": {
+    "data/external-validation/features.csv": "e4bcd523bbe570c6de700d4dcd9e18c3a22edf364ae104c79003453fc869ad7e",
+    "data/external-validation/quarantine/labels.csv": "c8620edbf223130513931a6119b9ee3f29a4aa6e99d8d55bb4612ef5041b7cff",
+    "data/external-validation/overlap-audit.csv": "e6dfa12902a789bba66f9e9eb7df556db7adc62cb0bbd2fc0ef99760e6b4a3cf",
+    "data/external-validation/raw/validation_set.csv": "637587843b0fdde01e8754fa2242da0df642a3b92f7ccb5f2d192c97e1ed4ed3",
+    "data/external-validation/raw/download-manifest.json": "af9ee51de7fcd37834af8d08f9f83874b138e5229a83d20e2356d3ce1d79a749",
+    "results/external-validation/protocol-and-model-freeze.json": "1b6ebc5b0b66a6247d4bd97825d8aa1d117401f166a9b9172ef76c350e68f492",
+    "results/external-validation/frozen-model-choices.csv": "3b6eece3ba2eb565ad34f82031722370f86d2a1d6b40d9d6a061e3edd1424239",
+    "results/external-validation/preparation-audit.json": "1ee9bfcc70462832964ab53f2319367680626616710a2789296d0b702130ed29"
+  },
+  "external_predictions_computed": false,
+  "evaluation_released": false
+}

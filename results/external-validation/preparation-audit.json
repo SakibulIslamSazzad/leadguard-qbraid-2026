@@ -1,0 +1,71 @@
+{
+  "status": "prepared_not_evaluated",
+  "source": {
+    "repository": "https://github.com/ncats/herg-ml",
+    "commit": "183a1ac54a43253375fc35e0f5cc7fce02eceb55",
+    "path": "data/train_valid/validation_set.csv",
+    "paper": "https://doi.org/10.1021/acs.jcim.0c00884",
+    "expected_rows": 839,
+    "choice_reason": "Author-designated prospective in-house thallium-flux validation set, selected without LeadGuard external predictions. Prospective refers to the original study, not new measurements for this project."
+  },
+  "source_files": [
+    {
+      "url": "https://raw.githubusercontent.com/ncats/herg-ml/183a1ac54a43253375fc35e0f5cc7fce02eceb55/data/train_valid/validation_set.csv",
+      "file": "validation_set.csv",
+      "sha256": "637587843b0fdde01e8754fa2242da0df642a3b92f7ccb5f2d192c97e1ed4ed3",
+      "bytes": 60214
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ncats/herg-ml/183a1ac54a43253375fc35e0f5cc7fce02eceb55/README.md",
+      "file": "SOURCE_README.md",
+      "sha256": "c10bb855521d68f147ca8b2d4e76385be01a7183344590c5fb28ec3f336b7d5a",
+      "bytes": 3611
+    }
+  ],
+  "seen_rows": 655,
+  "external_rows": 839,
+  "exact_seen_rows": 5,
+  "parent_seen_rows": 22,
+  "seen_tautomer_status_counts": {
+    "Completed": 652,
+    "MaxTransformsReached": 3
+  },
+  "external_tautomer_status_counts": {
+    "Completed": 819,
+    "MaxTransformsReached": 19,
+    "MaxTautomersReached": 1
+  },
+  "normalization_limit": "500 transforms / 1000 tautomers; external incomplete cases excluded. Seen incomplete cases remain in both base-parent and enumerated-parent exclusion sets; exhaustive tautomer equivalence is not guaranteed.",
+  "external_conflicting_parent_groups": 0,
+  "exclusions_sequential": {
+    "eligible": 796,
+    "seen_parent": 22,
+    "incomplete_tautomer_enumeration": 20,
+    "duplicate_external_parent": 1
+  },
+  "cohorts": {
+    "primary": {
+      "rows": 754,
+      "positive": 37,
+      "negative": 717,
+      "scaffolds": 704,
+      "exploratory_small_class": false
+    },
+    "secondary": {
+      "rows": 796,
+      "positive": 43,
+      "negative": 753,
+      "scaffolds": 722,
+      "exploratory_small_class": false
+    }
+  },
+  "integrity_checks": {
+    "parent_disjoint": true,
+    "primary_scaffold_disjoint": true,
+    "unique_retained_parents": true,
+    "features_without_labels": true,
+    "no_model_inference": true
+  },
+  "endpoint_gate": "BLOCKED pending primary-methods threshold/curve-rule verification; preparation is complete, scoring is not released",
+  "redistribution": "Raw data stays local; no explicit license file found in inspected source tree"
+}

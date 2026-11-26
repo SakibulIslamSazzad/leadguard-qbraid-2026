@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "status": "preparation_only_no_external_predictions",
+  "source": {
+    "repository": "https://github.com/ncats/herg-ml",
+    "commit": "183a1ac54a43253375fc35e0f5cc7fce02eceb55",
+    "path": "data/train_valid/validation_set.csv",
+    "paper": "https://doi.org/10.1021/acs.jcim.0c00884",
+    "expected_rows": 839,
+    "choice_reason": "Author-designated prospective in-house thallium-flux validation set, selected without LeadGuard external predictions. Prospective refers to the original study, not new measurements for this project."
+  },
+  "endpoint": {
+    "label_column": "activity",
+    "positive": 1,
+    "negative": 0,
+    "policy": "Preserve published binary labels, without deriving or changing a concentration cutoff. This is transfer to a thallium-flux assay; equivalence to the heterogeneous TDC hERG endpoint is not established.",
+    "release_gate": "Before scoring, verify original assay activity rule, cutoff, ambiguous-curve handling, and label direction from primary methods; record exact evidence for both NCATS and TDC. Do not silently assume a common 10 uM threshold."
+  },
+  "cohorts": {
+    "seen_universe": "All 655 original TDC rows, including 132 previously inspected test rows; structures only for overlap, no original test outcomes loaded.",
+    "normalization": "RDKit FragmentParent, Uncharger, remove stereochemistry, canonical tautomer (max 500 transforms / 1000 tautomers). Exclude overlap in either pre-tautomer base-parent or canonical-tautomer identities. Reject external incomplete enumerations; report incomplete seen enumerations and do not claim exhaustive tautomer equivalence. Normalization is for identity exclusion only; model descriptors retain original supplied SMILES.",
+    "duplicate_policy": "Reject all external parent groups with conflicting binary labels; keep first source row per remaining normalized parent. Invalid structures or labels are excluded with reasons.",
+    "primary": "Parent-disjoint AND normalized nonchiral Murcko scaffold-disjoint from all 655 seen rows. Empty scaffolds count as a shared scaffold; exclude from primary even if absent in seen data.",
+    "secondary": "All eligible parent-disjoint molecules, including shared scaffolds; contains the primary cohort and is not an independent replication.",
+    "no_adaptive_selection": "Do not alter cohort definitions based on class counts, similarity, or scores. Fewer than 20 molecules of either class makes the cohort exploratory; do not swap primary and secondary."
+  },
+  "models": {
+    "representation": "chem8",
+    "descriptor_order": ["MolWt", "MolLogP", "TPSA", "FormalCharge", "NumHDonors", "NumHAcceptors", "NumRotatableBonds", "NumAromaticRings"],
+    "compare": ["chem8_standardized_rbf", "chem8_angle_rbf", "chem8_quantum_product", "chem8_quantum_entangled"],
+    "primary_setting": {"regime": "parent_clean", "budget": 128, "seeds": [1, 2, 3, 4, 5]},
+    "secondary_settings": "All other frozen official/parent_clean, 64/128, seeds 1..5 settings; no selection of a favorable seed.",
+    "training": "Use original saved training memberships only; do not add validation rows, original test rows, external rows, or NCATS training data. Reuse classical fits; reconstruct quantum fits using frozen C and unchanged feature-study implementation, with training-kernel checks.",
+    "hyperparameters": "C copied from completed development study; StandardScaler fitted only to each saved training subset. RBF gamma=1/(8 * training mapped-feature variance). Angle mapping arctan(z). Exact 8-qubit product/entangled feature maps unchanged from run_feature_validation.py. No external scaling, tuning, feature selection, calibration, or thresholds.",
+    "hardware": "Exact local simulation, no hardware or quantum speedup claim"
+  },
+  "evaluation": {
+    "primary_metric": "Mean of five individual-seed raw decision-score AUROCs in the primary setting, on the primary cohort. Do not average raw scores across differently scaled fits.",
+    "primary_contrasts": ["entangled minus angle-RBF", "entangled minus standardized-RBF"],
+    "secondary_metrics": ["average precision per seed and equal-seed mean", "all per-seed AUROCs", "product-kernel contrasts", "secondary cohort and settings"],
+    "uncertainty": "2000 paired bootstrap resamples of external normalized Murcko scaffold clusters with replacement, RNG seed 20261126. Same sampled clusters for all models/seeds; omit and count single-class replicates. Recompute equal-seed mean differences. Report percentile intervals: 97.5% each for two primary contrasts (Bonferroni family-wise 95%), 95% descriptive for secondary contrasts. Conditional on fixed fits; five seeds are not independent external datasets.",
+    "claims": "Quantum improvement requires both primary adjusted intervals entirely above zero, adequate class counts, and passing integrity gates. Otherwise report uncertainty or no supported improvement. No clinical safety, causal, or general quantum advantage inference.",
+    "holdout_policy": "One evaluation after protocol/source/model/cohort hashes are verified and endpoint gate resolved. Freeze all predictions before joining external labels. Report failures and all planned comparisons. Any post-result changes are exploratory and require another holdout."
+  },
+  "data_access": "Public labels are inspected only for schema, conflict audit and aggregate class counts during preparation. Operational separation, not cryptographic blinding. Raw data, row-level structures/labels and model artifacts remain local under ignored data/; redistribution license not established from repository tree.",
+  "font": "Times New Roman"
+}

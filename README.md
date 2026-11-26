@@ -73,6 +73,8 @@ For exact versions use `requirements-lock.txt`. To obtain and audit the data, ru
 
 ## Primary references
 
+External holdout preparation: see [EXTERNAL_VALIDATION.md](EXTERNAL_VALIDATION.md) and `results/external-validation/preparation-audit.json`. The NCATS source, overlap rules, chem8 comparisons, training memberships and C choices are frozen. External scoring remains unreleased pending primary-methods endpoint verification; no external performance result is available.
+
 - Challenge: https://account.qbraid.com/hackathons/2026/quantum-applications
 - TDC benchmark and protocol: https://tdcommons.ai/benchmark/admet_group/overview/
 - hERG benchmark: https://tdcommons.ai/benchmark/admet_group/20herg/

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "sha256_checks": 60,
+  "paired_feature_label_rows": 796,
+  "primary_rows": 754,
+  "frozen_model_choices": 80,
+  "frozen_classical_artifacts": 40,
+  "external_predictions_computed": false
+}
