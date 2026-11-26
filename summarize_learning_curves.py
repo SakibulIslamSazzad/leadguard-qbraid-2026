@@ -109,32 +109,11 @@ summary = summary.merge(intervals, on=["regime", "budget", "model"], validate="o
 summary.to_csv(results / "learning-curve-summary-with-ci.csv", index=False)
 
 display_names = ["Morgan logistic", "Morgan random forest", "Morgan RBF SVM", "Morgan Tanimoto SVM", "PCA 4 + RBF SVM", "PCA 8 + RBF SVM"]
-colors = ["#2a6f97", "#d76a24", "#3a8a59", "#95529c", "#91913c", "#cd5076"]
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
-figure, axes = plt.subplots(1, 2, figsize=(12, 5.8), sharey=True)
-for panel, regime in enumerate(config["regimes"]):
-    for index, name in enumerate(models):
-        values = summary[(summary.regime == regime) & (summary.model == name)].set_index("budget").loc[budgets]
-        axes[panel].plot(values.train_rows_mean, values.auroc_mean, marker="o", markersize=4, color=colors[index], label=display_names[index], linewidth=1.8)
-        axes[panel].fill_between(values.train_rows_mean, values.auroc_mean - values.auroc_seed_sd, values.auroc_mean + values.auroc_seed_sd, color=colors[index], alpha=0.08)
-    full = summary[(summary.regime == regime) & (summary.budget == "full")].iloc[0]
-    axes[panel].set_xticks([64, 128, 256, full.train_rows_mean], ["64", "128", "256", "Full"])
-    axes[panel].set_ylim(0.4, 0.95)
-    axes[panel].axhline(0.5, color="#888888", linestyle=":", linewidth=1)
-    axes[panel].set_xlabel("Labeled training rows (validation labels additional)")
-    axes[panel].set_title("Official partitions" if regime == "official" else "Parent-clean sensitivity")
-    axes[panel].grid(axis="y", alpha=0.15)
-axes[0].set_ylabel("Test AUROC, five-seed mean ± seed SD")
-handles, labels = axes[0].get_legend_handles_labels()
-figure.legend(handles, labels, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0))
-figure.suptitle("LeadGuard: low-data classical learning curves", fontsize=15, fontweight="bold")
-figure.text(0.5, 0.895, "Same 132 previously evaluated test rows · exploratory comparison · full-data models reused", ha="center", fontsize=9, color="#555555")
-figure.tight_layout(rect=[0, 0.13, 1, 0.9])
-figure.savefig(results / "learning-curves.png", dpi=180, bbox_inches="tight")
-figure.savefig(results / "learning-curves.pdf", bbox_inches="tight")
-plt.close(figure)
+# Use the shared RGB / Times New Roman figure renderer.
+import runpy
+runpy.run_path(str(root / "plot_learning_curves.py"))
 
-lines = ["# Low-data classical learning curves", "", "Run date: November 25, 2026. This experiment extends the original hERG baseline study. No quantum model has been evaluated.", "", "## What was run", "", "- Six classical model families at 64, 128, 256 and full available training sizes, across five prescribed split seeds and both original regimes.", "- **180 new fitted models**, plus **60 reused frozen full-data models**. Each new fit selects from three hyperparameter candidates using the fixed validation set, then uses training-only scaffold-fold probability calibration.", "- Shared, nested, approximately class-stratified subsets are generated once per regime/seed. All model families see the same rows. PCA and scaling are refit inside every training/calibration fold.", "- Official full training size is 457 rows. Parent-clean full training size varies from 388 to 394 rows (mean 389.6). Cleaned regimes alter the available data, so their scores are sensitivity analyses, not the official benchmark protocol.", "- Validation is held fixed across training budgets: 66 rows for official and 51–59 rows for parent-clean. **These labels are additional to the displayed training budget.** A 64-training-row model therefore uses 115–130 labeled development examples in total.", "- Subsampling stratifies rows, not entire training scaffolds. Outer validation/test scaffolds remain excluded, and inner calibration folds group scaffolds. The official regime retains the previously disclosed duplicate/conflicting records; the parent-clean regime uses one consistent-label parent per training row.", "- All new model choices and operating thresholds were frozen before additional test predictions. The test set was already evaluated during the original baseline study: this is an **exploratory comparison**, not new independent confirmation.", "", "![Low-data learning curves](results/learning-curves/learning-curves.png)", "", "## AUROC results", "", "Mean ± sample SD over five seeds. These seeds share the same test set and overlapping development data; they are not five independent test samples. Shaded plot bands show seed SD, not confidence intervals.", ""]
+lines = ["# Low-data classical learning curves", "", "Run date: November 25, 2026. This section reports classical models only. See QUANTUM_RESULTS.md for the subsequent quantum comparison.", "", "## What was run", "", "- Six classical model families at 64, 128, 256 and full available training sizes, across five prescribed split seeds and both original regimes.", "- **180 new fitted models**, plus **60 reused frozen full-data models**. Each new fit selects from three hyperparameter candidates using the fixed validation set, then uses training-only scaffold-fold probability calibration.", "- Shared, nested, approximately class-stratified subsets are generated once per regime/seed. All model families see the same rows. PCA and scaling are refit inside every training/calibration fold.", "- Official full training size is 457 rows. Parent-clean full training size varies from 388 to 394 rows (mean 389.6). Cleaned regimes alter the available data, so their scores are sensitivity analyses, not the official benchmark protocol.", "- Validation is held fixed across training budgets: 66 rows for official and 51–59 rows for parent-clean. **These labels are additional to the displayed training budget.** A 64-training-row model therefore uses 115–130 labeled development examples in total.", "- Subsampling stratifies rows, not entire training scaffolds. Outer validation/test scaffolds remain excluded, and inner calibration folds group scaffolds. The official regime retains the previously disclosed duplicate/conflicting records; the parent-clean regime uses one consistent-label parent per training row.", "- All new model choices and operating thresholds were frozen before additional test predictions. The test set was already evaluated during the original baseline study: this is an **exploratory comparison**, not new independent confirmation.", "", "![Low-data learning curves](results/learning-curves/learning-curves.png)", "", "## AUROC results", "", "Mean ± sample SD over five seeds. These seeds share the same test set and overlapping development data; they are not five independent test samples. Light bands for random forest and PCA 8 show seed SD, not confidence intervals.", ""]
 for regime in config["regimes"]:
     lines.extend(["### " + regime, "", "| Model | 64 train | 128 train | 256 train | Full train |", "|---|---:|---:|---:|---:|"])
     for name, label in zip(models, display_names):

@@ -1,6 +1,6 @@
 # Low-data classical learning curves
 
-Run date: November 25, 2026. This experiment extends the original hERG baseline study. No quantum model has been evaluated.
+Run date: November 25, 2026. This section reports classical models only. See QUANTUM_RESULTS.md for the subsequent quantum comparison.
 
 ## What was run
 
@@ -16,7 +16,7 @@ Run date: November 25, 2026. This experiment extends the original hERG baseline 
 
 ## AUROC results
 
-Mean ± sample SD over five seeds. These seeds share the same test set and overlapping development data; they are not five independent test samples. Shaded plot bands show seed SD, not confidence intervals.
+Mean ± sample SD over five seeds. These seeds share the same test set and overlapping development data; they are not five independent test samples. Light bands for random forest and PCA 8 show seed SD, not confidence intervals.
 
 ### official
 

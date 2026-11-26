@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "evaluated_models": 240,
+  "new_models": 160,
+  "reused_references_verified": 80,
+  "row_predictions": 31680,
+  "qiskit_statevector_checks": 640,
+  "positive_semidefinite_kernel_blocks": 640,
+  "independent_auroc_checks": 240,
+  "negative_new_calibration_slopes": 0,
+  "qpu_calls": 0
+}

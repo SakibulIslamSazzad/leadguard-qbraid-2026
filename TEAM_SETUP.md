@@ -45,3 +45,9 @@ Use separate Git branches for experiments. Agree on the split-membership hash an
 Read `LEARNING_CURVES.md`. To reproduce these curves, first reproduce the baseline in a fresh project copy (the ignored full-data fitted model files must exist). Then run `run_learning_curves.py` and `summarize_learning_curves.py`. Exclude any prior `results/learning-curves/` when creating the reproduction copy. The protocol uses shared nested 64/128/256/full training subsets and fixed additional validation labels. Existing baseline results are preserved.
 
 The repository's `.gitattributes` preserves exact file bytes so Windows line-ending conversion does not invalidate scientific source and results checksums.
+
+## Quantum-kernel comparison and figure style
+
+Read `QUANTUM_RESULTS.md` and `quantum_kernel_protocol.json`. After reproducing the low-data fitted artifacts, run `run_quantum_kernels.py`, `summarize_quantum_results.py`, and `plot_quantum_results.py` in a copy without existing quantum results. Circuits are simulated locally; no credentials or paid jobs are required. Keep test-driven circuit tuning out of model development.
+
+All figures use Times New Roman. Install that font through an authorized system source on your machine; font files are not included. `plot_learning_curves.py` regenerates the RGB learning-curve figure, and `summarize_results.py` renders the initial baseline figure. PNG, PDF and SVG exports are included. The quantum plot script requires Times New Roman explicitly rather than silently substituting another font.

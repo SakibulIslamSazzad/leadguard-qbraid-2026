@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "figures_checked": 10,
+  "checks": [
+    {
+      "file": "results/classical-baselines.pdf",
+      "embedded_fonts": [
+        "CJHEFR+TimesNewRomanPS-BoldMT",
+        "EBFLER+TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "file": "results/learning-curves/learning-curves.pdf",
+      "embedded_fonts": [
+        "CXTRRS+TimesNewRomanPSMT",
+        "EIFVEB+TimesNewRomanPS-BoldMT",
+        "GPMYWF+TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "file": "results/quantum-kernels/quantum-comparison-d4.pdf",
+      "embedded_fonts": [
+        "CEPBYJ+TimesNewRomanPSMT",
+        "FFHCPR+TimesNewRomanPS-BoldMT"
+      ]
+    },
+    {
+      "file": "results/quantum-kernels/quantum-comparison-d8.pdf",
+      "embedded_fonts": [
+        "CEPBYJ+TimesNewRomanPSMT",
+        "CEWFBM+TimesNewRomanPS-BoldMT"
+      ]
+    },
+    {
+      "file": "results/quantum-kernels/quantum-paired-differences.pdf",
+      "embedded_fonts": [
+        "CECFXM+TimesNewRomanPSMT",
+        "DGZCWR+TimesNewRomanPSMT",
+        "FLUVPT+TimesNewRomanPS-BoldMT"
+      ]
+    },
+    {
+      "file": "results/classical-baselines.svg",
+      "font_family": "Times New Roman"
+    },
+    {
+      "file": "results/learning-curves/learning-curves.svg",
+      "font_family": "Times New Roman"
+    },
+    {
+      "file": "results/quantum-kernels/quantum-comparison-d4.svg",
+      "font_family": "Times New Roman"
+    },
+    {
+      "file": "results/quantum-kernels/quantum-comparison-d8.svg",
+      "font_family": "Times New Roman"
+    },
+    {
+      "file": "results/quantum-kernels/quantum-paired-differences.svg",
+      "font_family": "Times New Roman"
+    }
+  ]
+}

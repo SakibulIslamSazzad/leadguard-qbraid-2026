@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-25T22:11:14.466535+00:00",
+  "protocol_sha256": "725113973b2e6ee6f35f3fecb0fc243398cecdda1c64d9e96196b174c21e91d9",
+  "choices_sha256": "a60c03456e8025b896ddda821bbb13fc5e8871ba103403d8ec9d227469a12aaa",
+  "subset_membership_sha256": "dd26b88b6419023585e242428673562070b83b5b93896b095ad0d024f8ceb109",
+  "model_count": 240,
+  "new_models": 160,
+  "reused_models": 80,
+  "qiskit_statevector_checks": 640,
+  "statement": "New choices frozen before test features/predictions; existing test already evaluated in prior studies; exploratory comparison",
+  "source_sha256": "6932b8e8868631a037e8a01f074bef07514c9f3886eea532eff75b4b5aca8a3a",
+  "requirements_sha256": "db039cdaf5929c8bdbdbe175b2871b1a27dac8c68f3feb1b591ef0ca28196640"
+}

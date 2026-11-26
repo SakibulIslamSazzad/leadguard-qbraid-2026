@@ -8,6 +8,10 @@ The initial audit and six classical baseline families are documented in [RESULTS
 
 The 64/128/256/full training-size experiment is documented in [LEARNING_CURVES.md](LEARNING_CURVES.md), with saved protocol and aggregate results under `results/learning-curves/`.
 
+The first exact-simulation 4/8-qubit kernel comparison at 64 and 128 training examples is complete: see [QUANTUM_RESULTS.md](QUANTUM_RESULTS.md). These fixed circuits did not establish a predictive advantage. New primary AUROC uses raw decision scores; calibrated metrics remain separately available.
+
+Figures use **Times New Roman**, a red/green/blue palette and vector PDF/SVG exports. See [FIGURE_STYLE.md](FIGURE_STYLE.md).
+
 ## Challenge requirements reviewed November 25, 2026
 
 Official source: https://account.qbraid.com/hackathons/2026/quantum-applications
