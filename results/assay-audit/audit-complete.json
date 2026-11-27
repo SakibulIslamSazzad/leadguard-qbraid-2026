@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-27T04:07:44.108972+00:00",
+  "output_sha256": {
+    "data/assay-audit-chembl37/assay-registry.csv": "127540b248d3b7c1e2792d8f5a41e7682761e0a0c7bb0a73ba3ff26b4478bea0",
+    "data/assay-audit-chembl37/normalization-registry.csv": "8a4fb37d120045f4ccf42ed76bfb34d265fc52c521c729357a2a95056a9af12a",
+    "data/assay-audit-chembl37/measurement-audit.csv": "77bf4b85b6fc6fd4e5db770e2e5f79b5e9badfa130c79b454ab355d4cc680846",
+    "data/assay-audit-chembl37/candidate-parents.csv": "f4781d62bbce9a98b11e9314a3e9b4ff4455a1d989f3458d8341a9f9dddcd34f",
+    "data/assay-audit-chembl37/candidate-structures.csv": "2a0af0fdb01c9b8735aa42d9c06171ce5dd2487ca310c94fe6ffb2d58e10256b",
+    "data/assay-audit-chembl37/quarantine/candidate-labels.csv": "75e7a1b8f6d636e82304858bba74d7bc511f6614135243391eb509f794a04858",
+    "results/assay-audit/assay-audit.json": "e04c466a8ee2c45b545f938352859bb1f73c4b6017d7eb86ef552428737cd5b7",
+    "results/assay-audit/audit-freeze.json": "86e6caafa3e24f4a83a17fb2928ad02464805a3fe1c123a047037cae9fdebd23",
+    "results/assay-audit/method-counts.csv": "319ebf37367fd2be5ae2b66d25c08e7d51aae482eb4af98c9579dad6c4f49631",
+    "results/assay-audit/record-exclusions.csv": "d5da46501bc0dd2f8efe73cca1fd59227ea254ef6e97a87acd0db7d59ad9cfba",
+    "results/assay-audit/split-feasibility.csv": "e342d6b71d37f098cab78a7581b3e3874bc09fe8efd4d3eb31616549f8dd58f3"
+  },
+  "model_predictions_computed": false,
+  "final_holdout_released": false
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "hash_checks": 48,
+  "raw_pages_and_metadata": 28,
+  "retained_parent_rows": 3689,
+  "feature_label_alignment": true,
+  "unique_parent_and_base_parent": true,
+  "definite_censoring_only": true,
+  "source_and_structure_exclusion_counts_reconcile": true,
+  "no_model_predictions": true,
+  "final_holdout_released": false
+}

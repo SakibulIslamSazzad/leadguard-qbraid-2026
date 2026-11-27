@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-27T04:09:37.040994+00:00",
+  "status": "before label/structure feasibility analysis; no model inference",
+  "input_sha256": {
+    "assay_audit_protocol.json": "c0f48433faaba4bd0cb48e4dda55cb7563ad264d218367217611e19a7cf1d108",
+    "fetch_chembl_assay_audit.py": "e8ef9a525eee8662b6393947eee5797fa486b0e430b4992db141fc8d24a5c572",
+    "audit_chembl_assays.py": "9f467fc8055c8ab41a5bff914ab6af658c8726537487781f6c3866c1503ed744",
+    "requirements-lock.txt": "db039cdaf5929c8bdbdbe175b2871b1a27dac8c68f3feb1b591ef0ca28196640",
+    "data/herg/train_val.csv": "22fc4c4b6079f72b392cf2ae675d99c6927a6351377ee50c4f9f98c586a3f206",
+    "data/herg/test.csv": "14277bd932dce885e2f7a8d706effb455816f983e05b230f4f1c9590eb6c4248",
+    "data/external-validation/raw/validation_set.csv": "637587843b0fdde01e8754fa2242da0df642a3b92f7ccb5f2d192c97e1ed4ed3",
+    "data/assay-audit-chembl37/raw/download-manifest.json": "d05181471905963e1f53ed83ab38854723c89c5e91b3b47385cd35abe1792cef",
+    "data/assay-audit-chembl37/normalization-registry.csv": "8a4fb37d120045f4ccf42ed76bfb34d265fc52c521c729357a2a95056a9af12a"
+  },
+  "rdkit": "2026.09.2"
+}

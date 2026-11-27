@@ -1,0 +1,47 @@
+{
+  "assay_type_counts": {
+    "B": 16198,
+    "T": 2649,
+    "F": 237,
+    "A": 46
+  },
+  "standard_unit_counts": {
+    "nM": 17099,
+    "missing": 2015,
+    "ug.mL-1": 13,
+    "ucm": 3
+  },
+  "relation_counts": {
+    "=": 12021,
+    ">": 4773,
+    "missing": 2022,
+    "<": 290,
+    ">=": 16,
+    "~": 4,
+    "<=": 4
+  },
+  "data_validity_counts": {
+    "unflagged": 18752,
+    "Outside typical range": 370,
+    "Potential transcription error": 8
+  },
+  "source_id_counts": {
+    "1": 15640,
+    "37": 2405,
+    "15": 871,
+    "38": 182,
+    "71": 10,
+    "7": 6,
+    "72": 6,
+    "65": 4,
+    "54": 3,
+    "23": 2,
+    "28": 1
+  },
+  "missing_smiles_core_records": 0,
+  "missing_document_core_records": 0,
+  "retained_aggregate_source_measurements": 4031,
+  "censored_only_parents": 1185,
+  "retained_assay_review_sample": "data/assay-audit-chembl37/retained-assay-review-sample.json",
+  "review_scope": "Largest twelve retained assays by record count; descriptions to inspect, not independent verification of every original paper"
+}

@@ -1,0 +1,114 @@
+{
+  "status": "original_methods_review_queue_not_completed",
+  "sample_selection": "Largest twelve retained assay groups by record count; no prediction-based selection",
+  "sample_sha256": "99d9213ef20953af0de864cab062c0f41ac93d0d6e21872e963bc48fba277b87",
+  "raw_document_sha256": "baa216109be79f40d65b166f16ae37a878506176a40ca05de5dd6c9a2245a1b5",
+  "source_release": "ChEMBL_37",
+  "documents": [
+    {
+      "document_chembl_id": "CHEMBL1152349",
+      "doi": "10.1016/j.bmcl.2009.05.067",
+      "pubmed_id": 19500979,
+      "year": 2009,
+      "title": "Optimization of 2-piperidin-4-yl-acetamides as melanin-concentrating hormone receptor 1 (MCH-R1) antagonists: Designing out hERG inhibition.",
+      "journal": "Bioorg Med Chem Lett"
+    },
+    {
+      "document_chembl_id": "CHEMBL1153627",
+      "doi": "10.1016/j.bmcl.2009.05.066",
+      "pubmed_id": 19500982,
+      "year": 2009,
+      "title": "Optimization of piperidin-4-yl-urea-containing melanin-concentrating hormone receptor 1 (MCH-R1) antagonists: Reducing hERG-associated liabilities.",
+      "journal": "Bioorg Med Chem Lett"
+    },
+    {
+      "document_chembl_id": "CHEMBL1781974",
+      "doi": "10.1021/jm200279v",
+      "pubmed_id": 21539377,
+      "year": 2011,
+      "title": "Novel 4,4-disubstituted piperidine-based C-C chemokine receptor-5 inhibitors with high potency against human immunodeficiency virus-1 and an improved human ether-a-go-go related gene (hERG) profile.",
+      "journal": "J Med Chem"
+    },
+    {
+      "document_chembl_id": "CHEMBL1806458",
+      "doi": "10.1016/j.bmcl.2011.06.015",
+      "pubmed_id": 21742496,
+      "year": 2011,
+      "title": "The design, synthesis and structure-activity relationships of novel isoindoline-based histone deacetylase inhibitors.",
+      "journal": "Bioorg Med Chem Lett"
+    },
+    {
+      "document_chembl_id": "CHEMBL2029256",
+      "doi": "10.1016/j.bmcl.2012.04.054",
+      "pubmed_id": 22579422,
+      "year": 2012,
+      "title": "Structure-activity relationships of trimethoxybenzyl piperazine N-type calcium channel inhibitors.",
+      "journal": "Bioorg Med Chem Lett"
+    },
+    {
+      "document_chembl_id": "CHEMBL2321772",
+      "doi": "10.1021/jm301762v",
+      "pubmed_id": 23394218,
+      "year": 2013,
+      "title": "Discovery of 4-amino-N-[(1S)-1-(4-chlorophenyl)-3-hydroxypropyl]-1-(7H-pyrrolo[2,3-d]pyrimidin-4-yl)piperidine-4-carboxamide (AZD5363), an orally bioavailable, potent inhibitor of Akt kinases.",
+      "journal": "J Med Chem"
+    },
+    {
+      "document_chembl_id": "CHEMBL3774368",
+      "doi": "10.1016/j.bmc.2016.02.031",
+      "pubmed_id": 26951894,
+      "year": 2016,
+      "title": "1,2,4-Triazolyl octahydropyrrolo[2,3-b]pyrroles: A new series of potent and selective dopamine D3 receptor antagonists.",
+      "journal": "Bioorg Med Chem"
+    },
+    {
+      "document_chembl_id": "CHEMBL3853329",
+      "doi": "10.1021/acs.jmedchem.6b00972",
+      "pubmed_id": 27564135,
+      "year": 2016,
+      "title": "1,2,4-Triazolyl 5-Azaspiro[2.4]heptanes: Lead Identification and Early Lead Optimization of a New Series of Potent and Selective Dopamine D3 Receptor Antagonists.",
+      "journal": "J Med Chem"
+    },
+    {
+      "document_chembl_id": "CHEMBL4024802",
+      "doi": "10.1021/acs.jmedchem.7b01914",
+      "pubmed_id": 29381358,
+      "year": 2018,
+      "title": "3-((R)-4-(((R)-6-(2-Bromo-4-fluorophenyl)-5-(ethoxycarbonyl)-2-(thiazol-2-yl)-3,6-dihydropyrimidin-4-yl)methyl)morpholin-2-yl)propanoic Acid (HEC72702), a Novel Hepatitis B Virus Capsid Inhibitor Based on Clinical Candidate GLS4.",
+      "journal": "J Med Chem"
+    },
+    {
+      "document_chembl_id": "CHEMBL5036355",
+      "doi": "10.1021/acs.jmedchem.1c01586",
+      "pubmed_id": 34910486,
+      "year": 2022,
+      "title": "Optimization of TAM16, a Benzofuran That Inhibits the Thioesterase Activity of Pks13; Evaluation toward a Preclinical Candidate for a Novel Antituberculosis Clinical Target.",
+      "journal": "J Med Chem"
+    },
+    {
+      "document_chembl_id": "CHEMBL5126607",
+      "doi": "10.1021/acs.jmedchem.2c00675",
+      "pubmed_id": 35947786,
+      "year": 2022,
+      "title": "Discovery and <i>In Vivo</i> Evaluation of ACT-660602: A Potent and Selective Antagonist of the Chemokine Receptor CXCR3 for Autoimmune Diseases.",
+      "journal": "J Med Chem"
+    },
+    {
+      "document_chembl_id": "CHEMBL6078707",
+      "doi": "10.1021/acs.jmedchem.4c01578",
+      "pubmed_id": 39668673,
+      "year": 2024,
+      "title": "Preferential Synaptic Type of GABA-A Receptor Ligands Enhancing Neuronal Survival and Facilitating Functional Recovery After Ischemic Stroke.",
+      "journal": "J Med Chem"
+    }
+  ],
+  "required_review_fields": [
+    "human channel construct and variant status",
+    "temperature",
+    "voltage protocol",
+    "compound exposure",
+    "concentration-response fit and censoring",
+    "host cell and electrophysiology platform"
+  ],
+  "model_predictions_computed": false
+}

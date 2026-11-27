@@ -10,7 +10,8 @@
   "null": "No reproducible incremental quantum contribution after matched data, acquisition and tuning.",
   "data": {
     "proposed_endpoint": "Human hERG functional patch-clamp IC50; positive <=10 uM, negative >10 uM. This defines a NEW task, not relabeling the old datasets.",
-    "source": "To select and pin after provenance/metadata/reuse audit; no new download or evaluation authorized by this proposal file itself.",
+    "source": "Candidate audited: ChEMBL_37 human hERG IC50 REST snapshot. See ASSAY_DATASET_AUDIT.md and results/assay-audit-v2/. Original-condition review and final study partitioning remain pending; no model evaluation has occurred on this candidate source.",
+    "candidate_audit": {"protocol_version": 2, "unseen_parents": 3689, "also_old_scaffold_disjoint": 3593, "positive": 1704, "negative": 1889, "joint_document_scaffold_probe_test": 680, "remaining_after_probe": 2913, "final_holdout_released": false},
     "required_fields": [
       "structure",
       "molecule_id",

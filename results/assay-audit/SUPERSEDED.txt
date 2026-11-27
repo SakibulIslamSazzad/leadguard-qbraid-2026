@@ -1,0 +1,5 @@
+Version 1 is retained for traceability and is not the active assay cohort.
+Description review found a radioligand-displacement entry that also mentioned patch clamp.
+Version 2 rejects displacement/radiolabel text and requires explicit inhibition/current evidence.
+Use results/assay-audit-v2/ and ASSAY_DATASET_AUDIT.md for current counts and limitations.
+No model performance was calculated or used to make this correction.

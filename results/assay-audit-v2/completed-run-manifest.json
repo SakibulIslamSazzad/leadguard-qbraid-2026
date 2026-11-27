@@ -1,0 +1,31 @@
+{
+  "status": "audit_complete_feasibility_passed_methods_review_pending",
+  "active_protocol_version": 2,
+  "source_hash_checks": 48,
+  "document_records_verified": 12,
+  "range_records_in_raw_snapshot": 0,
+  "human_target_tax_id_check": true,
+  "code_and_report_sha256": {
+    "assay_audit_protocol.json": "c0f48433faaba4bd0cb48e4dda55cb7563ad264d218367217611e19a7cf1d108",
+    "fetch_chembl_assay_audit.py": "e8ef9a525eee8662b6393947eee5797fa486b0e430b4992db141fc8d24a5c572",
+    "initialize_assay_audit.py": "fda87659c6d786cb0758cea84173b14384b49adebb97a709b26dc0404cda5b8e",
+    "audit_chembl_assays.py": "9f467fc8055c8ab41a5bff914ab6af658c8726537487781f6c3866c1503ed744",
+    "verify_chembl_assay_audit.py": "fedd712900377651aafdb43dddb7e758ca49256f5cbc0dc7522ddf46d8fdd87f",
+    "fetch_assay_review_sources.py": "432ee6b509853845da0d9143db94847479e054b0fb902de9c73f81b2ddae0f7a",
+    "ASSAY_DATASET_AUDIT.md": "e840c44b007c93904fff150fecc887d5c3e934fe81f1acb2d4941660638768af"
+  },
+  "aggregate_output_sha256": {
+    "results/assay-audit-v2/assay-audit.json": "3a38bdd71cbcc3e02ed4e3fdd4305b4287df000db4340aa0859d2689361759aa",
+    "results/assay-audit-v2/audit-complete.json": "6d7b1fbce92455fce83af7b932c4514cc3a7ade792971b5d7e1c5e1c01badcd6",
+    "results/assay-audit-v2/audit-freeze.json": "e21ec6330ab80a27c2177bf333133ee754a2c16c4c9082727c5b1b6cb7dcce31",
+    "results/assay-audit-v2/method-counts.csv": "05887c5331a2aaa06a27a88f6518e14e7404ed7419cea06c29b72e4a84107136",
+    "results/assay-audit-v2/original-methods-review-queue.json": "d18d34ea9cb8f2b3374934daca2336fb1c966006f37f73f18356cab6dd518400",
+    "results/assay-audit-v2/record-exclusions.csv": "3f02a21aee62ac8837a27c594a4cc9e41b385adc48c25caa8c19f4ed17fba378",
+    "results/assay-audit-v2/retained-relations.csv": "4813d99bd63cb8b022bba80fd7a95a1e0118bbec58ab1d2661330bbb2357825a",
+    "results/assay-audit-v2/source-metadata-audit.json": "679be27060ed95aca8236585a45f2bcb275274713c8cdfbe02ccbe4648966922",
+    "results/assay-audit-v2/split-feasibility.csv": "3000cd4280f4c9c0f9afed612bc3056b2d45fc83f52cfa2743688d54aa8d7986",
+    "results/assay-audit-v2/verification.json": "d6e9493e44c798b81cbc9097ffb01290cad1c3bcb6e71262b2e889e40109cf80"
+  },
+  "model_predictions_computed": false,
+  "final_holdout_released": false
+}

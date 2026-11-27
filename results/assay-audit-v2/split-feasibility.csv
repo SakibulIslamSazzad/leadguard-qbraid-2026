@@ -1,0 +1,5 @@
+cohort,grouping,parents,components,largest_component,probe_test,probe_test_positive,probe_test_negative,remaining,remaining_positive,remaining_negative,descriptive_feasibility_gate_passed
+unseen_parent,scaffold,3689,2196,27,706,330,376,2983,1410,1573,True
+unseen_parent,joint_scaffold_document,3689,785,114,692,335,357,2997,1405,1592,True
+unseen_parent_and_old_scaffold,scaffold,3593,2163,27,688,325,363,2905,1379,1526,True
+unseen_parent_and_old_scaffold,joint_scaffold_document,3593,774,114,680,333,347,2913,1371,1542,True

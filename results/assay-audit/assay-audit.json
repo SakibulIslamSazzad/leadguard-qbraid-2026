@@ -1,0 +1,148 @@
+{
+  "status": "assay_compatibility_feasibility_audited_no_models",
+  "release": {
+    "activities": 24527044,
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "compound_records": 3824604,
+    "disinct_compounds": 2921148,
+    "publications": 101100,
+    "status": "UP",
+    "targets": 18552
+  },
+  "activity_records": 19130,
+  "target_assays": 4829,
+  "quality_core_records": 4263,
+  "quality_core_assays": 913,
+  "quality_core_documents": 885,
+  "record_exclusions": {
+    "not_explicit_patch_candidate": 12526,
+    "eligible_measurement": 4263,
+    "not_literature_source": 1110,
+    "nonstandard_record": 594,
+    "not_confident_direct_target": 240,
+    "flagged_potential_duplicate": 198,
+    "flagged_data_validity": 130,
+    "unresolved_relation_or_bound": 40,
+    "variant_or_mutation": 28,
+    "invalid_or_nonmolar_value": 1
+  },
+  "structure_record_exclusions": {
+    "eligible_parent_record": 4031,
+    "previously_seen_parent": 93,
+    "conflicting_parent_labels": 88,
+    "normalization_incomplete_or_invalid": 51
+  },
+  "conflicting_normalized_parent_groups": 30,
+  "conflicting_base_parent_removals": 0,
+  "previously_seen_source_rows": 1494,
+  "seen_normalization_status": {
+    "Completed": 1471,
+    "MaxTransformsReached": 22,
+    "MaxTautomersReached": 1
+  },
+  "candidate_normalization_status": {
+    "Completed": 4212,
+    "MaxTransformsReached": 48,
+    "MaxTautomersReached": 3
+  },
+  "cohorts": {
+    "unseen_parent": {
+      "parents": 3783,
+      "positive": 1776,
+      "negative": 2007,
+      "scaffolds": 2249,
+      "exact_potency_summary": 2598
+    },
+    "unseen_parent_and_old_scaffold": {
+      "parents": 3687,
+      "positive": 1740,
+      "negative": 1947,
+      "scaffolds": 2216,
+      "exact_potency_summary": 2537
+    }
+  },
+  "retained_assay_conditions": {
+    "assays": 881,
+    "temperature_described": 0,
+    "voltage_described": 127,
+    "exposure_described": 5,
+    "cell_type_metadata": 454
+  },
+  "retained_source_years": {
+    "minimum": 2006,
+    "maximum": 2025,
+    "missing_records": 0
+  },
+  "feasibility": [
+    {
+      "cohort": "unseen_parent",
+      "grouping": "scaffold",
+      "parents": 3783,
+      "components": 2249,
+      "largest_component": 27,
+      "probe_test": 724,
+      "probe_test_positive": 338,
+      "probe_test_negative": 386,
+      "remaining": 3059,
+      "remaining_positive": 1438,
+      "remaining_negative": 1621,
+      "descriptive_feasibility_gate_passed": true
+    },
+    {
+      "cohort": "unseen_parent",
+      "grouping": "joint_scaffold_document",
+      "parents": 3783,
+      "components": 793,
+      "largest_component": 114,
+      "probe_test": 704,
+      "probe_test_positive": 345,
+      "probe_test_negative": 359,
+      "remaining": 3079,
+      "remaining_positive": 1431,
+      "remaining_negative": 1648,
+      "descriptive_feasibility_gate_passed": true
+    },
+    {
+      "cohort": "unseen_parent_and_old_scaffold",
+      "grouping": "scaffold",
+      "parents": 3687,
+      "components": 2216,
+      "largest_component": 27,
+      "probe_test": 706,
+      "probe_test_positive": 333,
+      "probe_test_negative": 373,
+      "remaining": 2981,
+      "remaining_positive": 1407,
+      "remaining_negative": 1574,
+      "descriptive_feasibility_gate_passed": true
+    },
+    {
+      "cohort": "unseen_parent_and_old_scaffold",
+      "grouping": "joint_scaffold_document",
+      "parents": 3687,
+      "components": 782,
+      "largest_component": 114,
+      "probe_test": 692,
+      "probe_test_positive": 343,
+      "probe_test_negative": 349,
+      "remaining": 2995,
+      "remaining_positive": 1397,
+      "remaining_negative": 1598,
+      "descriptive_feasibility_gate_passed": true
+    }
+  ],
+  "limitations": [
+    "Method tags are inferred from curator descriptions, not a full original-paper protocol audit. Patch-clamp assays can still differ in temperature, voltage protocol, exposure and host line; missing conditions remain unknown. Broad functional compatibility is not assay equivalence.",
+    "Seen incomplete tautomer enumeration limits exhaustive equivalence exclusion.",
+    "Aggregate labels are inspected for curation and feasibility; no final sealed test is assigned in this audit.",
+    "Scaffold/document component probes use one fixed hash assignment, not label-aware rerolls.",
+    "Minimum-count gates are not power analysis or calibration guarantees.",
+    "Description-based condition flags are lower-bound metadata counts; missing does not mean absent experimentally."
+  ],
+  "license": "ChEMBL database CC BY-SA 3.0 per official FAQ; raw records remain local",
+  "license_url": "https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/general-questions",
+  "original_outcomes_read": false,
+  "model_predictions_computed": false,
+  "seconds": 179.55761440005153
+}

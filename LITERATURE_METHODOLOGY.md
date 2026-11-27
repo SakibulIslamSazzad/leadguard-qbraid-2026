@@ -97,6 +97,8 @@ Predictive improvement, fewer assay labels, successful biological validation and
 
 ## Scope and execution order
 
+The assay-source feasibility step is now completed at audit level: [ASSAY_DATASET_AUDIT.md](ASSAY_DATASET_AUDIT.md) documents the pinned ChEMBL 37 candidate pool and the version-2 description correction. There are 3,593 previously unseen, prior-scaffold-disjoint candidate parents; a fixed joint scaffold/document probe separates 680 and leaves 2,913. This is not a locked experimental protocol or completed source-condition review. The next stage is the original-methods review queue and group-respecting development/calibration/acquisition allocation.
+
 The immediate deliverable is a reproducible methodology and literature matrix, not another result from the consumed holdout. Before running anything new:
 
 1. Finish full-text/citation review of the closest quantum-mixture, hERG calibration and OOD acquisition studies; narrow the novelty statement accordingly.

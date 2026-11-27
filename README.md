@@ -4,6 +4,8 @@ Initial direction: **LeadGuard — assess hERG liability under limited labels an
 
 Private team repository: https://github.com/SakibulIslamSazzad/leadguard-qbraid-2026
 
+Assay-source audit: [ASSAY_DATASET_AUDIT.md](ASSAY_DATASET_AUDIT.md) documents a ChEMBL 37 candidate cohort of 3,689 previously unseen parents, including 3,593 also disjoint from prior scaffolds. A fixed joint scaffold/document feasibility probe separates 680 candidates while leaving 2,913. Source-condition review is still required; no models or new holdout evaluation were run. Active outputs are `results/assay-audit-v2/`; version 1 is superseded by a documented assay-description correction.
+
 Research direction: [LITERATURE_METHODOLOGY.md](LITERATURE_METHODOLOGY.md) maps established methods and proposes assay-aware, budget-matched quantum-assisted active learning under scaffold shift. The 18-source evidence matrix is `literature-study.json`; `research_methodology_proposal.json` is a proposal, not a preregistered or executed study. Quantum kernels, graph walks, residual kernel mixtures and calibration already have prior art; novelty of the combined evaluation remains provisional.
 
 The initial audit and six classical baseline families are documented in [RESULTS.md](RESULTS.md). See [TEAM_SETUP.md](TEAM_SETUP.md) to share the prepared source bundle through a private GitHub repository and reproduce the environment.
