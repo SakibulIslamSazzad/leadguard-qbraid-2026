@@ -1,0 +1,218 @@
+{
+  "review_date": "2026-11-26",
+  "scope": "Targeted scoping review, not a systematic review or a proof of novelty",
+  "sources": [
+    "Publisher primary articles and abstracts",
+    "arXiv primary PDFs through alphaXiv",
+    "PubMed primary records",
+    "SciSpace scholarly discovery and abstract records"
+  ],
+  "search_questions": [
+    "What methods predict hERG liability and compare molecular representations?",
+    "What quantum kernels, graph walks, kernel mixtures and molecular generators already exist?",
+    "What prior studies cover active learning, scaffold shift and calibration?",
+    "Is assay-aware quantum hERG active learning already demonstrated?"
+  ],
+  "qualification": "Search absence is not proof of absence. Abstract-only sources cannot establish unreported methods. Prior work may overlap; close citation and full-text review remain necessary.",
+  "studies": [
+    {
+      "id": "siramshetty2020",
+      "title": "Critical Assessment of Artificial Intelligence Methods for Prediction of hERG Channel Inhibition in the Big Data Era",
+      "year": 2020,
+      "status": "peer_reviewed",
+      "url": "https://doi.org/10.1021/acs.jcim.0c00884",
+      "evidence": "Original preprint methods and author dataset inspected in endpoint audit",
+      "method": "RF, XGBoost, DNN and recurrent models; descriptor and fingerprint representations; prospective thallium-flux validation.",
+      "implication": "Classical strong controls and separately sourced assays already exist. Flux labels use a 30 uM threshold; do not assume a shared 10 uM endpoint.",
+      "unresolved": "Full curve curation and equality conventions not established by our endpoint audit."
+    },
+    {
+      "id": "arab2024",
+      "title": "Benchmarking of Small Molecule Feature Representations for hERG, Nav1.5, and Cav1.2 Cardiotoxicity Prediction",
+      "year": 2024,
+      "status": "peer_reviewed",
+      "url": "https://doi.org/10.1021/acs.jcim.3c01301",
+      "evidence": "Publisher/PubMed abstract; no full-methods audit",
+      "method": "Benchmarks fingerprints, molecular descriptors and graph numerical representations across three cardiac ion channels.",
+      "implication": "Representation comparison and multi-channel cardiotoxicity are established, not a new contribution by themselves.",
+      "unresolved": "Extract exact splits, tuning and overlap policy before reproducing."
+    },
+    {
+      "id": "attenherg2024",
+      "title": "AttenhERG: a reliable and interpretable graph neural network framework for predicting hERG channel blockers",
+      "year": 2024,
+      "status": "peer_reviewed",
+      "url": "https://link.springer.com/article/10.1186/s13321-024-00940-y",
+      "evidence": "Full publisher methods/results inspected",
+      "method": "Attentive molecular graph learning, uncertainty analysis, strict internal and external evaluation, and compound-optimization case studies.",
+      "implication": "hERG graph models, uncertainty and scaffold-oriented evaluation already have direct precedents.",
+      "unresolved": "No claim here that its reported benchmark scores are comparable with LeadGuard splits."
+    },
+    {
+      "id": "hergai2025",
+      "title": "HERGAI: an artificial intelligence tool for structure-based prediction of hERG inhibitors",
+      "year": 2025,
+      "status": "peer_reviewed",
+      "url": "https://doi.org/10.1186/s13321-025-01063-8",
+      "evidence": "Publisher/primary article abstract and methods excerpts",
+      "method": "Structure-based hERG screening models using docking/scoring information and ML/stacking.",
+      "implication": "Protein-structure and ligand-based approaches both belong in the literature map.",
+      "unresolved": "Docking score is not an experimental hERG IC50 or a clinical safety label."
+    },
+    {
+      "id": "cardiogenai2025",
+      "title": "CardioGenAI: a machine learning-based framework for re-engineering drugs for reduced hERG liability",
+      "year": 2025,
+      "status": "peer_reviewed",
+      "url": "https://link.springer.com/article/10.1186/s13321-025-00976-8",
+      "evidence": "Full publisher overview and model sections inspected",
+      "method": "SMILES generation plus transformer/fingerprint/graph property predictors; hERG, Nav1.5 and Cav1.2 optimization.",
+      "implication": "Generating analogues to reduce predicted hERG liability is established. Retaining target potency needs evidence beyond a safety classifier.",
+      "unresolved": "Generated molecules and predicted improvements are hypotheses unless experimentally tested."
+    },
+    {
+      "id": "bhatia2023",
+      "title": "Quantum Machine Learning Predicting ADME-Tox Properties in Drug Discovery",
+      "year": 2023,
+      "status": "peer_reviewed",
+      "url": "https://doi.org/10.1021/acs.jcim.3c01079",
+      "evidence": "Publisher abstract and index metadata; full-methods review pending",
+      "method": "Quantum-kernel support-vector classification for ADME-Tox endpoints.",
+      "implication": "Applying a quantum classifier to ADME-Tox is not novel by itself.",
+      "unresolved": "Do not infer hERG-specific evidence, fair resource advantage or unseen-scaffold performance from the title."
+    },
+    {
+      "id": "q2sar2025",
+      "title": "Q2SAR: A Quantum Multiple Kernel Learning Approach for Drug Discovery",
+      "year": 2025,
+      "status": "preprint",
+      "url": "https://arxiv.org/abs/2506.14920",
+      "evidence": "Primary PDF read via alphaXiv, methods/results",
+      "method": "DYRK1A classification using descriptor PCA, fidelity/RBF multiple kernels and an SVM; gradient boosting comparator on the same compressed features.",
+      "implication": "Quantum-classical kernel mixing already exists. Include full-representation classical controls as well as matched compressed inputs.",
+      "unresolved": "Inspected experiment does not establish assay-aware hERG active-learning utility."
+    },
+    {
+      "id": "q2sar2026",
+      "title": "Q2SAR: overcoming classical bottlenecks in drug discovery via quantum multiple kernel learning",
+      "year": 2026,
+      "status": "preprint",
+      "url": "https://arxiv.org/abs/2607.11701",
+      "evidence": "Primary PDF read via alphaXiv, methods/results",
+      "method": "Extends QMKL discussion to projected kernels and additional QSAR datasets; includes simulated qubit/component comparisons.",
+      "implication": "The paper explicitly distinguishes some cross-endpoint literature comparisons from matched head-to-head experiments; our comparisons must use identical cohorts and labels.",
+      "unresolved": "Do not adopt theoretical resource claims as measured hERG speedups."
+    },
+    {
+      "id": "qbiofusion2026",
+      "title": "QBioFusion-QSAR: Morgan-Anchored Quantum Multiple Kernel Learning for Small-Data Ligand Classification",
+      "year": 2026,
+      "status": "preprint",
+      "url": "https://arxiv.org/abs/2606.21213",
+      "evidence": "Primary PDF read via alphaXiv, methods and repeated-split results",
+      "method": "Morgan/Tanimoto anchor plus four-qubit descriptor fidelity kernel, fold-local tuning, classical descriptor controls, molecule-level and activity-cliff audits.",
+      "implication": "Incremental/residual quantum similarity is already studied. Repeated splits did not show a mean MCC improvement and paired intervals span zero; localized changes are not a global advantage.",
+      "unresolved": "Inspected task is PsychLight-A, not assay-aware hERG experiment selection."
+    },
+    {
+      "id": "caowang2025",
+      "title": "Quantum kernel method for learning graph data via quantum walk",
+      "year": 2025,
+      "status": "peer_reviewed",
+      "url": "https://journals.aps.org/pra/abstract/10.1103/k2nx-d649",
+      "evidence": "Publisher abstract only; full algorithm audit pending",
+      "method": "Quantum walks and quantum signal processing for graph kernels/regression, with molecular numerical experiments.",
+      "implication": "Molecular quantum-walk kernels are not novel. Our CPU finite-summary RBF implementation is not this paper's full quantum algorithm.",
+      "unresolved": "Oracle/data-access and readout assumptions must be audited before using its asymptotic claims."
+    },
+    {
+      "id": "huang2021",
+      "title": "Power of data in quantum machine learning",
+      "year": 2021,
+      "status": "peer_reviewed",
+      "url": "https://arxiv.org/abs/2011.01938",
+      "evidence": "Primary abstract and established model discussion",
+      "method": "Quantum/classical learning comparison, data-dependent learnability and projected quantum models.",
+      "implication": "Large Hilbert-space dimension alone does not establish a useful quantum learning advantage.",
+      "unresolved": "Results on engineered tasks do not imply hERG advantage."
+    },
+    {
+      "id": "qal2025",
+      "title": "Quantum active learning",
+      "year": 2025,
+      "status": "peer_reviewed",
+      "url": "https://journals.aps.org/pra/abstract/10.1103/c8q9-6vy7",
+      "evidence": "Publisher abstract",
+      "method": "Uncertainty-driven data acquisition for quantum learning; reports favorable and unfavorable comparisons with random sampling.",
+      "implication": "Quantum active learning is established, and random sampling is an essential control.",
+      "unresolved": "Not direct evidence of assay-aware hERG utility."
+    },
+    {
+      "id": "yin2023",
+      "title": "Evaluating uncertainty-based active learning for accelerating the generalization of molecular property prediction",
+      "year": 2023,
+      "status": "peer_reviewed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10633997/",
+      "evidence": "Primary full text and abstract",
+      "method": "Molecular solubility/redox uncertainty and active-learning evaluation in and out of distribution.",
+      "implication": "Calibration, OOD prediction and downstream acquisition must be assessed separately.",
+      "unresolved": "Different molecular properties; no direct quantitative transfer to hERG."
+    },
+    {
+      "id": "yin2026",
+      "title": "Out-of-distribution evaluation of active learning pipelines for molecular property prediction",
+      "year": 2026,
+      "status": "peer_reviewed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41584114/",
+      "evidence": "Primary PubMed abstract and RSC paper excerpt",
+      "method": "Evidential uncertainty acquisition for solvation-energy prediction with an OOD molecular pool and random-sampling control.",
+      "implication": "OOD molecular active learning already exists. The candidate contribution is its controlled quantum increment for an assay-specific hERG task.",
+      "unresolved": "Different target property and experimental acquisition setting."
+    },
+    {
+      "id": "guo2026online",
+      "title": "Scaffold-shift uncertainty calibration in molecular activity prediction: A multi-target benchmark of coverage, efficiency, and risk-aware selection",
+      "year": 2026,
+      "status": "online_article_issue_2027",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42679554/",
+      "evidence": "Primary abstract; online article date 2026-08-31, issue February 2027",
+      "method": "Multi-target scaffold-disjoint calibration and decision-utility comparison.",
+      "implication": "Marginal coverage, conditional reliability and selection utility are distinct; calibration alone does not guarantee improved selection.",
+      "unresolved": "Full methods and target list not audited; do not assert that its target list excludes hERG."
+    },
+    {
+      "id": "hergconformal2026",
+      "title": "Physiology-Informed Calibration of hERG Cardiotoxicity Predictions via Conformal Prediction",
+      "year": 2026,
+      "status": "preprint",
+      "url": "https://scispace.com/papers/physiology-informed-calibration-of-herg-cardiotoxicity-ytmphfvlhsfp",
+      "doi": "10.26434/chemrxiv.15003992/v1",
+      "evidence": "SciSpace complete abstract and metadata, dated 2026-05-28; full text pending",
+      "method": "TDC hERG chemical prediction, physiology-derived covariates and conformal calibration; reports calibration changes without discrimination gains.",
+      "implication": "Adding hERG conformal calibration or deterministic physiology transformations alone is not a new gap.",
+      "unresolved": "Primary preprint full methods and conformal implementation still require review."
+    },
+    {
+      "id": "kras2025",
+      "title": "Quantum-computing-enhanced algorithm unveils potential KRAS inhibitors",
+      "year": 2025,
+      "status": "peer_reviewed",
+      "url": "https://www.nature.com/articles/s41587-024-02526-3",
+      "evidence": "Publisher primary article methods/results",
+      "method": "Hybrid quantum generative model, classical molecular generation/filtering, synthesis and testing of 15 candidates.",
+      "implication": "Experimental hit generation is stronger evidence than docking alone, but the authors distinguish it from definitive computational quantum advantage.",
+      "unresolved": "Target efficacy and hERG safety are distinct; the workflow is not a ready-made low-data hERG protocol."
+    },
+    {
+      "id": "embedding2022",
+      "title": "Quantum computing in pharma: A multilayer embedding approach for near future applications",
+      "year": 2022,
+      "status": "peer_reviewed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35789492/",
+      "evidence": "Primary PubMed abstract",
+      "method": "Embedded active-space quantum chemistry for pharmaceutical-relevant systems.",
+      "implication": "Electronic-structure simulation is a separate quantum route from graph kernels; requires meaningful active spaces and classical reference calculations.",
+      "unresolved": "Small active spaces do not establish quantum advantage or predictive hERG relevance."
+    }
+  ]
+}

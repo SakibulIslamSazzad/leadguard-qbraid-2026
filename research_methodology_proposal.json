@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "status": "PROPOSAL_NOT_EXECUTED_NOT_PREREGISTERED",
+  "date": "2026-11-26",
+  "working_title": "Assay aware quantum assisted active learning for hERG liability under scaffold shift",
+  "scope": "Early discovery off-target liability modelling, not complete drug discovery or clinical safety assessment",
+  "novelty_status": "Candidate joint-evaluation gap; no first-of-kind claim. Requires full-text and citation audit of closest literature.",
+  "question": "Does a quantum-derived addition to a strong classical anchor improve a budget-matched assay-selection learning curve on a fresh endpoint-compatible scaffold-disjoint cohort?",
+  "primary_hypothesis": "Quantum-mixture active learning improves normalized AP learning-curve area beyond a development-selected strongest classical acquisition pipeline and a matched diffusion-mixture acquisition pipeline.",
+  "null": "No reproducible incremental quantum contribution after matched data, acquisition and tuning.",
+  "data": {
+    "proposed_endpoint": "Human hERG functional patch-clamp IC50; positive <=10 uM, negative >10 uM. This defines a NEW task, not relabeling the old datasets.",
+    "source": "To select and pin after provenance/metadata/reuse audit; no new download or evaluation authorized by this proposal file itself.",
+    "required_fields": [
+      "structure",
+      "molecule_id",
+      "assay_id",
+      "document_id",
+      "species",
+      "target_id",
+      "assay_type",
+      "measurement_type",
+      "value",
+      "units",
+      "relation",
+      "quality_flags",
+      "source_version",
+      "document_date"
+    ],
+    "previously_seen_universe": "All 655 benchmark source rows plus all 839 NCATS source rows, including excluded external rows; normalize and audit every identity.",
+    "exclusions": "Quarantine contradictory comparable-assay labels; do not treat missing/censored-ambiguous potency as a negative; separate flux, binding and incompatible functional assays.",
+    "split": "Parent/scaffold-disjoint development, fixed calibration, acquisition pool and sealed confirmation; assay/document grouping where feasible. Temporal split only with credible document/measurement dates.",
+    "pretrained_models": "Require auditable pretraining-data provenance or exclude from confirmatory core."
+  },
+  "label_budget": {
+    "initial_training": 64,
+    "fixed_calibration": 32,
+    "batch_size": 32,
+    "batches": 2,
+    "total_budgets": [
+      96,
+      128,
+      160
+    ],
+    "training_budgets": [
+      64,
+      96,
+      128
+    ],
+    "policy": "Same calibration cost for every arm; count failures/repeats. No label-informed pool balancing. Report single-class starts, do not redraw silently."
+  },
+  "models": {
+    "classical_controls": [
+      "chem8 RBF",
+      "Morgan Tanimoto",
+      "Morgan RBF",
+      "bond-aware WL",
+      "RF or boosted trees"
+    ],
+    "anchor": "Choose using grouped development validation; retain full representations.",
+    "quantum_primary": "Frozen-family continuous-time graph-walk summaries followed by RBF; exact CPU simulation initially. Not a new graph-walk algorithm or computational advantage.",
+    "quantum_secondary": "Earlier descriptor fidelity map, only if separately fixed before runs.",
+    "mixture": "K_mix=(1-alpha)*K_C+alpha*K_Q; alpha in [0,0.1,0.25,0.5,1], PSD normalized kernels, train-only selection.",
+    "matched_additions": [
+      "diffusion summaries",
+      "classical descriptor kernel",
+      "WL kernel"
+    ],
+    "tuning": "All preprocessing, C, alpha and time profiles fitted/selected only inside grouped training folds. Set matched finite search budgets before execution; permit alpha=0.",
+    "uncertainty": "Prespecified scaffold-bootstrap predictor ensemble; training-inner-OOF probability calibration; calibration partition for reporting, not post-result policy selection."
+  },
+  "acquisition": {
+    "arms": [
+      "classical/random",
+      "classical/uncertainty_diversity",
+      "quantum_mixture/random",
+      "quantum_mixture/uncertainty_diversity",
+      "diffusion_mixture/uncertainty_diversity",
+      "classical/diversity_only"
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "policy": "Paired initial labels and starting pools; fixed batch sizes; exactly the same uncertainty/diversity rule for matched arms. Set rule/weights on development folds, then freeze.",
+    "replay": "Existing labels revealed from a pool simulate acquisition; not actual wet-lab discoveries."
+  },
+  "evaluation": {
+    "primary_metric": "Normalized trapezoidal area under held-out average-precision versus TOTAL label budget at 96/128/160; freeze all checkpoint predictions before joining test labels.",
+    "primary_contrasts": [
+      "quantum-mixture AL minus strongest development-selected classical AL",
+      "quantum-mixture AL minus matched diffusion-mixture AL"
+    ],
+    "secondary": [
+      "AUROC learning curves",
+      "Brier/log loss",
+      "frozen-threshold sensitivity",
+      "calibration and abstention error/coverage",
+      "scaffold diversity",
+      "wall-clock and measurement/assay costs"
+    ],
+    "uncertainty": "Paired test-scaffold bootstrap shared across all policies/budgets/seeds; aggregate seeds, report intervals conditional on fixed trajectories plus seed/development variation. Multiplicity adjustment for two primary contrasts.",
+    "success_proposal": "Choose a practically meaningful minimum effect and power target from development-only simulations before preregistration. Require both primary adjusted intervals above zero and effect meeting that threshold; otherwise no supported quantum increment.",
+    "test_release": "One batch evaluation after input/policy/prediction freezes. Do not choose the best checkpoint or seed on test outcomes.",
+    "conformal": "Optional diagnostics only; no guaranteed coverage under scaffold or assay shift, and report inadequate class support with 32 calibration labels."
+  },
+  "hardware": {
+    "stage": "Optional only after development feasibility; not run by this proposal",
+    "requirements": [
+      "localized-start preparation",
+      "position-register size and padding",
+      "Hamiltonian synthesis and compilation",
+      "two-qubit gate counts/depth",
+      "all molecule/start/time/shot counts",
+      "finite-shot/noise/QPU feature error",
+      "mitigation/calibration runs",
+      "queue and execution time",
+      "classical simulation comparisons"
+    ],
+    "claims": "Separate predictive, assay-efficiency, biological and computational claims. Small CPU-simulable graph walks do not demonstrate speedup."
+  },
+  "execution_gates": [
+    "Full-text/citation novelty audit",
+    "Assay-compatible data and unseen-identity feasibility",
+    "Development-only power/label-support audit",
+    "Lock all data versions and acquisition/tuning rules",
+    "Development replay with stop-if-no-increment rule",
+    "One new sealed holdout evaluation",
+    "Optional fixed-subset QPU resource pilot"
+  ],
+  "already_completed": "Old descriptor kernels, external assay-transfer evaluation, and development graph-walk comparison remain unchanged. No new empirical results in this proposal.",
+  "artifacts": [
+    "LITERATURE_METHODOLOGY.md",
+    "literature-study.json",
+    "research_methodology_proposal.json"
+  ]
+}

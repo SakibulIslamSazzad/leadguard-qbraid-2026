@@ -10,6 +10,7 @@ names = [".gitignore", "README.md", "RESULTS.md", "TEAM_SETUP.md", "requirements
 names.extend([".gitattributes", "learning_curve_protocol.json", "run_learning_curves.py", "summarize_learning_curves.py", "LEARNING_CURVES.md"])
 names.extend(["plot_learning_curves.py", "quantum_kernel_protocol.json", "run_quantum_kernels.py", "summarize_quantum_results.py", "plot_quantum_results.py", "QUANTUM_RESULTS.md", "FIGURE_STYLE.md"])
 names.append("verify_figure_fonts.py")
+names.extend(["LITERATURE_METHODOLOGY.md", "literature-study.json", "research_methodology_proposal.json"])
 names.extend(["walk_validation_protocol.json", "build_walk_features.py", "run_walk_validation.py", "summarize_walk_validation.py"])
 names.append("audit_endpoint_sources.py")
 names.extend(["run_external_predictions.py", "summarize_external_validation.py", "plot_external_validation.py"])

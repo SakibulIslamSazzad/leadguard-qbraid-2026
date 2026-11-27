@@ -4,6 +4,8 @@ Initial direction: **LeadGuard — assess hERG liability under limited labels an
 
 Private team repository: https://github.com/SakibulIslamSazzad/leadguard-qbraid-2026
 
+Research direction: [LITERATURE_METHODOLOGY.md](LITERATURE_METHODOLOGY.md) maps established methods and proposes assay-aware, budget-matched quantum-assisted active learning under scaffold shift. The 18-source evidence matrix is `literature-study.json`; `research_methodology_proposal.json` is a proposal, not a preregistered or executed study. Quantum kernels, graph walks, residual kernel mixtures and calibration already have prior art; novelty of the combined evaluation remains provisional.
+
 The initial audit and six classical baseline families are documented in [RESULTS.md](RESULTS.md). See [TEAM_SETUP.md](TEAM_SETUP.md) to share the prepared source bundle through a private GitHub repository and reproduce the environment.
 
 The 64/128/256/full training-size experiment is documented in [LEARNING_CURVES.md](LEARNING_CURVES.md), with saved protocol and aggregate results under `results/learning-curves/`.
