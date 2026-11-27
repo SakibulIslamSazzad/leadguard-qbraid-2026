@@ -1,0 +1,71 @@
+{
+  "status": "endpoint_review_incomplete_scoring_not_released",
+  "source_files_sha256": {
+    "3487958.json": "32711ea1b2503fa9de6cee7df91c25688edf4690cffe516f6b8ce2de98255fbb",
+    "3487961.json": "4ecddef104e81945695a6fa76077f09c63f904ea175ef50f41c70b0b0e16c5b6",
+    "mp6b00471_si_001.xlsx": "f184be777a817a9d6d43864fe028e7310b7cdef2e9c4f5b0231483e5c268041a",
+    "mp6b00471_si_002.pdf": "32323764a0248983e053bd34279c16246a04b3e098d2fd05db8ebc1d948eb5eb"
+  },
+  "wang": {
+    "primary_source": "https://doi.org/10.1021/acs.molpharmaceut.6b00471.s001",
+    "source_rows": 655,
+    "label_direction": "Footnote: 1 blocker, 0 non-blocker",
+    "classes": {
+      "0": {
+        "rows": 204,
+        "numeric_pIC50": 115,
+        "missing_pIC50": 89,
+        "numeric_range": [
+          1.124939,
+          4.3819518
+        ]
+      },
+      "1": {
+        "rows": 451,
+        "numeric_pIC50": 411,
+        "missing_pIC50": 40,
+        "numeric_range": [
+          4.4000077,
+          9.0
+        ]
+      }
+    },
+    "numeric_cutoff_check": "All 526 numeric pIC50 rows agree with blocker IC50 <40 uM. This is an empirical consistency check, not proof of equality or missing-value rules in the inaccessible main methods.",
+    "structural_provenance": {
+      "train_val": {
+        "structure_rows": 523,
+        "matched_source_rows": 523
+      },
+      "test": {
+        "structure_rows": 132,
+        "matched_source_rows": 132
+      }
+    },
+    "source_license_metadata": {
+      "value": 10,
+      "name": "CC BY-NC 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "original_test_labels_loaded": false,
+    "note": "The original supporting spreadsheet includes activities for the full original dataset; those source activities were inspected for endpoint provenance, not model development or new original-test evaluation."
+  },
+  "ncats": {
+    "primary_source": "https://chemrxiv.org/engage/api-gateway/chemrxiv/assets/orp/resource/item/60c749e0469df4860ef43c54/original/critical-assessment-of-artificial-intelligence-methods-for-prediction-of-h-erg-channel-inhibition-in-the-big-data-era.pdf",
+    "location": "Modeling Datasets paragraph; Table 1",
+    "verified_threshold_uM": 30,
+    "assay": "In-house thallium flux, IC50 endpoint",
+    "label_direction_evidence": "Table 1 reports 53 blockers and 786 non-blockers; pinned CSV contains 53 activity=1 and 786 activity=0",
+    "curve_ambiguity_handling": "Not specified in the inspected preprint methods; unresolved",
+    "boundary_equality": "Not specified; preserve published labels"
+  },
+  "interpretation": "Threshold and assay transfer, not a common 10 uM endpoint. Do not relabel external rows or retrain using these source activities.",
+  "gate": {
+    "evaluation_released": false,
+    "external_predictions_computed": false,
+    "missing_evidence": [
+      "Original Wang main-methods classification/exclusion rules, including missing activity assignments",
+      "NCATS treatment of ambiguous/poor-quality curves and exact boundary convention, or primary source explicitly documenting their absence"
+    ],
+    "next_action": "Inspect original full methods and linked assay protocol through a lawful accessible copy. If unavailable, explicitly amend the protocol before predictions to permit a separately labeled exploratory assay-transfer study; preserve the original frozen confirmatory gate and disclose the amendment."
+  }
+}

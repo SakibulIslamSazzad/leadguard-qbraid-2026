@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-27T01:57:04.317025+00:00",
+  "study_type": "exploratory_assay_transfer",
+  "prediction_sha256": "b7dbe107b8936ae3c711115d6fc8c454af018b6aee747c4c3deb99952707ad4d",
+  "amendment_sha256": "c0a3777572aa992a4e4e6def782103f29048f522454a94020fdce7bba53e1391",
+  "rows": 63680,
+  "models": 80,
+  "qiskit_checks": 80,
+  "training_kernel_checks": 40,
+  "development_reproduction_max_error": 2.9976021664879227e-15,
+  "external_labels_read_by_inference": false,
+  "qpu_calls": 0
+}

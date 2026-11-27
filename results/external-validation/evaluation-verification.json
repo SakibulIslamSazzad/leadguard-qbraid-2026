@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-27T01:57:47.144588+00:00",
+  "study_type": "exploratory_assay_transfer",
+  "passed": true,
+  "individual_seed_metrics": 160,
+  "summary_rows": 32,
+  "contrasts": 48,
+  "bootstrap_library_crosschecks": 480,
+  "bootstrap_max_absolute_error": 1.1102230246251565e-16,
+  "original_confirmatory_gate_passed": false,
+  "prediction_freeze_sha256": "db470b06172c53b1bcd5f922d978635259b948c49771c4660628ee5b64e3296a",
+  "post_result_tuning": false,
+  "qpu_calls": 0
+}

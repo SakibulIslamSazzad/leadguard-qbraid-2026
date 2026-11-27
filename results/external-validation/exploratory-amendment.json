@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-27T01:56:37.316871+00:00",
+  "user_instruction": "Run a clearly labeled exploratory assay-transfer comparison, with a documented amendment before predictions (recommended)",
+  "status": "exploratory_only",
+  "original_confirmatory_gate_passed": false,
+  "reason": "NCATS flux threshold 30 uM; Wang numeric labels consistent with 40 uM; missing-activity and uncertain-curve curation remain unverified",
+  "unchanged": "Cohorts, features, memberships, C, models, seeds, metrics and planned bootstrap comparisons",
+  "restrictions": "No confirmatory quantum-improvement claim or clinical safety inference. No external tuning or relabeling.",
+  "verified_preparation_hashes": 60,
+  "files_sha256": {
+    "run_external_predictions.py": "0548105c40588575c3b6d7bf5d68f96c9d55012342000e5290e97b3416a2e93c",
+    "summarize_external_validation.py": "5a8371e3a6a6c5aeca3c18af25faa9bda016d04032b68511860fb64f60eb32af",
+    "plot_external_validation.py": "43004709fc728c4965d93881700ed093f01c47705dfaa623450c4e3ab0c7ff6d",
+    "external_validation_protocol.json": "560617aeb73495e644d7a10dce979ce4bd1992c63ac8d8fd303bb1e2b98eeab6",
+    "results/external-validation/endpoint-source-audit.json": "dff7e6677a40c1dfd943f57126c99c033b36bce508ec4323d7be445ed8dc59f4"
+  }
+}

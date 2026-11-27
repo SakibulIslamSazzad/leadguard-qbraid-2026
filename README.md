@@ -73,7 +73,7 @@ For exact versions use `requirements-lock.txt`. To obtain and audit the data, ru
 
 ## Primary references
 
-External holdout preparation: see [EXTERNAL_VALIDATION.md](EXTERNAL_VALIDATION.md) and `results/external-validation/preparation-audit.json`. The NCATS source, overlap rules, chem8 comparisons, training memberships and C choices are frozen. External scoring remains unreleased pending primary-methods endpoint verification; no external performance result is available.
+External assay-transfer results: see [EXTERNAL_VALIDATION.md](EXTERNAL_VALIDATION.md). A user-authorized exploratory amendment preceded frozen predictions; the original confirmatory endpoint gate remains unmet. On 754 scaffold-disjoint molecules, parent-clean 128-example training yields mean AUROC 0.720 for standardized RBF, 0.682 for angle RBF, 0.709 for the quantum product kernel and 0.687 for the entangled kernel. Both planned entangled-versus-classical intervals include zero. All seeds and secondary comparisons are reported; no supported quantum advantage is claimed.
 
 - Challenge: https://account.qbraid.com/hackathons/2026/quantum-applications
 - TDC benchmark and protocol: https://tdcommons.ai/benchmark/admet_group/overview/

@@ -10,6 +10,8 @@ names = [".gitignore", "README.md", "RESULTS.md", "TEAM_SETUP.md", "requirements
 names.extend([".gitattributes", "learning_curve_protocol.json", "run_learning_curves.py", "summarize_learning_curves.py", "LEARNING_CURVES.md"])
 names.extend(["plot_learning_curves.py", "quantum_kernel_protocol.json", "run_quantum_kernels.py", "summarize_quantum_results.py", "plot_quantum_results.py", "QUANTUM_RESULTS.md", "FIGURE_STYLE.md"])
 names.append("verify_figure_fonts.py")
+names.append("audit_endpoint_sources.py")
+names.extend(["run_external_predictions.py", "summarize_external_validation.py", "plot_external_validation.py"])
 names.extend(["external_validation_protocol.json", "fetch_external_validation.py", "prepare_external_validation.py", "EXTERNAL_VALIDATION.md"])
 names.extend(["feature_validation_protocol.json", "run_feature_validation.py", "summarize_feature_validation.py", "plot_feature_validation.py", "FEATURE_VALIDATION.md"])
 for path in sorted((root / "results").rglob("*")):

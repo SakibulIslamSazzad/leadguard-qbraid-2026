@@ -1,0 +1,26 @@
+{
+  "status": "exploratory_complete",
+  "original_confirmatory_gate_passed": false,
+  "input_and_code_hash_checks": 67,
+  "output_sha256": {
+    "results/external-validation/bootstrap-checks.csv": "65523d88df4be92c9b814db4d20fdd63c1a3b8c3457cd9538f087919946ae011",
+    "results/external-validation/endpoint-source-audit.json": "dff7e6677a40c1dfd943f57126c99c033b36bce508ec4323d7be445ed8dc59f4",
+    "results/external-validation/evaluation-verification.json": "a6ae14c1223b8642fe7d14b4ff118e46a15704d263693c8d87faa2c10485765e",
+    "results/external-validation/exploratory-amendment.json": "c0a3777572aa992a4e4e6def782103f29048f522454a94020fdce7bba53e1391",
+    "results/external-validation/exploratory-external-comparison.pdf": "90d52125e4bec6cea5323ea5aaa1357c7efd5cd1c40bc5c16b5d10f69d9dec13",
+    "results/external-validation/exploratory-external-comparison.png": "cdecc59c74b7f803fef3ddc03eeb04b50f4a8502cfed37ebb7f9ed18e0da43c1",
+    "results/external-validation/exploratory-external-comparison.svg": "1ec815d699ae61430da58fd31a9ddf3cbb0d6cb30fbc4b4acc5f7493e4529f3f",
+    "results/external-validation/external-contrasts.csv": "98bc9c27e2ddc2880e4eb06bb303973a1402e47660b0177d3740bab8b4bccc44",
+    "results/external-validation/external-kernel-checks.csv": "8a318a79d9143a9da5547eec3d31cda43967e6dd28501c5ef53e9982154313de",
+    "results/external-validation/external-per-seed.csv": "c0109487e69af2109bf96765702cf2b6f21c525747d4501ddc1adbb421d2f91c",
+    "results/external-validation/external-summary.csv": "6eeec94996fcb0d17f775cd9d179afd723faae90262d4d58d0a76313b610f40c",
+    "results/external-validation/frozen-model-choices.csv": "3b6eece3ba2eb565ad34f82031722370f86d2a1d6b40d9d6a061e3edd1424239",
+    "results/external-validation/prediction-freeze.json": "db470b06172c53b1bcd5f922d978635259b948c49771c4660628ee5b64e3296a",
+    "results/external-validation/preparation-audit.json": "1ee9bfcc70462832964ab53f2319367680626616710a2789296d0b702130ed29",
+    "results/external-validation/preparation-freeze.json": "47b47c01e8088c2c9872fe1128ae724cb69f5b0890daaf7c827805a9e056c2ba",
+    "results/external-validation/protocol-and-model-freeze.json": "1b6ebc5b0b66a6247d4bd97825d8aa1d117401f166a9b9172ef76c350e68f492",
+    "results/external-validation/verification.json": "e9fdb7df344ee56c0735b1e4c71bc1cfed353c64abd77b2a77102f55146119b9"
+  },
+  "no_qpu_calls": true,
+  "post_result_model_tuning": false
+}
