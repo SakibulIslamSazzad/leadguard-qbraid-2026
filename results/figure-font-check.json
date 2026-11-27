@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "figures_checked": 16,
+  "figures_checked": 20,
   "checks": [
     {
       "file": "results/classical-baselines.pdf",
@@ -62,6 +62,21 @@
       ]
     },
     {
+      "file": "results/walk-validation/walk-comparison.pdf",
+      "embedded_fonts": [
+        "FNEVBR+TimesNewRomanPSMT",
+        "KXWWVQ+TimesNewRomanPS-BoldMT"
+      ]
+    },
+    {
+      "file": "results/walk-validation/walk-paired-contrasts.pdf",
+      "embedded_fonts": [
+        "CECFXM+TimesNewRomanPSMT",
+        "FPEEQL+TimesNewRomanPSMT",
+        "GOHOPE+TimesNewRomanPS-BoldMT"
+      ]
+    },
+    {
       "file": "results/classical-baselines.svg",
       "font_family": "Times New Roman"
     },
@@ -91,6 +106,14 @@
     },
     {
       "file": "results/quantum-kernels/quantum-paired-differences.svg",
+      "font_family": "Times New Roman"
+    },
+    {
+      "file": "results/walk-validation/walk-comparison.svg",
+      "font_family": "Times New Roman"
+    },
+    {
+      "file": "results/walk-validation/walk-paired-contrasts.svg",
       "font_family": "Times New Roman"
     }
   ]

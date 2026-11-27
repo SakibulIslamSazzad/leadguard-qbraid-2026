@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-27T02:09:29.983072+00:00",
+  "study_type": "development_only_exploratory",
+  "input_sha256": {
+    "walk_validation_protocol.json": "66f19475ba902c5b4a5ce4ea1e4ecd103dba110b16f87a4703b934f61dadbdf6",
+    "build_walk_features.py": "1c15e2cee37ecef3e42588e7d7e074d5f2ef83412d5b6746c4dedb84b0f437f5",
+    "run_walk_validation.py": "6d7e60c5dbdc1f169f2b4d2b48d3d6bf92a1d75f64f0e31fa2c68b086c89368c",
+    "summarize_walk_validation.py": "a2c01214b4b1955c103b1f4638f4481da3c15a4f8fa143dd4a6c07383907cb1c",
+    "requirements-lock.txt": "db039cdaf5929c8bdbdbe175b2871b1a27dac8c68f3feb1b591ef0ca28196640",
+    "data/herg/train_val.csv": "22fc4c4b6079f72b392cf2ae675d99c6927a6351377ee50c4f9f98c586a3f206",
+    "data/learning-curve-membership.csv": "dd26b88b6419023585e242428673562070b83b5b93896b095ad0d024f8ceb109",
+    "data/feature-validation-predictions.csv": "2b505f49a5712d2b3da18cf714f0a00e8624b0e5bb528818c8bae415c5ffac44",
+    "results/feature-validation/validation-per-seed.csv": "c7c8352a422b81de5fea590bf7a7627afc4db475043aed09dc7ca8434ffc7320",
+    "results/feature-validation/classical-selection-freeze.json": "6fd8faa8f190bec1656663c85dc7d3edef0a74a2e0fddd8e9b6a696f88775ae4"
+  },
+  "external_data_access": false,
+  "original_test_data_access": false
+}

@@ -1,0 +1,17 @@
+model,option,settings
+quantum_walk_rbf,long,9
+diffusion_walk_rbf,medium,2
+quantum_walk_chem8_rbf,medium,6
+diffusion_walk_chem8_rbf,medium,3
+wl_subtree,1,2
+diffusion_walk_rbf,short,10
+quantum_walk_chem8_rbf,long,8
+diffusion_walk_chem8_rbf,long,8
+wl_subtree,3,6
+quantum_walk_rbf,medium,9
+diffusion_walk_chem8_rbf,short,9
+wl_subtree,0,8
+wl_subtree,2,4
+diffusion_walk_rbf,long,8
+quantum_walk_chem8_rbf,short,6
+quantum_walk_rbf,short,2

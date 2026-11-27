@@ -55,3 +55,7 @@ All figures use Times New Roman. Install that font through an authorized system 
 ## Validation-only feature study
 
 Read `FEATURE_VALIDATION.md` and `feature_validation_protocol.json`. Run `run_feature_validation.py`, `summarize_feature_validation.py`, and `plot_feature_validation.py` in a copy without existing feature-study outputs. This study requires only the official development file, saved training/validation membership and non-outcome provenance metadata, not earlier fitted models or test files. It uses nested scaffold CV for regularization selection, then freezes classical feature selection before fixed quantum-map validation. No test evaluation is authorized by these scripts.
+
+## Molecular graph walks (development only)
+
+The graph-walk follow-up is documented in `QUANTUM_RESULTS.md` and `walk_validation_protocol.json`. After reproducing the development feature study and saved memberships, run `build_walk_features.py`, `run_walk_validation.py`, then `summarize_walk_validation.py` in a fresh copy without `results/walk-validation/` or `data/walk-validation/`. These scripts freeze code/inputs, check walk invariance and physics, tune only inside training folds, and reuse three verified development controls. They read no original test or external-validation data. Output includes all settings, conditional uncertainty and RGB/Times New Roman figures. Walks are simulated on the CPU; no QPU or quantum speedup is demonstrated.

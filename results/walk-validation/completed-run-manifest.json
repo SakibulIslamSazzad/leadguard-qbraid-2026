@@ -1,0 +1,28 @@
+{
+  "status": "complete_development_only",
+  "input_code_cache_prediction_hash_checks": 17,
+  "output_sha256": {
+    "results/walk-validation/bootstrap-checks.csv": "f9f66de3651e21fa068ac7d31eb3f429c66869354fddd211936a21d1fb4b6e19",
+    "results/walk-validation/feature-verification.json": "3d7d4e7d48c8640b10c429ecb1fef0781b139a4e6430b79abe2aaa7f0320cfb3",
+    "results/walk-validation/inner-search.csv": "196527e2453b89357de5bc361ae62e7fb5ac06a6f1fe187d21bad9845b2810fa",
+    "results/walk-validation/kernel-checks.csv": "e3126aedc52e3f9549fd8366d26098a5ee3316607baae1e8ca4219bff827dff6",
+    "results/walk-validation/paired-contrasts.csv": "a905580ddd9dc625eb4370034ada34eb90fbbe58489b83c24f23096b7b727ad0",
+    "results/walk-validation/protocol-freeze.json": "7490a60f089c0222aaec839c939ed475ebc24e2a838783483c14dcad8bafa258",
+    "results/walk-validation/run-complete.json": "ed535929308d01f53d9e5dd18d8330475592a6859eb6113e20bbe1f274a67cd1",
+    "results/walk-validation/training-selected-options.csv": "1ee841f84d1625f998c5857a31b76e7583ce58e3a5aaa40b9638c54c49ec4a45",
+    "results/walk-validation/validation-per-seed.csv": "c3d5c25c767e8d06858fe9a7c56dc26806649abfea7f05dbff03b44dd1c7605a",
+    "results/walk-validation/validation-summary.csv": "8015a758b2f52ae19eed4360337249728c9df5265db47e83a3a1e653b3bd0f2e",
+    "results/walk-validation/verification.json": "65f315043afedeca362d9e038fff0edab2a628d9278a16918fac01df4cd7896d",
+    "results/walk-validation/walk-comparison.pdf": "4f141a047e04a654e0022b2a663b6c160d3a2af20e7a9a6d1c435ea30d23265a",
+    "results/walk-validation/walk-comparison.png": "ad7bf20574c3fd223b1e7b0401ead59d8ecbe5f3e204f5c5b170bf4aac83ac38",
+    "results/walk-validation/walk-comparison.svg": "7b180f9b8ed2e441a70cc3b72872d07879bdbd7aa15863fcc5d27e3196f95b87",
+    "results/walk-validation/walk-paired-contrasts.pdf": "106b976994dc85fef47ee6a8bb3cfbde9337395798adf64e7aedcc6ec2869d6f",
+    "results/walk-validation/walk-paired-contrasts.png": "ab5710f1438c4c8b9e5f620940e0c056f0a71aad2b8fca65a60e0e9e4cebf043",
+    "results/walk-validation/walk-paired-contrasts.svg": "d6ac9d193faad6645af06d25eb490b5f69876323b17ef4406d4dbe54c83a599c"
+  },
+  "font_checks": 20,
+  "external_data_access": false,
+  "original_test_data_access": false,
+  "qpu_calls": 0,
+  "independent_confirmation": false
+}

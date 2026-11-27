@@ -1,0 +1,25 @@
+{
+  "graphs": 523,
+  "times": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "seconds": 7.820490600075573,
+  "maximum_atoms": 58,
+  "max_permutation_feature_error": 9.992007221626409e-15,
+  "permutation_graphs": 10,
+  "max_expm_error": 3.9533917949896255e-15,
+  "max_probability_conservation_error": 1.5987211554602254e-14,
+  "two_node_analytic_checks_passed": true,
+  "wl_psd_kernels": 4,
+  "external_data_access": false,
+  "original_test_data_access": false,
+  "cache_sha256": {
+    "walk-features.npz": "045496203e8e45a5bc06043998cd60544f7c6c0bb854cbb70abc3f56dce5a839",
+    "wl-kernels.npz": "3a000420eafa2630d57359e48f46a731677e9651da0b082f7538bc9eeedc39c6",
+    "graph-diagnostics.csv": "bf70c14045d4945b140bb08e148be38908cd6ed5a75a39990a659f002327e39e"
+  }
+}

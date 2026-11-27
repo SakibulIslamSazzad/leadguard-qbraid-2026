@@ -14,6 +14,8 @@ Figures use **Times New Roman**, a red/green/blue palette and vector PDF/SVG exp
 
 A subsequent **validation-only feature study** selected eight chemical descriptors (chem8), improving mean development AUROC to 0.816 versus 0.667 for PCA-8. No new test data was accessed. The fixed quantum maps still show no consistent improvement over the matched chem8 RBF. See [FEATURE_VALIDATION.md](FEATURE_VALIDATION.md); these are selection-stage development results requiring independent confirmation.
 
+A **development-only molecular quantum-walk study** now compares graph-derived RBF features with matched classical diffusion, bond-aware WL and retained Morgan/chem8 controls. At parent-clean/128, mean validation AUROC is 0.755 for quantum walks, 0.702 for diffusion, 0.760 for WL, 0.792 for the quantum+chem8 hybrid and 0.856 for chem8 alone. The planned quantum-versus-diffusion interval includes zero; no consistent quantum advantage is established. See the molecular graph walk follow-up in [QUANTUM_RESULTS.md](QUANTUM_RESULTS.md) and `results/walk-validation/`. No original-test or NCATS data was read by this follow-up.
+
 ## Challenge requirements reviewed November 25, 2026
 
 Official source: https://account.qbraid.com/hackathons/2026/quantum-applications

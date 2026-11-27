@@ -96,3 +96,61 @@ In a fresh reproduction copy, fetch and audit the dataset, then reproduce the or
 Raw structures, fitted models and row predictions remain in ignored `data/`. Only code, aggregate results and diagrams are shared. Times New Roman must be installed to reproduce the requested typography; font files are not redistributed. Qiskit circuit diagrams are human-readable text, not executable OpenQASM despite the legacy `.qasm.txt` suffix.
 
 Primary implementation reference for the Fourier control: https://scikit-learn.org/stable/modules/generated/sklearn.kernel_approximation.RBFSampler.html
+
+## Development-only molecular graph walk follow-up
+
+This is a separate exploratory study, not a rerun of the historical test comparisons above. Its scripts read only the 523 development rows, saved memberships, and prior development-validation predictions/results. They do not read the original test file, the evaluated NCATS set, or outcomes from either holdout. The validation folds have been reused across development studies, so favorable results cannot establish independent quantum advantage.
+
+The frozen design is `walk_validation_protocol.json`; exact source/data/environment hashes are in `results/walk-validation/protocol-freeze.json`. Molecules retain supplied fragments and charges. Atoms are graph vertices; bond orders weight symmetric adjacency A. The graph Hamiltonian is H=(D-A)/max(1,max weighted degree). This is not an electronic-structure Hamiltonian or a simulation of molecular binding.
+
+The continuous-time quantum transition probabilities are abs(exp(-i*t*H)) squared; matched classical diffusion uses exp(-t*H). Both average localized starts within ten atom channels (seven element groups, aromaticity, positive and negative formal charge) and summarize channel-to-channel transfer and return probabilities. These finite summaries are invariant to atom order but do not uniquely characterize every graph. Each model applies a classical RBF kernel to its summaries; this is not a quantum state-overlap kernel or a demonstrated hard-to-simulate feature map. The [classical/quantum walk distinction](https://pmc.ncbi.nlm.nih.gov/articles/PMC10217120/) motivates the controlled comparison; our specific chemical summaries are a project design choice.
+
+Both walk types use identical time-profile choices: short [0.5,1], medium [1,2,4], long [2,4,8]. Pure-walk models are primary; walk-plus-chem8 hybrids are secondary. Each training subset uses three-fold scaffold-grouped CV to select its profile and C from [0.1,1,10], with training-fold-only StandardScaler and RBF gamma. Outer validation scores do not select those options. A bond-aware [Weisfeiler-Lehman subtree kernel](https://www.jmlr.org/papers/v12/shervashidze11a.html) selects cumulative depth 0..3 and C using the same inner folds. Chem8 standardized RBF and Morgan RBF/Tanimoto controls retain their previously training-tuned settings and matching validation scores.
+
+All 20 original/parent-clean, 64/128-example, five-seed settings are retained. Primary contrasts, fixed before extraction, compare pure quantum walk against diffusion, WL, and chem8 standardized RBF at parent-clean/128. Report equal-seed mean AUROC and average precision, with all other settings and hybrids secondary. The 2,000 paired scaffold reweightings share weights across models and overlapping seeds. Three primary intervals use 98.33% levels for nominal family-wise 95% coverage; other intervals are descriptive 95%. They condition on fixed tuned fits, omit training/search uncertainty, and are not independent or selection-adjusted confirmation.
+
+Feature extraction passed two-node analytic tests, direct matrix-exponential checks, probability conservation/unitarity, atom-permutation checks on ten graphs, and four normalized WL kernel PSD checks. Maximum tested atom-renumbering error was below 1e-14. The largest graph has 58 atoms; extraction took about 8 seconds on this CPU and is classically tractable. Training made 2,880 inner-fold fits over 960 candidate settings, producing 100 new graph fits and verifying 60 reused controls. No QPU calls were made. Timings describe this run, not a fair hardware benchmark or quantum speedup.
+
+### Walk-study results
+
+Main planned setting: parent-clean, 128 training examples, equal-weight mean over the five fixed seeds. Each seed uses 51–59 additional outer validation examples; their overlap is handled in the paired scaffold reweightings.
+
+| Model | Mean validation AUROC | Mean average precision |
+| --- | ---: | ---: |
+| Quantum walk | 0.7555 | 0.8573 |
+| Classical diffusion | 0.7017 | 0.8129 |
+| Quantum walk + chem8 (secondary) | 0.7918 | 0.8807 |
+| Diffusion + chem8 (secondary) | 0.7348 | 0.8333 |
+| WL subtree | 0.7604 | 0.8528 |
+| Chem8 standardized RBF | **0.8562** | **0.9056** |
+| Morgan RBF | 0.7194 | 0.8412 |
+| Morgan Tanimoto | 0.6961 | 0.8307 |
+
+| Primary quantum-walk contrast | Mean AUROC difference | 98.33% conditional interval |
+| --- | ---: | ---: |
+| Minus classical diffusion | +0.0538 | [-0.0061, +0.1137] |
+| Minus WL subtree | -0.0050 | [-0.0938, +0.0838] |
+| Minus chem8 standardized RBF | -0.1007 | [-0.1917, -0.0151] |
+
+Pure quantum-walk summaries have a higher observed mean than matched diffusion here, but that planned interval includes zero. They perform similarly to WL and fall below the strongest retained chemical descriptor control. At original/64, original/128 and parent-clean/64, the quantum-minus-diffusion point differences are approximately -0.009, +0.002 and -0.052, respectively: no consistent gain across settings.
+
+The secondary quantum-walk-plus-chem8 model exceeds its matched diffusion hybrid by +0.0570 [0.0152, 0.1033] using a descriptive, unadjusted 95% conditional interval. It still has lower observed AUROC than chem8 alone. This isolated secondary comparison is a development signal, not a broadly supported or independently confirmed quantum advantage. No feature combination or model was selected for external evaluation from these outer-validation results.
+
+All 160 per-seed model settings, 32 aggregate rows and 44 paired contrasts are saved. All 2,000 scaffold reweightings were valid in each of the four regimes/budgets. The 480 weighted-AUROC crosschecks agreed with scikit-learn to 2.3e-16; all 100 fitted training kernels passed PSD checks. Average precision reflects the validation-set prevalence and should not be compared directly with the much less prevalent NCATS external positives from the earlier assay-transfer study.
+
+![Molecular graph walk comparison](results/walk-validation/walk-comparison.png)
+
+![Planned paired walk contrasts](results/walk-validation/walk-paired-contrasts.png)
+
+The study supports keeping chemically interpretable classical features as the current baseline. Any further walk development must remain exploratory, and independent confirmation requires a new untouched dataset; neither the original test set nor the already evaluated NCATS cohort can provide that confirmation.
+
+Reproduce in a fresh copy without existing walk outputs, after reproducing the saved development feature study and memberships:
+
+```powershell
+.\.venv\Scripts\python.exe build_walk_features.py
+.\.venv\Scripts\python.exe run_walk_validation.py
+.\.venv\Scripts\python.exe summarize_walk_validation.py
+.\.venv\Scripts\python.exe verify_figure_fonts.py
+```
+
+The feature builder refuses to overwrite a protocol freeze; the runner and summary preserve first outputs. Local walk caches, row-level diagnostics/predictions and fitted models stay in ignored `data/walk-validation/`. Shared code and aggregate audits/results live under `results/walk-validation/`; figures use Times New Roman and the established RGB colors.

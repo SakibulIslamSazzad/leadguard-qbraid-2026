@@ -1,0 +1,18 @@
+{
+  "seconds": 51.4273349000141,
+  "model_settings": 160,
+  "new_graph_fits": 100,
+  "reused_controls": 60,
+  "candidate_settings": 960,
+  "inner_fold_fits": 2880,
+  "validation_prediction_rows": 9776,
+  "external_data_access": false,
+  "original_test_data_access": false,
+  "qpu_calls": 0,
+  "output_sha256": {
+    "results/walk-validation/validation-per-seed.csv": "c3d5c25c767e8d06858fe9a7c56dc26806649abfea7f05dbff03b44dd1c7605a",
+    "results/walk-validation/inner-search.csv": "196527e2453b89357de5bc361ae62e7fb5ac06a6f1fe187d21bad9845b2810fa",
+    "results/walk-validation/kernel-checks.csv": "e3126aedc52e3f9549fd8366d26098a5ee3316607baae1e8ca4219bff827dff6",
+    "data/walk-validation/validation-predictions.csv": "fada48aa1420c8c63d609dcd7ff79c0979bed22f0e4737f50251b69698f4ec9c"
+  }
+}

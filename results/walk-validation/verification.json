@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "study_type": "development_only_exploratory",
+  "model_settings": 160,
+  "summary_rows": 32,
+  "paired_contrasts": 44,
+  "bootstrap_library_crosschecks": 480,
+  "bootstrap_max_absolute_error": 2.220446049250313e-16,
+  "external_data_access": false,
+  "original_test_data_access": false,
+  "validation_reuse": true,
+  "qpu_calls": 0,
+  "claims": "Conditional development comparisons only; no independent quantum advantage or speedup claim"
+}

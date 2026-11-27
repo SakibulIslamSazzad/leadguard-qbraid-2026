@@ -1,0 +1,5 @@
+regime,budget,union_rows,union_scaffolds,replicates,valid_all_seeds,single_class_in_any_seed
+official,64,249,158,2000,2000,0
+official,128,249,158,2000,2000,0
+parent_clean,64,217,155,2000,2000,0
+parent_clean,128,217,155,2000,2000,0
