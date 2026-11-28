@@ -1,0 +1,10 @@
+{
+  "purpose": "Presentation-only figure revision; original benchmark outputs unchanged",
+  "original_output_manifest_sha256": "81603d7a299081cafafb2a22429130d290b50ebc035faeac55ab76b97e8028eb",
+  "code_sha256": "401d0d954b271208ea380014b7c5276398ffb62487386779cdd5a166dbe685a1",
+  "sha256": {
+    "pilot-status.png": "b41e9c0753e54890ce91da87b06d553739b53d9e1cf936a01e74c3bc919afcd6",
+    "pilot-status.pdf": "59d19d89baadfef9ab55892822c321c5c9b8353206934efe09d8a8ee521c4876",
+    "pilot-status.svg": "0d4b7512276aa4989998a4b449750ea28bd5b1b9b36cec520795b547c1007ea6"
+  }
+}

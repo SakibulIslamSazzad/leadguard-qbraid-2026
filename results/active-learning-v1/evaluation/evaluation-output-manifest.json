@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-28T00:35:11.108294+00:00",
+  "status": "ONE_TIME_EVALUATION_COMPLETE_HOLDOUT_CONSUMED",
+  "exploratory_success": false,
+  "prediction_manifest_sha256": "9c1d5ca288e86a8d5e66bb661fbaed61b4a12f4c76102bffa97352a7a1832476",
+  "summary_script_sha256": "495a6b12f795d7fb16dd1fc5a6a465633eef89c9f6d2ae23bb829ad0ff7b48a0",
+  "checks": [
+    "frozen code/input hashes unchanged",
+    "sealed prediction hashes unchanged",
+    "45 seed-arm curve areas reconcile with135 checkpoints",
+    "five co-primary decisions reconcile with completion flag",
+    "10000 valid paired bootstrap replicates"
+  ],
+  "sha256": {
+    "acquisition-diagnostics.csv": "745525eed1002ff3dbbf16ae33c6b8b9417919f684f41738063b9da395622ba9",
+    "checkpoint-metrics.csv": "716730b41bd656c695f1845cc36039ddf15af0e9d891f7453b42a08474f144ce",
+    "evaluation-complete.json": "b8e61ce4183eaa852586c3df4ba8742078b6e792361c8e5fae4cc7b79161e863",
+    "evidence-sensitivity.csv": "0e6c2c098b975d8c596dab4235624bb3982f79d3121653de421bb65571053f0d",
+    "learning-curve-areas.csv": "1288503bf08a205cb2c5323be6017739175cd45aa3222729171e14b113eea7bf",
+    "mean-checkpoint-metrics.csv": "bfa54f9af9663bb168585bea157fd368e615e0cd6e48c5ca8b8e96ccf49772e3",
+    "mean-learning-curve-areas.csv": "f78c8d3f751cba2c3b0f7079dab0841ff31982df12be5dfd4b280334ef6379c3",
+    "primary-contrasts.csv": "05fa33df893940703828c08ed615d847473b01f0a46717390f6fce28195ad2d9",
+    "RESULTS.txt": "ed03138995c874ec00fd3ce6b5f01325d8820dfae5e159c54813a7c3b6f96317",
+    "secondary-policy-contrasts.csv": "de5bb2c02d189bf51c3b323b0baeef442a9f6475e3f5e8cb652422dfc7a97b32"
+  }
+}

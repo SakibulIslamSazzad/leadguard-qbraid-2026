@@ -1,0 +1,5 @@
+stratum,eligible,selected,selected_atom_counts,selected_qubits
+1-24,211,2,22;24,5;5
+25-40,2460,2,30;33,5;6
+41-48,182,2,41;44,6;6
+49-128,28,2,49;57,6;6

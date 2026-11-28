@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "date": "2026-11-27",
+  "status": "LABEL_FREE_RESOURCE_PILOT_SPECIFICATION_NOT_EXECUTED",
+  "question": "Can a prespecified ZX rewrite pipeline lower routed CX counts for fixed molecular quantum-walk circuits while preserving the intended unitary and walk summaries?",
+  "scope": "Compiler feasibility for a small, size-stratified molecular sample; no predictive, assay-efficiency, biological or computational quantum-advantage claim",
+  "prior_study": "Completed active-learning results remain unchanged and their holdout is consumed. This pilot never reads labels, predictions, model choices or performance tables.",
+  "selection": {
+    "source": "data/study-partitions-v1/seed-1-structures.csv",
+    "eligible_partitions": [
+      "initial_train",
+      "pool"
+    ],
+    "strata_inclusive_atoms": [
+      [
+        1,
+        24
+      ],
+      [
+        25,
+        40
+      ],
+      [
+        41,
+        48
+      ],
+      [
+        49,
+        128
+      ]
+    ],
+    "per_stratum": 2,
+    "rank": "SHA256 of zx-pilot-v1|candidate_id ascending; candidate_id breaks hash ties",
+    "identity": "Use supplied smiles, implicit hydrogen atoms, RDKit atom order, bond-order adjacency and charges as in the frozen graph-walk specification; parent IDs are selection keys",
+    "no_replacement": "Each eligible parent appears once. No selection by compiler results or chemistry labels. If fewer than two in a stratum, stop and amend before circuits; do not substitute a convenient molecule.",
+    "interpretation": "Two molecules per size stratum deliberately oversample large graphs; not a representative prevalence sample of the chemical population",
+    "pre_freeze_feasibility_adjustment": {
+      "date": "2026-11-27",
+      "original_strata": [
+        [
+          1,
+          24
+        ],
+        [
+          25,
+          40
+        ],
+        [
+          41,
+          64
+        ],
+        [
+          65,
+          128
+        ]
+      ],
+      "finding": "Only1 eligible non-test/non-calibration parent above64 atoms; original two-per-stratum rule stopped before writing selection or freeze",
+      "replacement_eligible_counts": [
+        211,
+        2460,
+        182,
+        28
+      ],
+      "reason": "Split the populated41-64 range at48 and include the scarce larger graph in49-128; retain eight total structures and deterministic hash selection",
+      "compiler_outcomes_accessed": false,
+      "labels_or_predictions_accessed": false
+    }
+  },
+  "walk": {
+    "hamiltonian": "H=(D-A)/max(1,max weighted degree), symmetric A with bond orders1/1.5/2/3. Same channels and summaries as walk_validation_protocol.json and al_features.py. This is a graph Hamiltonian, not electronic structure.",
+    "times": [
+      1,
+      2,
+      4
+    ],
+    "encoding": "q=max(1,ceil(log2(n))) position qubits, m=2^q; embed H in top-left n-by-n block of an otherwise zero m-by-m matrix. U=exp(-itH_padded), so unused states evolve as identity. No ancillas.",
+    "reference": "Dense CPU eigendecomposition and independent scipy expm agreement. Freeze all24 matrices and source atom mappings before any compiler outcomes.",
+    "preparation": "For every localized start j in0..n-1, prepare computational basis |j> using X gates from all-zero state; qubit0 is least-significant bit. Measure all q position bits. Uniform channel averaging is classical averaging of localized starts, not coherent amplitude encoding.",
+    "measurement_accounting": "Record sum(n) times3 source/time circuits per pipeline/target/seed for full feature reconstruction, including every start; report at8192 shots per source/time setting as a projected budget only. No shots or QPU executed in phase1. Padding outcomes must not be discarded/renormalized."
+  },
+  "common_source": {
+    "construction": "Qiskit UnitaryGate for each reference U, synthesized once to ['rz','h','cx'] with optimization_level0, approximation_degree1.0, unitary_synthesis_method default, seed_transpiler0. Save matrix and exact QASM/artifact hashes.",
+    "sharing": "Every pipeline receives a copy of the same common synthesized circuit. Charge common matrix construction/synthesis separately; do not give only one branch a synthesis advantage.",
+    "conversion": "QASM2/PyZX conversion must preserve all arbitrary rotation angles and global equivalence within numerical tolerances. No undocumented rounding, phase snapping, Clifford+T conversion or use of Clifford+T-only optimizers. A conversion failure is an outcome, not permission to change methods."
+  },
+  "pipelines": [
+    {
+      "id": "standard",
+      "rewrite": "None; common source directly to final Qiskit compilation",
+      "role": "baseline"
+    },
+    {
+      "id": "zx_full",
+      "rewrite": "PyZX Circuit.to_graph; full_reduce; extract_circuit(optimize_czs=True,optimize_cnots=2,up_to_perm=False); preserve arbitrary phases",
+      "role": "primary intervention"
+    },
+    {
+      "id": "zx_teleport",
+      "rewrite": "PyZX Circuit.to_graph; teleport_reduce; Circuit.from_graph; no additional heuristic search",
+      "role": "prespecified secondary intervention"
+    }
+  ],
+  "final_compilation": {
+    "basis_gates": [
+      "rz",
+      "sx",
+      "x",
+      "cx"
+    ],
+    "primary_connectivity": "Bidirectional nearest-neighbor line on q logical qubits; edges(i,i+1) and(i+1,i)",
+    "secondary_connectivity": "All-to-all directed connectivity on the same q qubits",
+    "initial_layout": "Identity [0..q-1] for every pipeline",
+    "routing_method": "sabre",
+    "optimization_level": 3,
+    "approximation_degree": 1.0,
+    "seed_transpiler": [
+      1,
+      2,
+      3
+    ],
+    "mapping": "Undo final logical-to-physical layout when checking matrices and probabilities; include all inserted routing gates in resource counts. Validate endian and nonidentity-layout handling synthetically before implementation freeze.",
+    "pairing": "Same source, target, seed, basis, layout, routing and final compiler level. No best-seed or best-target reporting. ZX overhead is additional and reported, not asserted equal runtime.",
+    "planned_counts": "8 molecules x3 times=24 common sources; 24 x3 pipelines x2 targets x3 seeds=432 final compilation records. ZX rewrite outputs are generated once per common source/method and shared across final seeds/targets; report raw and amortized timing."
+  },
+  "verification": {
+    "phase_alignment": "For target U and candidate V in logical wire order, phi=arg(trace(U^dagger V)); compare U to exp(-i*phi)V. Near-zero overlap is a verification failure, not a free phase choice.",
+    "requirements": [
+      "All matrices finite and unitary to normalized Frobenius residual<=1e-8",
+      "Every stage agrees with target U: normalized Frobenius error<=1e-8 and spectral operator error<=1e-7 up to global phase",
+      "Every physical localized-start position distribution has total variation distance<=1e-7 from reference and padding leakage<=1e-10",
+      "Maximum absolute error in the fixed channel-transfer/return/base summaries<=1e-6; assess all localized starts, all three times and every compiled seed/target",
+      "Final circuits use exactly q qubits, allowed basis gates and permitted two-qubit connections; do not omit SWAP decompositions or state preparation when estimating end-to-end cost"
+    ],
+    "synthetic_checks_before_execution": [
+      "two-node analytic walk",
+      "disconnected graph and zero-degree handling",
+      "non-power-of-two padding",
+      "atom/bit order and final-layout permutation",
+      "arbitrary-angle QASM/PyZX roundtrip",
+      "global-phase equivalence",
+      "negative test of a deliberately changed rotation",
+      "all source/start counts and full feature reconstruction"
+    ]
+  },
+  "metrics": {
+    "primary": "Routed evolution-only CX count: r=(CX_standard-CX_zx_full)/max(1,CX_standard). Use matched source/time/seed on line topology. Preserve zero-baseline cases and flag them.",
+    "aggregation": "First take median r across three compiler seeds for each molecule/time; then mean across three times for each molecule; primary summary is median across the eight molecule values. Report all24 source values and eight molecule summaries; no significance/power inference from eight selected molecules.",
+    "depth_guard": "Compute two-qubit-layer depth ratio depth_zx_full/max(1,depth_standard) with the same seed/time/molecule aggregation; median across molecules must be<=1.05 for primary success.",
+    "secondary": [
+      "Total circuit depth",
+      "Two-qubit-layer depth",
+      "Count every one-qubit gate by type",
+      "Pre-routing CX count",
+      "ZX vertex/edge counts before/after rewrite",
+      "Common synthesis, conversion, rewrite, extraction, routing and verification wall times separately",
+      "Process peak memory if measurable and static artifact sizes, clearly distinguished",
+      "All-to-all results and zx_teleport contrasts, descriptive only",
+      "Per-start end-to-end preparation+evolution+measurement counts",
+      "Matrix/distribution/feature errors and all failures"
+    ],
+    "success": "Feasible resource reduction only if every zx_full primary case passes correctness and completes within caps, primary median CX reduction>=0.20, at least6 of8 molecule summaries show strictly positive CX reduction, and depth guard passes. zx_teleport cannot rescue a failed primary criterion.",
+    "interpretation": "20% and depth guard are engineering targets, not power-derived or clinically relevant thresholds. No assumption that reducing CX improves predictive AP or always reduces hardware error. Dense synthesis may be expensive and small walks are CPU-simulable."
+  },
+  "execution_limits": {
+    "threads": 1,
+    "concurrency": 1,
+    "wall_limit_seconds_per_stage": 300,
+    "memory_limit_GiB_per_worker": 8,
+    "policy": "Enforce limits with an isolated worker and external supervisor. Record common-synthesis, rewrite/extraction and final-compile timeouts separately. Do not retry different settings after failure. A transient interruption may rerun the identical job with an audit log; include all spent runtime.",
+    "failure_accounting": "All432 planned final records must appear with status, even when upstream failure prevents execution. No silent successful-case-only medians or size-bin replacement; any missing/failed primary zx_full case means no primary success claim."
+  },
+  "environment": {
+    "isolation": "New .venv-zx-pilot environment; do not modify the completed study .venv or requirements-lock.txt",
+    "core_versions": "Use existing pinned Qiskit, RDKit, NumPy and SciPy versions where compatible. Resolve/pin PyZX and transitive dependencies in a separate complete lock before execution. A compatibility conflict requires a documented environment decision before circuits.",
+    "implementation_gate": "Freeze the validated construction/compiler/verification/supervisor scripts, resolved environment lock, selected structures and24 reference-source artifacts before obtaining comparison results. Prospective adapters may use library APIs, but no scientific grid/pipeline changes without versioned amendment."
+  },
+  "noise_and_hardware": "Not part of phase1. After compiler correctness/resources are understood, any noise/shot/QPU extension requires its own pre-result protocol defining noise channels, rates, starts, shot budgets and simulator/backend. No inferred fidelity benefit from gate counts alone; no live cloud costs or QPU jobs in this pilot phase.",
+  "outputs": {
+    "private": "data/zx-pilot-v1: selected structures, matrices, circuits, per-start outputs and raw logs",
+    "shared": "results/zx-pilot-v1: aggregate selection audit, protocol/input hashes; later all planned compilation records, failures and resource summaries",
+    "figures": "Times New Roman; standard blue#2465B6, zx_full red#C53645, zx_teleport green#16815B; PNG300dpi/PDF TrueType/SVG text"
+  },
+  "references": [
+    "https://pyzx.readthedocs.io/en/stable/simplify.html",
+    "https://pyzx.readthedocs.io/en/stable/api.html",
+    "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.transpiler.generate_preset_pass_manager",
+    "https://arxiv.org/abs/2406.01095"
+  ],
+  "claims_and_novelty": "A benchmark proposal, not an established novel algorithm or first application. ZX architecture search already exists; this phase uses semantics-preserving rewrites only. Category-theoretic composition organizes circuits; it is not an additional molecular predictive signal."
+}

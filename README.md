@@ -88,3 +88,21 @@ External assay-transfer results: see [EXTERNAL_VALIDATION.md](EXTERNAL_VALIDATIO
 - qBraid provider setup: https://docs.qbraid.com/v2/sdk/user-guide/providers/getting-started
 - RDKit installation: https://www.rdkit.org/docs/Install.html
 - Organizer-recommended chemistry perspective: https://doi.org/10.1021/acs.jctc.2c00574 (linked by organizer; full text was not accessible in this review).
+
+## Candidate partition freeze
+
+The completed active-learning evaluation did not meet the joint quantum-increment criterion; its holdout is consumed. The separate [ZX resource-pilot protocol](ZX_PILOT_PROTOCOL.md) specifies a label-free, size-stratified compiler comparison. Its protocol/selection freeze does not execute compilation or change the predictive study.
+
+Runner/evaluator code and synthetic validation are described in [the implementation guide](ACTIVE_LEARNING_IMPLEMENTATION.md). Both study commands require explicit execution flags and frozen hashes. Implementation validation does not fit actual study models or score the actual holdout.
+
+Admission and analysis rules are now specified in [the frozen active-learning protocol](ACTIVE_LEARNING_PROTOCOL.md): exploratory pooled patch-clamp replay, nine arms, five seeds, total label budgets 96/128/160. The condition-harmonized confirmatory gate remains closed. Runner implementation and its verification/hash freeze come before model fitting.
+
+See [assay methods and partitions](ASSAY_METHODS_AND_PARTITIONS.md) for the provisional 3,593-molecule cohort freeze, five initial sets and source-methods limitations. No models were run; confirmatory methods and analysis gates remain open.
+
+## ZX pilot implementation status
+
+The isolated ZX environment passed 14 checks and all24 common sources were frozen before comparison. The completed432-case benchmark has336 valid records,72 blocked by parser failures and24 final-verification failures. The primary engineering criterion was not met. See [results](results/zx-pilot-v1/BENCHMARK_RESULTS.txt), [summary figure](results/zx-pilot-v1/pilot-status.png), [followup proposal](ZX_FOLLOWUP_PROPOSAL.md), [implementation details](ZX_PILOT_IMPLEMENTATION.md) and [hackathon alignment](HACKATHON_ALIGNMENT.md).
+
+## ZX diagnostic followup completed
+
+The separately frozen v2 diagnostics validated direct import on all24 common sources and108 synthetic import/rewrite cases at the original tolerances. All24 saved final-compilation failures were reconciled; fixed controls reproduce loss at levels2/3 but pass at0/1 on the selected diagnostic case. Small-angle controls identify a plausible specialization mechanism; exact pass attribution remains open. No revised resource benchmark has run. See [diagnostic findings](ZX_V2_DIAGNOSTICS.md) and [Discord recruitment draft](DISCORD_RECRUITMENT_POST.md).

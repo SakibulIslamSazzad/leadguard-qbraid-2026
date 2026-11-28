@@ -1,0 +1,23 @@
+ZX resource pilot results
+
+Engineering criterion not met.
+
+{
+  "status": "BENCHMARK_COMPLETE",
+  "records": 432,
+  "failed_records": 96,
+  "primary_all_correct": false,
+  "primary_success": false,
+  "claims": "Compiler resource feasibility only; no predictive, hardware fidelity or quantum speedup claim"
+}
+
+All432 planned records reconciled against the frozen job plan.
+Successful compiled artifacts independently verified: 336.
+Common-source and cached-rewrite costs are listed separately from final compilation.
+RSS is process-tree memory sampled every50ms, not an OS hard cap or guaranteed true peak.
+Inspect failed-stages.csv for parser/conversion failures versus numerical verification failures. An upstream parser failure is not evidence that the intended ZX rewrite changes the physics or cannot reduce resources.
+An incomplete primary pipeline cannot support a resource-success claim; successful-case-only gains are not substituted for the frozen criterion.
+Quantum compiler changes preserve the computation; gate reductions do not imply better hERG prediction.
+No QPU/noisy-shot run was performed. Measurement counts and shot budgets remain projections.
+The completed predictive study remains negative under its frozen joint criterion.
+Startup eligibility remains unconfirmed in this conversation; user reports contacting the organizers.

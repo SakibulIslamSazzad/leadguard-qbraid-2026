@@ -1,4 +1,5 @@
 .venv/
+.venv-zx-pilot/
 data/
 __pycache__/
 .env

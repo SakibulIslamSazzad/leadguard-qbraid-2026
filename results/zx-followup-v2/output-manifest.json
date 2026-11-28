@@ -1,0 +1,24 @@
+{
+  "status": "POST_V1_DIAGNOSTICS_AND_IMPORT_VALIDATION_COMPLETE",
+  "frozen_sources_validated": 24,
+  "synthetic_import_rewrite_cases": 108,
+  "saved_failures_reconciled": 24,
+  "fixed_compiler_controls": 6,
+  "synthetic_compiler_controls": 32,
+  "all_existing_tolerances_unchanged": true,
+  "v1_files_unchanged": true,
+  "resource_benchmark_rerun": false,
+  "raw_artifact_files": 32,
+  "raw_manifest_sha256": "cd91b4833fd8b0972402a07a140365dc71513d16f59ce9fab86e3091bc093215",
+  "report_sha256": "843c834f69a29972f39c20ae0570e4eb5b7f15ab2a117bac115f89c941ecfe26",
+  "sha256": {
+    "all24-direct-import-checks.csv": "eefeb1bf442d450fbd9cbd120b910f0a3e79e0c79f557fe3b6d8858886aeee5a",
+    "all24-failure-reconciliation.csv": "7cf80b4da014f6edcb73bc8baa8da71230dda59e03b0dfea032a995c14a673d6",
+    "diagnostic-freeze.json": "504f7314d3b2c3ebf402e84b9abd1d79e1594123484bd951d1c97f871cbdf5d1",
+    "fidelity-diagnostics-complete.json": "407b450fda2e4a5274efcabfb016b15d959a31a587262ca0f9936a8b02733083",
+    "fixed-compiler-controls.csv": "34ea560cbb903fd140788fc16c6df573ea4d8a23a850f8e1920ba8395e0e03e8",
+    "import-validation-complete.json": "f2e062a2eeb4dc1f831954a079bf26f8c65add38bb1f8a0920f56b21576cfa3b",
+    "synthetic-import-and-rewrite-checks.csv": "fa6ea3c40e43233887d00ac444b06c7ee9eb8fce22b8b86127d2da1e843f669b",
+    "synthetic-small-angle-controls.csv": "01cd094bc383d9fe40f73df16c01e08097f463c07f3ea6c596471a1708811077"
+  }
+}

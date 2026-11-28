@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-28T01:13:43.944366+00:00",
+  "study_date": "2026-11-27",
+  "status": "LABEL_FREE_RESOURCE_PILOT_SPECIFICATION_NOT_EXECUTED",
+  "molecules": 8,
+  "reference_matrices_planned": 24,
+  "final_compilations_planned": 432,
+  "position_qubits_max": 6,
+  "localized_start_time_settings_per_pipeline_target_seed": 900,
+  "projected_shots_per_pipeline_target_seed": 7372800,
+  "labels_read": false,
+  "prediction_files_read": false,
+  "circuit_compilation_executed": false,
+  "environment_modified": false,
+  "implementation_freeze_pending": true,
+  "input_sha256": {
+    "zx_pilot_protocol.json": "0286ab3ccb33059fa74806cae3a71a53a887373f1a37004fcadf8016d5f2344a",
+    "ZX_PILOT_PROTOCOL.md": "927757b5bb5e61d59eef06b8f5ce73c4feb50d776144d0286ab1e40f3ab33948",
+    "freeze_zx_pilot_protocol.py": "0a5068ce02b5f52e9eccdb9c8eb81500d042ba08e0f62c3bcad172362567a826",
+    "data/study-partitions-v1/seed-1-structures.csv": "ccabc9ada70fb157d5c5d8e885d4454851f6c9f10e2ed52332ea440b5429f637",
+    "requirements-lock.txt": "db039cdaf5929c8bdbdbe175b2871b1a27dac8c68f3feb1b591ef0ca28196640",
+    "walk_validation_protocol.json": "66f19475ba902c5b4a5ce4ea1e4ecd103dba110b16f87a4703b934f61dadbdf6",
+    "al_features.py": "95b2fe3849e0f351872e2351d8efa787369d49a2a9aed5b58cf7820bf8fa6ff7",
+    "results/active-learning-v1/evaluation/evaluation-output-manifest.json": "3d9f79c4658a14b40402d61ebc19bed10326f3e79360dbe387e5316aaa2367f9"
+  },
+  "output_sha256": {
+    "data/zx-pilot-v1/selected-structures.csv": "2327aafac53058d2e1dae0c7d48768ee095cbd121e6feab28b2ced89b8dcdc97",
+    "data/zx-pilot-v1/planned-compilations.csv": "7b686b4463da4e6a3cb5ed55e28066c2b2c1bc18848d6954e3053387805d9f11",
+    "results/zx-pilot-v1/selection-audit.csv": "2fbc9f0e18133cbdda19780e3e6500a9f4e09fbd7a3a3b8af985fc823b3725b7"
+  }
+}

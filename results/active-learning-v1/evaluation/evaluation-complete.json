@@ -1,0 +1,16 @@
+{
+  "synthetic": false,
+  "exploratory_success": false,
+  "valid_bootstrap_replicates": 10000,
+  "skipped_replicates": 0,
+  "intervals_reliable": true,
+  "prediction_manifest_sha256": "9c1d5ca288e86a8d5e66bb661fbaed61b4a12f4c76102bffa97352a7a1832476",
+  "seconds": 62.38966929994058,
+  "runner_seconds": 681.5990291000344,
+  "feature_seconds": 53.70551360002719,
+  "feature_storage_bytes": 139390972,
+  "memory_scope": "resident feature arrays and sparse WL matrices only; excludes transient solver memory, Python objects and process RSS",
+  "maximum_atoms": 83,
+  "fit_count": 2970,
+  "claims": "Conditional exploratory predictive comparison only; no power, QPU speedup or biological-advantage claim"
+}

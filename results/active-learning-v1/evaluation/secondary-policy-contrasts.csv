@@ -1,0 +1,16 @@
+first,second,seed,difference,interpretation
+quantum_AL,quantum_random,1,0.013508138881751286,descriptive_only
+quantum_AL,quantum_random,2,0.031517155918111994,descriptive_only
+quantum_AL,quantum_random,3,0.13669446628134674,descriptive_only
+quantum_AL,quantum_random,4,-0.05328946137331958,descriptive_only
+quantum_AL,quantum_random,5,-0.035097756537166735,descriptive_only
+chem8_AL,chem8_random,1,0.0201015582081574,descriptive_only
+chem8_AL,chem8_random,2,-0.005416290936812396,descriptive_only
+chem8_AL,chem8_random,3,0.08776531447281988,descriptive_only
+chem8_AL,chem8_random,4,-0.014628138308941496,descriptive_only
+chem8_AL,chem8_random,5,0.00897637156411446,descriptive_only
+chem8_AL,chem8_diversity,1,0.06433101377454509,descriptive_only
+chem8_AL,chem8_diversity,2,-0.02148870276367254,descriptive_only
+chem8_AL,chem8_diversity,3,-0.02188503320869284,descriptive_only
+chem8_AL,chem8_diversity,4,0.027082792018951807,descriptive_only
+chem8_AL,chem8_diversity,5,0.026010516900150216,descriptive_only

@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-27",
+  "type": "pre-execution documentation correction",
+  "reason": "Repaired Windows UTF-8 mojibake and aligned prose with the already frozen machine-readable final strata. Scientific JSON and selected structures/jobs unchanged.",
+  "prior_freeze": "protocol-freeze-before-documentation-correction.json",
+  "previous_document_sha256": "fcd4fdbbdbe5ee63e29040a3c10df5b81f1883b1eb8928a711e124e55f5dba40",
+  "corrected_document_sha256": "927757b5bb5e61d59eef06b8f5ce73c4feb50d776144d0286ab1e40f3ab33948",
+  "compilation_executed": false
+}

@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-27T18:27:08.932318+00:00",
+  "status": "FROZEN_EXPLORATORY_RETROSPECTIVE_PROTOCOL_NO_PREDICTIONS",
+  "study_date": "2026-11-27",
+  "externally_preregistered": false,
+  "current_cohort_models_fitted": false,
+  "current_cohort_predictions_generated": false,
+  "test_labels_read_for_metrics": false,
+  "implementation_freeze_required": true,
+  "checks": [
+    "all prior membership hashes unchanged",
+    "3593 parents and fixed partition sizes across five seeds",
+    "shared test/calibration IDs",
+    "component/scaffold/document separation",
+    "96/128/160 total label accounting",
+    "nine unique arms",
+    "five primary contrasts",
+    "matched quantum/diffusion grids include alpha zero",
+    "synthetic AP and normalized learning-curve area",
+    "91800 required prediction rows"
+  ],
+  "sha256": {
+    "assay_admission_rules.json": "2b17020c2e33c99b3952b364f3d43d9087b9e96d0e424bd14441651cb1842d62",
+    "active_learning_protocol.json": "0dbfc4b89adc546b3d7e50c0fa0aee782077b4655d47f847f0c0909664e90809",
+    "ACTIVE_LEARNING_PROTOCOL.md": "abe1efc2985af776d492003ca7ced95807a238902aeabed73798ed17afe2fb82",
+    "freeze_active_learning_protocol.py": "aa86c689d64cf70582d28c3e5739f6ffa4402b33c0ef524b3b8ffaa8cf7dfabf",
+    "requirements-lock.txt": "db039cdaf5929c8bdbdbe175b2871b1a27dac8c68f3feb1b591ef0ca28196640",
+    "walk_validation_protocol.json": "66f19475ba902c5b4a5ce4ea1e4ecd103dba110b16f87a4703b934f61dadbdf6",
+    "build_walk_features.py": "1c15e2cee37ecef3e42588e7d7e074d5f2ef83412d5b6746c4dedb84b0f437f5",
+    "assay_audit_protocol.json": "c0f48433faaba4bd0cb48e4dda55cb7563ad264d218367217611e19a7cf1d108",
+    "results/study-partitions-v1/freeze-manifest.json": "bce6082c9cb574f6debc6dd371bb333d8fc0b56a5dcda6007466b3e3ad55b5e3",
+    "results/study-partitions-v1/assay-methods-review.json": "52bf69a63e770cda449b9f736c6a4db1c2820c56b75d8eca4f22b2183b7a695e",
+    "results/study-partitions-v1/partition-counts.csv": "75c449ee8d14d5b99b5a16e6bca69c61fc6e0d8f660f4e8011338c30b270957d"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-28T15:03:45.849013+00:00",
+  "status": "COMPLETE_FROZEN_PILOT_VERIFIED",
+  "planned_and_observed_records": 432,
+  "successful_artifacts_verified": 336,
+  "primary_success": false,
+  "implementation_manifest_sha256": "91b74c40fe48969fe9eec18e6724857ab99f81dd7ec5c9abc5a1ee1b99388ee2",
+  "summary_code_sha256": "1dfccec17064471f71c527b55033a668974d3b2ff2c72c0a4e4e466f2ffa354c",
+  "sha256": {
+    "all-stage-resources.csv": "257d67d48a133fccf7398dda0b5664fec126244157be6ef39e6efc4d6dca0f46",
+    "benchmark-complete.json": "f56fac15225fe32846a2acc332ebd592695d775277d8b84bef9c86e05ccaaa32",
+    "BENCHMARK_RESULTS.txt": "28cf40ffd0be5b9f44cfc5aa40f5fb7e71108a6f2fd2608af4d8d1dfdf365760",
+    "compilation-records.csv": "8c249c284f47ea033d3f8be8c0d44ba0d2511a34000ebbe837dd80f85f058683",
+    "documentation-amendment.json": "1c00c100c3b89f36105971dafca3cac23d0d893323dc4506ff02b01b6252dde2",
+    "failed-stages.csv": "f240408f039efce2422626553ae8e6a5da8fab755a0f2d5d5fb3d2364f9530ff",
+    "implementation-freeze.json": "91b74c40fe48969fe9eec18e6724857ab99f81dd7ec5c9abc5a1ee1b99388ee2",
+    "implementation-status.json": "40280fbfdbedd451f0063c0287c5314f59860868765eb3bc12a2f06d5c3ca72a",
+    "implementation-validation.json": "2a56df08137acfb2e31b4e9fefe8e49d990fdf3b6dfef7a5041a35bb79ca5017",
+    "pilot-overview.pdf": "937d6dab4896b216e0805996500dee6a1da49b20d30a8ae0234ea59e2fafceac",
+    "pilot-overview.png": "2276955ccc1d6a8ea5776a0e2517b64a433062391ab70a0818f50a510050a8d7",
+    "pilot-overview.svg": "2fe881b7fa906c9778cc42963cd22e82eddb6f7b9d23827c55a20ee67a946fb3",
+    "protocol-freeze-before-documentation-correction.json": "3f1e73f48064a0189b463d516eeb7b73d60729abce438881906008157265baa1",
+    "protocol-freeze.json": "5d4730d5206b0193d1e991678b34e814a0ff269153195e2a7b552061c62dc1e1",
+    "reference-freeze.json": "34c8075457e5809b26431a98ea93470c0183130dc3cd58d99400795f29f6fd47",
+    "reference-preparation.csv": "e6b6da39e845f38a2fa8f929c3d67bcef13822f43919f0e4d4bb810e06bea604",
+    "selection-audit.csv": "2fbc9f0e18133cbdda19780e3e6500a9f4e09fbd7a3a3b8af985fc823b3725b7",
+    "stage-resource-summary.csv": "14362189d107fad7f7e05506158ec9e9c613422e488d5eab0ad806c8d7bae796",
+    "status-counts.csv": "d9e54046cde3fbc8489117fb7c49472d32f83344a9070a02b2afa17598f7d639"
+  }
+}

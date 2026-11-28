@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "status": "candidate_membership_freeze_not_confirmatory_release",
+  "cohort": "ChEMBL37 audit v2, unseen parents and unseen historical scaffolds",
+  "test": "Preserve existing joint scaffold/document feasibility holdout exactly",
+  "calibration_size": 32,
+  "initial_training_size": 64,
+  "seeds": [1, 2, 3, 4, 5],
+  "selection": "SHA256 rank whole components using partition-v1|role|seed|sorted candidate IDs; greedily accept if component fits remaining quota; no labels consulted",
+  "budgets": {"initial_total_labels": 96, "acquisition_batch_sizes": [32, 32], "final_total_labels": 160},
+  "limitations": [
+    "Exact-size component selection favors smaller components; no label-aware rerolls permitted",
+    "Labels exist locally and have been audited; blinding is operational, not cryptographic",
+    "Calibration labels count toward every policy budget; historical development is additional research overhead",
+    "Pooled patch-clamp endpoints do not establish identical assay conditions",
+    "Twelve-document sentinel review cannot certify the entire cohort"
+  ],
+  "release_gates": ["Resolve admissibility and prespecify treatment of unknown assay conditions", "Freeze models, acquisition rules, tuning, inference and power limitations before predictions"],
+  "prohibited_in_this_step": ["Model fitting", "Predictions", "Performance-based split selection"]
+}

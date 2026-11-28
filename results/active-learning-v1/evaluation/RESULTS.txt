@@ -1,0 +1,58 @@
+LeadGuard frozen active-learning evaluation — 27 November 2026
+
+Conclusion: no supported quantum increment under the prespecified joint success criterion.
+This is an exploratory pooled patch-clamp retrospective replay, not a powered confirmatory trial.
+
+Primary metric: mean normalized area under AP versus TOTAL labels 96/128/160, equal weight to five seeds.
+Average precision is not AUROC; the learning-curve area is (AP96 + 2*AP128 + AP160)/4.
+
+ALL ARMS
+                    mean      min      max
+arm                                       
+wl_AL           0.660479 0.623340 0.684380
+quantum_AL      0.640465 0.565562 0.703928
+chem8_AL        0.633473 0.565562 0.700296
+quantum_random  0.621799 0.554627 0.690420
+chem8_diversity 0.618663 0.538479 0.701632
+diffusion_AL    0.616878 0.553938 0.701873
+chem8_random    0.614113 0.541655 0.685559
+rf_AL           0.544072 0.446029 0.645532
+morgan_AL       0.496796 0.398372 0.623112
+
+FIVE CO-PRIMARY CONTRASTS: quantum_AL minus comparator
+  comparator  mean_difference  lower_99  upper_99  positive_seeds  leave_one_seed_out_min  leave_one_seed_out_max  passes
+    chem8_AL         0.006992 -0.027952  0.047753               3               -0.006735                0.021704   False
+   morgan_AL         0.143669  0.082876  0.199236               4                0.125687                0.193974    True
+       wl_AL        -0.020014 -0.072008  0.032054               2               -0.042013                0.004687   False
+       rf_AL         0.096393  0.043503  0.143409               4                0.074926                0.125465    True
+diffusion_AL         0.023587 -0.006882  0.051089               4               -0.004862                0.044993   False
+
+Both Morgan and RF contrasts pass their individual thresholds. Chem8, WL and diffusion do not; all five were required.
+Positive evidence against weaker controls does not establish an increment over the strongest tested classical baseline.
+The quantum-versus-WL interval crosses zero: the lower quantum point estimate does not establish inferiority either.
+
+FINAL BUDGET (160 total labels): descriptive, not a replacement for the primary curve metric
+                      ap    auroc    brier  log_loss  sensitivity  specificity
+arm                                                                           
+wl_AL           0.675879 0.708257 0.221505  0.633838     0.711111     0.588473
+chem8_random    0.666831 0.684931 0.229621  0.651702     0.630631     0.679539
+quantum_random  0.665654 0.677349 0.230154  0.652553     0.638438     0.650144
+diffusion_AL    0.659404 0.673266 0.234977  0.662014     0.648048     0.605764
+quantum_AL      0.642733 0.656926 0.233595  0.660309     0.678679     0.569452
+chem8_AL        0.640604 0.659158 0.234051  0.660795     0.628829     0.630548
+chem8_diversity 0.629972 0.644265 0.235502  0.663487     0.533934     0.662824
+rf_AL           0.567834 0.583310 0.245151  0.683226     0.594595     0.524496
+morgan_AL       0.525290 0.522124 0.250927  0.695070     0.584985     0.453602
+
+10,000/10,000 valid paired joint-component bootstrap replicates; no skipped replicates.
+99% two-sided percentile intervals per co-primary contrast (approximate Bonferroni familywise 95%).
+Intervals are conditional on fixed trajectories; five overlapping seeds are not five independent campaigns.
+No statistical power, equivalence, biological benefit or computational speedup claim is supported.
+
+Evidence sensitivity: zero test molecules have all contributing source methods at least tier B; all 680 have at least one tier-C source.
+The verified-method subset is insufficient for evaluation. Unknown assay conditions remain a limitation of the entire test cohort.
+
+The evaluator ran once on the complete sealed prediction batch. No model/grid/acquisition rule was changed after test access.
+Runner: 135 checkpoints, 2,970 model fits, no fallbacks; 91,800 test probability rows sealed before evaluation.
+Code/input/prediction hashes verified again after evaluation. Raw predictions and label files remain ignored/local.
+Next scientific work must be separately versioned and labeled post-evaluation; this holdout is now consumed.

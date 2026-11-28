@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "date": "2026-11-27",
+  "status": "FROZEN_EXPLORATORY_RETROSPECTIVE_PROTOCOL_NO_PREDICTIONS",
+  "scope": "hERG liability prediction under scaffold/document shift; prospective methods specification, not external preregistration or a powered confirmatory trial",
+  "data": {
+    "admission": "assay_admission_rules.json",
+    "partition_freeze": "results/study-partitions-v1/freeze-manifest.json",
+    "seeds": [1, 2, 3, 4, 5],
+    "total_label_budgets": [96, 128, 160],
+    "training_sizes": [64, 96, 128],
+    "calibration_size": 32,
+    "batch_sizes": [32, 32],
+    "budget_policy": "All arms pay for the same 32 calibration labels. Historical labels used to design this protocol are additional research overhead. Each acquired parent costs one label; report contributing historical measurement counts separately. No monetary assay-cost claims without actual costs.",
+    "access": "Runner may read initial and calibration labels, and pool labels only after persisting selected IDs. Test labels are available to a separate final evaluator only after all checkpoint predictions are hashed. No pool-label balancing. Counts and labels were audited previously; blinding is operational.",
+    "fold_groups": "Frozen joint scaffold/document component IDs; not source row numbers",
+    "structures": "Use supplied smiles in frozen structures CSVs for every representation; identity parents are grouping/exclusion keys. No pretrained representations."
+  },
+  "representations": {
+    "chem8": ["MolWt", "MolLogP", "TPSA", "FormalCharge", "NumHDonors", "NumHAcceptors", "NumRotatableBonds", "NumAromaticRings"],
+    "morgan": "RDKit Morgan binary fingerprint, radius 2, 2048 bits, includeChirality false, default atom/bond invariants; Tanimoto(0,0)=1",
+    "wl": "Bond-aware WL cumulative iterations 0..h; exact labels, hashing and normalized count kernel from walk_validation_protocol.json and build_walk_features.py; no fitted corpus vocabulary",
+    "walk": "Identical graph, atom channels, base features and invariant summary formulas in walk_validation_protocol.json/build_walk_features.py. Fixed medium times [1,2,4] only; quantum exp(-itH) modulus-squared, diffusion exp(-tH); CPU exact eigendecomposition. No descriptor concatenation to walk summaries.",
+    "scaling": "chem8 and walk StandardScaler fit on current training fold only; zero-variance scale=1. Separate RBF gamma=1/d for each standardized d-feature representation. No PCA, learned time profiles or pool/test-fitted statistics.",
+    "mixtures": "K=(1-alpha)*K_chem8+alpha*K_walk; both RBF kernels have unit diagonal, no centering. alpha=0 exactly recovers chem8. Same quantum/diffusion search grid."
+  },
+  "models": {
+    "svc": {"C": [0.1, 1, 10], "class_weight": "balanced", "probability": false, "tol": 0.001, "shrinking": true, "max_iter": -1},
+    "chem8": "SVC standardized chem8 RBF; 3 candidates",
+    "morgan_tanimoto": "SVC precomputed Tanimoto; 3 candidates",
+    "wl": {"h": [0, 1, 2, 3], "estimator": "SVC normalized WL kernel; h outer then C inner, 12 candidates"},
+    "rf": {"n_estimators": 500, "max_features": "sqrt", "min_samples_leaf": [1, 3, 5], "class_weight": "balanced", "max_depth": null, "bootstrap": true, "n_jobs": 1, "representation": "Morgan bits", "random_state": "study seed, same at every checkpoint"},
+    "quantum_mix": {"alpha": [0, 0.25, 0.5, 1], "estimator": "SVC mixture kernel; alpha outer then C inner, 12 candidates"},
+    "diffusion_mix": {"alpha": [0, 0.25, 0.5, 1], "estimator": "SVC mixture kernel; alpha outer then C inner, 12 candidates"},
+    "selection": "At every checkpoint, use 3-fold StratifiedGroupKFold(shuffle=True,random_state=study seed), same folds for all candidates of an arm; maximize unweighted mean validation average_precision_score on uncalibrated scores, first grid candidate wins ties. Every fold must have both classes in training and validation; otherwise try 2 folds once, then use first grid candidate and record fallback. Never use calibration, pool or test outcomes for tuning. Refit on current training only.",
+    "search_budget_note": "Quantum and diffusion have identical 12-candidate searches; WL also 12. chem8, Morgan and RF each have 3. Do not claim equal compute/tuning budgets across all representations; report fit counts and wall time.",
+    "single_class_training": "Use constant p=(positives+1)/(n+2), bypass tuning/calibration; acquisition uncertainty ties resolved by diversity/hash. Keep trajectory, no resampling."
+  },
+  "calibration": {
+    "method": "After base-model refit at each checkpoint, obtain raw SVC decision values or RF positive-class probability. Standardize this one-dimensional score using current training score mean and population SD (SD=1 if <1e-12); fit LogisticRegression(C=1,solver=lbfgs,max_iter=1000,class_weight=None) with intercept on the same fixed 32 calibration labels. Use resulting p for acquisition and final metrics. Calibration is part of the fitted acquisition pipeline and its labels are counted. Do not evaluate calibration performance on these fitting labels as independent validation.",
+    "failure": "If calibration has one class or logistic fit fails, constant p=(calibration positives+1)/(calibration n+2), record failure; do not switch methods after inspecting test. No conformal guarantees or tuned abstention."
+  },
+  "arms": [
+    {"id": "chem8_AL", "model": "chem8", "policy": "uncertainty_diversity"},
+    {"id": "morgan_AL", "model": "morgan_tanimoto", "policy": "uncertainty_diversity"},
+    {"id": "wl_AL", "model": "wl", "policy": "uncertainty_diversity"},
+    {"id": "rf_AL", "model": "rf", "policy": "uncertainty_diversity"},
+    {"id": "quantum_AL", "model": "quantum_mix", "policy": "uncertainty_diversity"},
+    {"id": "diffusion_AL", "model": "diffusion_mix", "policy": "uncertainty_diversity"},
+    {"id": "chem8_random", "model": "chem8", "policy": "random"},
+    {"id": "quantum_random", "model": "quantum_mix", "policy": "random"},
+    {"id": "chem8_diversity", "model": "chem8", "policy": "diversity"}
+  ],
+  "acquisition": {
+    "uncertainty": "u=1-abs(2*p-1). Convert u to average-tie percentile ranks (rank-1)/(pool_n-1), zero if pool_n=1; fix ranks for the batch.",
+    "diversity": "At each greedy selection, d(x)=1-max Morgan Tanimoto(x,z) over current training, calibration and already selected batch molecules. All labels ignored for d. Recompute after each selected molecule; no test structures in reference set.",
+    "uncertainty_diversity": "Select argmax 0.5*u_rank+0.5*d sequentially without refitting inside a batch. Exactly 32 distinct unqueried parents. Tie break lexicographically by SHA256 of al-v1|seed|batch|candidate_id; candidate_id final tie break.",
+    "diversity_only": "Same greedy procedure using d alone and identical tie rule",
+    "random": "Sort SHA256 al-v1-random|seed|candidate_id once, acquire next 32 remaining per batch; identical lists for chem8_random and quantum_random",
+    "execution": "Score initial checkpoint, save acquisition IDs/hash before revealing batch labels, refit at sizes96 and128, score all three checkpoints. Same initial/calibration assignments for every arm. Never acquire test/calibration parents; all arms run to completion irrespective of interim performance."
+  },
+  "evaluation": {
+    "primary": "For each seed and arm compute sklearn average_precision_score on all 680 test molecules at each checkpoint, using p. nAULC=(AP96+2*AP128+AP160)/4; normalized by label-budget span64 only, not by prevalence. Equal mean across five seeds. AP is not trapezoidal PR-AUC.",
+    "primary_comparators": ["chem8_AL", "morgan_AL", "wl_AL", "rf_AL", "diffusion_AL"],
+    "contrasts": "quantum_AL mean nAULC minus each prespecified comparator; all five co-primary, no selecting the easiest baseline",
+    "bootstrap": "10000 paired resamples of the 162 joint test components with replacement, RNG20261127; each selected component contributes all its molecules with multiplicity. Same replicate across every arm, checkpoint and seed. Compute each seed nAULC and equal-seed contrast. Skip and count single-class resamples; require >=9500 valid replicates or mark intervals unreliable and no success claim. 99% two-sided percentile intervals per contrast (Bonferroni nominal familywise95% for five); report as approximate conditional intervals, not exact hypothesis tests.",
+    "success": "Exploratory predictive increment only if ALL five adjusted interval lower limits >0, all five mean differences >=0.02 absolute nAULC, and each contrast is positive in >=4 of5 seeds. Report alpha selection and effect versus random as secondary; alpha=0 is valid but not positive evidence of a quantum contribution. No computational/biological advantage claim.",
+    "power": "0.02 is a prespecified research target, not a clinically validated effect. No development-only power simulation completed; do not claim 80% power. Five overlapping seeds are not five independent experiments. Bootstrap is conditional on fitted trajectories and does not capture new-campaign or full model-selection variance. Report every seed and leave-one-seed-out mean ranges, without inferential p-values across seeds. Failure to meet success is inconclusive/no supported increment, not equivalence.",
+    "secondary": ["AUROC and AP at every checkpoint", "Brier and log_loss with p clipped [1e-6,1-1e-6]", "Sensitivity and specificity at fixed p>=0.5", "quantum_AL vs quantum_random and chem8_AL vs chem8_random", "acquired unique scaffolds/documents and class yield", "condition-evidence sensitivity under admission rules", "wall time, memory, fit counts and walk molecule sizes"],
+    "secondary_inference": "Descriptive means, per-seed values and optional paired95% conditional intervals; no additional confirmatory success claims or favorable subset/checkpoint selection",
+    "release": "Hash complete predictions for 9 arms x5 seeds x3 checkpoints x680 test rows =91800 rows before final evaluator reads test labels. Require unique (arm,seed,budget,candidate_id), probabilities finite in[0,1], all memberships/grids/fits/acquisition logs and failures recorded. One batch evaluation; preserve original results before any amended follow-up."
+  },
+  "failure_and_compute": "Invalid structure/nonfinite features, kernel PSD failure below -1e-8, unexpected membership/hash mismatch, failed fit or missing predictions stop the run before test evaluation. No selective dropping, changing kernel/grid, or substituting a successful seed. Numerical clipping of eigenvalues in[-1e-8,0] only permitted and logged; no shift for material non-PSD. Resource interruptions resume the same jobs and selections, without result-based changes.",
+  "implementation_gate": "Protocol is frozen now; execution code must subsequently pass synthetic math, grouping, budget, access-separation, deterministic selection, calibration and metrics checks, then be hashed in a separate implementation freeze BEFORE current-cohort fitting. No training/scoring is authorized by this freeze artifact itself.",
+  "figures": {"font": "Times New Roman", "quantum": "#C53645", "diffusion": "#16815B", "classical": "#2465B6", "formats": ["PNG300dpi", "PDF TrueType", "SVG text"], "distinction": "Use line styles/markers to distinguish classical arms"},
+  "amendments_to_proposal": ["Retain partially documented assays for exploratory pooled study; no harmonized confirmatory claim", "Compare four prespecified classical pipelines rather than selecting a champion from test outcomes", "Replace proposed bootstrap ensemble/OOF calibration with fixed-budget independent calibration sigmoid and deterministic uncertainty/diversity", "Fix medium walk times, omit secondary descriptor quantum map, abstention/conformal and QPU pilot", "Minimum effect fixed at0.02 without a power claim"],
+  "references": ["https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html", "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html", "https://www.jmlr.org/papers/v12/shervashidze11a.html"]
+}

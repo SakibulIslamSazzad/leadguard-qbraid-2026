@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "synthetic_only": true,
+  "study_models_fitted": false,
+  "study_test_metrics_computed": false,
+  "fixture": "data/active-learning-validation/1795810259420234100",
+  "checks": [
+    "seven scripts contain no custom functions/classes/lambdas",
+    "atom-order permutation invariance for chem8 and both walk summaries",
+    "production feature summaries agree with two-node analytic/expm oracle",
+    "four WL kernels PSD, unit diagonal and atom-order invariant",
+    "alpha zero exactly recovers chem8 decisions for both mixtures",
+    "held-out feature perturbation cannot change training preprocessing/fit",
+    "default runner/evaluator invocation refuses study fitting/scoring",
+    "broker refuses held-out label requests",
+    "broker rejects disguised 32-ID acquisition of test labels",
+    "changing only test labels leaves permitted broker responses unchanged",
+    "full-grid synthetic runner completed all nine arms and three checkpoints",
+    "1080 complete synthetic probabilities frozen without test scoring",
+    "every synthetic checkpoint exercised the complete prespecified candidate grid",
+    "tampered predictions rejected before any held-out evaluation",
+    "separate evaluator verifies requests, budgets, random pairing and weighted AP oracle",
+    "five contrasts and paired component bootstrap complete; synthetic success claims disabled",
+    "completed evaluation cannot be overwritten",
+    "completed prediction batch cannot be overwritten"
+  ],
+  "script_sha256": {
+    "al_features.py": "95b2fe3849e0f351872e2351d8efa787369d49a2a9aed5b58cf7820bf8fa6ff7",
+    "al_fit_step.py": "4941720f7022fbb08d1b4c6effa15ea729a75d0ed4d27c39adff7161edd26c6b",
+    "al_label_broker.py": "85c2955f0456a007170dad7e10c44615ac73bd42194623426d0acd0443c68bd6",
+    "run_active_learning.py": "a31fa0167dc40788cd82ed4db8885a506a5d4db84fb877a94756ec8a37bfe84b",
+    "evaluate_active_learning.py": "9c7a4fd8a9ccd81b92f381880fd25b7fe3fe9422a2717035745f592b1306bcf2",
+    "validate_active_learning.py": "d6599c93fb4cc948b83e354932e68b6d235f8d9d30d5d3e8b0e0be1976dd915b",
+    "freeze_active_learning_implementation.py": "d03d0437e01ff28df323eff37fc28507577c8fa5996ea694c7077d643cdfd288"
+  },
+  "fixture_prediction_manifest_sha256": "61ffeb5474a5e3c609040755dae460abfbec7ec9dc10ae3b3d8afaec27c347f6"
+}

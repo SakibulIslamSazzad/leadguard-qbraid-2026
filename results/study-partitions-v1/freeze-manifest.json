@@ -1,0 +1,29 @@
+{
+  "utc": "2026-11-27T18:16:37.490864+00:00",
+  "status": "candidate_membership_freeze_not_confirmatory_release",
+  "models_run": false,
+  "checks": [
+    "fixed holdout preserved",
+    "3593 unique parents",
+    "whole-component assignments",
+    "pairwise scaffold/document separation",
+    "exact partition sizes",
+    "no label-based selection"
+  ],
+  "sha256": {
+    "study_partition_protocol.json": "9ba71f2a039f98eb99b8f67a27db7c91b6c533f0e019c7cc2614f58c374a483f",
+    "freeze_study_partitions.py": "d2cb71e228fdf7a510095b4496f902c04f69ddf5f6b141f19dd84425c4704b7f",
+    "data/assay-audit-chembl37-v2/candidate-parents.csv": "6b0a63d0f3e8b5f72d8641d34de5fb744b12d70ba419ae65ba773e91c269600a",
+    "data/assay-audit-chembl37-v2/unseen_parent_and_old_scaffold_joint_scaffold_document_feasibility.csv": "3ca5effd6f6678c90144a485652e644b579fb03e129d1d8745e5c0272d1668e6",
+    "data/study-partitions-v1/seed-1-labels-QUARANTINE.csv": "9524b775ea2263a591351e44a6860fd0cfcce11c5fd77a563ffbf5a18a906d3f",
+    "data/study-partitions-v1/seed-1-structures.csv": "ccabc9ada70fb157d5c5d8e885d4454851f6c9f10e2ed52332ea440b5429f637",
+    "data/study-partitions-v1/seed-2-labels-QUARANTINE.csv": "019bee42ee03afb6c24d225c60e0d9623505a6d49875cee1a75d6ce9c2fc3a5e",
+    "data/study-partitions-v1/seed-2-structures.csv": "744d8287964bbab5f67f1d7e108bf87a08b4e61c29e78ec5c0f7e8a6e5ced4d8",
+    "data/study-partitions-v1/seed-3-labels-QUARANTINE.csv": "3930268be8a4865aa153e05b770334e63d77229e53848b5d963ac94528a0c715",
+    "data/study-partitions-v1/seed-3-structures.csv": "4b063c770c95092655a0a29fe4503f6a8baf73f246ad360efdebfde03104d191",
+    "data/study-partitions-v1/seed-4-labels-QUARANTINE.csv": "6162784d1162acc77e41e920672c6c1e3f49a56e0f0de0f6b6b146c411232559",
+    "data/study-partitions-v1/seed-4-structures.csv": "ec2dfe6cfa7be21e4d9b73793b9fdd2c2c0d483ad948713b985552dc3a358672",
+    "data/study-partitions-v1/seed-5-labels-QUARANTINE.csv": "a07ab5e11b5961429b491bd8e9d5af54e0b1846da9fcbcc3c06459be093f3a89",
+    "data/study-partitions-v1/seed-5-structures.csv": "89519d7169a111238a49f310b9c7c4fac712e97524813c57d5006eef368883b8"
+  }
+}

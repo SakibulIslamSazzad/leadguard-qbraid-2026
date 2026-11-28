@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-28",
+  "status": "passed",
+  "synthetic_only": true,
+  "selected_pilot_comparisons_executed": false,
+  "synthetic_final_compiles": 18,
+  "fixture": "data/zx-pilot-v1/validation/1795843292426140000",
+  "checks": [
+    "seven implementation scripts have no custom functions/classes/lambdas",
+    "default source-builder and benchmark commands refuse execution",
+    "analytic two-node walk and global-phase alignment",
+    "changed rotation rejected even when computational-basis probabilities match",
+    "padded-state leakage and changed permutation rejected",
+    "irrational/arbitrary-angle QASM-PyZX roundtrip",
+    "nonidentity initial/final layout and endian handling via logical Operator",
+    "every localized start and X-gate preparation obey little-endian position encoding",
+    "three synthetic reference sources: two-node, non-power-of-two and disconnected zero-degree",
+    "both actual ZX rewrite/extraction workers preserve the reference matrices and summaries",
+    "all18 synthetic final compiles pass topology/basis/layout/correctness checks",
+    "full localized-start preparation/evolution/measurement accounting",
+    "external supervisor enforces wall timeout and sampled RSS threshold",
+    "supervisor refuses overwriting a completed job"
+  ],
+  "script_sha256": {
+    "zx_verify_matrix.py": "2e2c19df7c4fa712509e2ef287191ccc447ff342f055e4da3977640a9828a03e",
+    "zx_supervise.py": "7f5ce1e66ce99fdc80f4ffc729756b0442847820996e17d9e303c1c6e54c1d1c",
+    "zx_worker.py": "8b8cf6c48ca68b1246483c72b0134ecea06d489f9ad899bf78ff607500dad41b",
+    "build_zx_references.py": "c4445467d52f19adc2d3f0a7791dd107c9947ac93d370bade0a78073794e3837",
+    "run_zx_pilot.py": "0cf326063be4bee6a947159a956c6022d9a5449dce32d469ade6d85e86e6f240",
+    "validate_zx_pilot.py": "4a7e535b879e94eb2927881e4ba2d2fd2c2ff392c3830538f4be806721ae0cf7",
+    "freeze_zx_implementation.py": "b7c8b0deda1644d91242b8c51d0d4ee34b5d7c675665705245dda24f382407b4"
+  }
+}

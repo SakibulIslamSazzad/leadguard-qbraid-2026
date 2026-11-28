@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-27T20:29:04.779031+00:00",
+  "status": "RUNNER_COMPLETE_PREDICTIONS_SEALED_EVALUATOR_NOT_RUN",
+  "verified_prediction_rows": 91800,
+  "verified_checkpoints": 135,
+  "acquisition_rows": 2880,
+  "verified_label_requests": 95,
+  "all_frozen_hashes_match": true,
+  "random_policy_queries_match": true,
+  "test_labels_read_by_this_verifier": false,
+  "test_metrics_computed": false,
+  "fallback_counts": {
+    "none": 135
+  },
+  "fit_count": 2970,
+  "runner_seconds": 681.5990291000344,
+  "feature_seconds": 53.70551360002719,
+  "feature_storage_bytes": 139390972,
+  "memory_scope": "resident feature arrays and sparse WL matrices only; excludes transient solver memory, Python objects and process RSS",
+  "maximum_atoms": 83,
+  "prediction_manifest_sha256": "9c1d5ca288e86a8d5e66bb661fbaed61b4a12f4c76102bffa97352a7a1832476",
+  "verification_code_sha256": "a29570b3b40796c57faba1e5e2ec6fe4992fba2145a70d84d842c3dbea494c63"
+}

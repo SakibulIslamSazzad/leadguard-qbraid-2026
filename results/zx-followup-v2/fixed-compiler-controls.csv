@@ -1,0 +1,7 @@
+control,candidate_id,time,target,seed,normalized_frobenius,all_frozen_tolerances_pass
+reproduce_level3,chembl37:32efa5f5b4c7e865da57,4,all_to_all,1,5.388427877344545e-05,False
+level3_nonzero_inputs,chembl37:32efa5f5b4c7e865da57,4,all_to_all,1,5.388427877344545e-05,False
+level3_without_final_optimization,chembl37:32efa5f5b4c7e865da57,4,all_to_all,1,5.388427877385476e-05,False
+level0,chembl37:32efa5f5b4c7e865da57,4,all_to_all,1,8.669109699438341e-13,True
+level1,chembl37:32efa5f5b4c7e865da57,4,all_to_all,1,6.602700561275344e-14,True
+level2,chembl37:32efa5f5b4c7e865da57,4,all_to_all,1,5.388427877344545e-05,False

@@ -1,0 +1,9 @@
+{
+  "status": "PASSED_EXISTING_TOLERANCES",
+  "frozen_sources_checked": 24,
+  "synthetic_cases": 108,
+  "unsupported_gate_rejected": true,
+  "v1_modified": false,
+  "selected_molecule_rewrites_executed": false,
+  "resource_benchmark_rerun": false
+}

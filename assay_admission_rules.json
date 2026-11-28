@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "date": "2026-11-27",
+  "decision": "ADMIT_FOR_EXPLORATORY_POOLED_PATCH_CLAMP_REPLAY",
+  "confirmatory_condition_harmonized_release": false,
+  "inherits": "assay_audit_protocol.json version 2, unchanged record quality, endpoint, censoring, identity, conflict and historical exclusion rules",
+  "endpoint_clarification": "Human hERG current-inhibition IC50 <=10000 nM positive; >10000 nM negative. No annotated variants admitted. Absence of a variant annotation is not original-sequence verification of wild type.",
+  "primary_cohort": "The fixed 3593 parent cohort in data/study-partitions-v1; preserve all five assignments and the shared 680 test molecules",
+  "admit": [
+    "Explicit patch-clamp or recognized platform plus current-inhibition evidence under audit-v2 criteria",
+    "Unknown temperature, voltage, exposure, host-cell details or sequence verification, provided no positive evidence of incompatibility is available"
+  ],
+  "exclude": [
+    "Flux, fluorescence, radioligand/displacement, activators, generic binding affinity or mixed incompatible endpoints",
+    "Annotated variants, nonhuman target, ambiguous threshold bounds, flagged quality records and unresolved parent-label conflicts under audit v2"
+  ],
+  "evidence_tiers": {
+    "A": "Original hERG methods verified for platform, cell, voltage, exposure and temperature, with no conflicting metadata",
+    "B": "Original hERG method partially verified; at least one required condition remains unknown",
+    "C": "Curator-description-qualified only; original assay methods unresolved"
+  },
+  "current_sentinel_review": "12 source documents: CHEMBL3853329 is tier B; the other 11 remain tier C. No tier A established. Unreviewed sources are C, never presumed B or A.",
+  "tier_assignment": "Evidence attaches to source assay/document, not a whole molecule. Preserve all contributing assay/document links and an unknown flag for each condition. A molecule supported by multiple tiers retains the set of tiers; it is not promoted to the best tier alone.",
+  "metadata_use": "Conditions and tiers are provenance/reporting variables only, not predictive inputs or acquisition features in this protocol. Do not infer conditions from the source year, chemistry section, neighboring assays or missing values.",
+  "sensitivity": "Descriptive only: report counts and frozen-model metrics for test molecules whose every contributing source has at least tier B evidence versus those with any C evidence. Require >=20 molecules and >=5 per class for AP/AUROC; otherwise report insufficient support. Do not refit, retune, redefine groups or promote a favorable subset to primary.",
+  "new_evidence": "Contradictory primary methods stop execution before scoring and require a dated versioned amendment, with inherited assignments for retained molecules. No silent deletion, label-driven cohort substitution or split reroll. Late evidence after scoring is reported as post hoc sensitivity.",
+  "interpretation": "Broad functional endpoint compatibility, not assay equivalence, causal biological benefit, verified wild-type safety or clinical safety. Retrospective label replay, not a prospective wet-lab campaign."
+}

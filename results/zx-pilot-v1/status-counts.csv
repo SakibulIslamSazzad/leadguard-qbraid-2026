@@ -1,0 +1,16 @@
+pipeline,target,status,records
+standard,all_to_all,ok,66
+standard,all_to_all,worker_error,6
+standard,line,ok,66
+standard,line,worker_error,6
+zx_full,all_to_all,ok,51
+zx_full,all_to_all,upstream_rewrite_worker_error,18
+zx_full,all_to_all,worker_error,3
+zx_full,line,ok,54
+zx_full,line,upstream_rewrite_worker_error,18
+zx_teleport,all_to_all,ok,48
+zx_teleport,all_to_all,upstream_rewrite_worker_error,18
+zx_teleport,all_to_all,worker_error,6
+zx_teleport,line,ok,51
+zx_teleport,line,upstream_rewrite_worker_error,18
+zx_teleport,line,worker_error,3

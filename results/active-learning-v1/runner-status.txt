@@ -1,0 +1,7 @@
+Frozen study runner completed on 27 November 2026.
+135 checkpoints; 91800 sealed test probabilities; 2970 model fits; no fallbacks.
+Elapsed runner time: 681.6 seconds.
+Frozen code and input hashes match. Random acquisition lists match across paired controls.
+No test metrics computed; separate evaluator has not been run.
+Row-level outputs remain under ignored data/active-learning-v1/run/.
+See runner-verification.json for aggregate checks and prediction-manifest hash.

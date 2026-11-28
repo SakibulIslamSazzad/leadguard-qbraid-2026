@@ -1,0 +1,10 @@
+{
+  "status": "IMPLEMENTATION_READY_COMPARATIVE_BENCHMARK_NOT_RUN",
+  "validation_checks": 14,
+  "synthetic_final_compiles": 18,
+  "verified_common_sources": 24,
+  "frozen_files": 216,
+  "original_prediction_study_hashes_unchanged": true,
+  "selected_molecule_comparisons_executed": false,
+  "implementation_manifest_sha256": "91b74c40fe48969fe9eec18e6724857ab99f81dd7ec5c9abc5a1ee1b99388ee2"
+}

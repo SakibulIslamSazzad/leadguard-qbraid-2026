@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "status": "DIAGNOSTIC_AND_IMPORT_VALIDATION_ONLY_NOT_A_NEW_RESOURCE_BENCHMARK",
+  "date": "2026-11-28",
+  "motivation": "Post-v1 investigation of12 parser-failed rewrite stages and24 final compiled verifier failures; v1 retained as completed unsuccessful run",
+  "data_policy": "No labels, prediction outcomes or model fitting. Read original source/rewritten/compiled circuit artifacts and failure records only; preserve every v1 file/hash.",
+  "tolerances": {"unitarity_normalized_frobenius": 1e-8, "normalized_frobenius": 1e-8, "spectral": 1e-7, "maximum_start_tv": 1e-7, "padding_leakage": 1e-10, "maximum_feature_error": 1e-6},
+  "workpackages": [
+    "Reconcile all24 final verifier failures against saved source and compiled matrices, using logical and raw wire ordering to rule out a pure layout interpretation error",
+    "For each failed final case, verify source versus reference and compare compiled versus source without recompiling; report complete failure set",
+    "Choose the lexicographically first standard-baseline failure for causal diagnostic controls: reproduce level3/seed/target, set qubits_initially_zero false, omit final optimization stage, and compare levels0/1/2/3; no production policy selected on resource counts",
+    "Use a minimal public-API pass callback only if needed to locate the first transformation that loses fidelity; a callback is the single justified exception to function-free style",
+    "Test independent synthetic two-qubit near-identity/near-CNOT rotations at angles1e-7/1e-5/1e-4/1e-3, including Weyl decomposition default versus fidelity=None, without changing installed dependencies",
+    "Validate the unchanged direct common-basis importer on all24 frozen common source circuits with every existing matrix/distribution/feature tolerance; no resource comparison, rewritten circuit ranking or replacement of failed cases",
+    "Add synthetic multigate, tiny/negative/large/irrational-angle and unsupported-gate rejection tests, global phase, one-to-six-qubit and little-endian cases"
+  ],
+  "direct_import": "Map h/cx/rz from original QPY gates into PyZX HAD/CNOT/ZPhase; store Fraction(float(theta)/pi) without denominator limiting. This preserves a floating-point ratio, not symbolic exact real arithmetic; verify numeric equivalence to the reference. Ignore global phase only with explicit alignment.",
+  "versioning": "Freeze protocol/code/environment hashes before this diagnostic run; writes go to data/zx-followup-v2 and results/zx-followup-v2. No import changes to v1 worker or v1 artifact replacement.",
+  "interpretation": "These are post-v1 engineering diagnostics, not fresh confirmatory or resource-advantage evidence. The importer does not fix a final compiler failure by assumption. Inconclusive controls remain inconclusive.",
+  "release": "Publish complete diagnostic tables, failures, source hashes and a bounded recommendation. A future revised432-case comparison needs a separate implementation/protocol freeze and explicit accounting of prior outcome inspection. No such benchmark is part of this follow-up."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "ALL432_RECORDS_AND_ARTIFACTS_VERIFIED",
+  "valid_records": 336,
+  "upstream_failed_records": 72,
+  "final_verification_failures": 24,
+  "raw_artifact_files": 2784,
+  "raw_artifact_manifest_sha256": "a944ce0a450e015ac0593f82da5f8530a25e2ebccae085b2701285306f033e87",
+  "frozen_zx_and_prediction_hashes_unchanged": true,
+  "original_benchmark_outputs_unchanged": true,
+  "figure_verified": {
+    "font": "Times New Roman",
+    "png_dpi": 300,
+    "pdf_truetype_embedded": true,
+    "svg_text": true
+  },
+  "version2_executed": false
+}

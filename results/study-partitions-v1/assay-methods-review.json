@@ -1,0 +1,292 @@
+{
+  "review_date": "2026-11-27",
+  "scope": "Largest twelve retained source documents, sentinel review only; not a complete cohort methods audit",
+  "status": "partial_review_confirmatory_gate_open",
+  "documents": [
+    {
+      "document": "CHEMBL1152349",
+      "doi": "10.1016/j.bmcl.2009.05.067",
+      "files": [],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    },
+    {
+      "document": "CHEMBL1153627",
+      "doi": "10.1016/j.bmcl.2009.05.066",
+      "files": [],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    },
+    {
+      "document": "CHEMBL1781974",
+      "doi": "10.1021/jm200279v",
+      "files": [
+        {
+          "path": "CHEMBL1781974-jm200279v_si_001.pdf",
+          "url": "https://ndownloader.figshare.com/files/4296106",
+          "sha256": "f6c96a8631d1ecbab40bc7d4fad7110319adaca54af6280e12a3fb5067a6803e",
+          "license_metadata": {
+            "value": 10,
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    },
+    {
+      "document": "CHEMBL1806458",
+      "doi": "10.1016/j.bmcl.2011.06.015",
+      "files": [],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    },
+    {
+      "document": "CHEMBL2029256",
+      "doi": "10.1016/j.bmcl.2012.04.054",
+      "files": [],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    },
+    {
+      "document": "CHEMBL2321772",
+      "doi": "10.1021/jm301762v",
+      "files": [
+        {
+          "path": "CHEMBL2321772-jm301762v_si_001.pdf",
+          "url": "https://ndownloader.figshare.com/files/4076896",
+          "sha256": "297701a00211cbec2ab3eff82be78b513534f6f04aaad857c489bc1d255f898e",
+          "license_metadata": {
+            "value": 10,
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    },
+    {
+      "document": "CHEMBL3774368",
+      "doi": "10.1016/j.bmc.2016.02.031",
+      "files": [],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    },
+    {
+      "document": "CHEMBL3853329",
+      "doi": "10.1021/acs.jmedchem.6b00972",
+      "files": [
+        {
+          "path": "CHEMBL3853329-jm6b00972_si_001.pdf",
+          "url": "https://ndownloader.figshare.com/files/5946513",
+          "sha256": "2626459ae2eacfabe35e7adb58360964514feccf23ee81192f0fcdb2b0db0411",
+          "license_metadata": {
+            "value": 10,
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        },
+        {
+          "path": "CHEMBL3853329-author-manuscript.pdf",
+          "url": "https://air.unipr.it/retrieve/e177fbc7-4897-50b0-e053-d805fe0adaee/JMedChem_FMicheli_spiro_draft8_Indivior_AB-2016.pdf",
+          "sha256": "8a6c04d9d1bd8697e8502b81296daa1d5a7563925aa7eb63879b875e03b067e4"
+        }
+      ],
+      "status": "original_method_partially_verified",
+      "conditions": {
+        "platform": "Rapid ICE, QPatch HTX",
+        "cell": "Inducible recombinant HEK293 hERG",
+        "voltage": "-80 mV holding; -50 mV 200 ms; +20 mV 4.8 s; -50 mV 5 s; return -80 mV",
+        "exposure": "Vehicle 3 min; standard combined test exposure 5 min",
+        "temperature": null,
+        "wild_type_verified": false,
+        "concentrations_uM": [
+          0.1,
+          1,
+          10
+        ],
+        "DMSO_percent": 0.1
+      },
+      "interpretation": "Human hERG tail-current inhibition and IC50 estimation confirmed; assay temperature and explicit wild-type sequence verification remain unknown.",
+      "source_pages": {
+        "pdf_pages": [
+          31,
+          32
+        ],
+        "printed_pages": [
+          30,
+          31
+        ]
+      }
+    },
+    {
+      "document": "CHEMBL4024802",
+      "doi": "10.1021/acs.jmedchem.7b01914",
+      "files": [
+        {
+          "path": "CHEMBL4024802-jm7b01914_si_001.pdf",
+          "url": "https://ndownloader.figshare.com/files/10331451",
+          "sha256": "ede9aaa87249d76b031ff296953eb5efba992aa329d2edeb43b4401624af66f4",
+          "license_metadata": {
+            "value": 10,
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    },
+    {
+      "document": "CHEMBL5036355",
+      "doi": "10.1021/acs.jmedchem.1c01586",
+      "files": [
+        {
+          "path": "CHEMBL5036355-main.xml",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8762665/fullTextXML",
+          "sha256": "2af25c9f31de79e47f0d379b17489c33d1a01766b072c092925696cea353b429"
+        },
+        {
+          "path": "CHEMBL5036355-jm1c01586_si_001.pdf",
+          "url": "https://ndownloader.figshare.com/files/31803957",
+          "sha256": "3a8c5aed9b4a47fb5f5ed2f4ecb3146565b1e2cc960793a637cb3fe905c7114d",
+          "license_metadata": {
+            "value": 10,
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    },
+    {
+      "document": "CHEMBL5126607",
+      "doi": "10.1021/acs.jmedchem.2c00675",
+      "files": [
+        {
+          "path": "CHEMBL5126607-jm2c00675_si_001.pdf",
+          "url": "https://ndownloader.figshare.com/files/36635398",
+          "sha256": "46e9080d530d21ccd362531da51ba007ec71c05887a882557991423b83aa0472",
+          "license_metadata": {
+            "value": 10,
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    },
+    {
+      "document": "CHEMBL6078707",
+      "doi": "10.1021/acs.jmedchem.4c01578",
+      "files": [
+        {
+          "path": "CHEMBL6078707-jm4c01578_si_003.pdf",
+          "url": "https://ndownloader.figshare.com/files/51160624",
+          "sha256": "a9c25a4b187b056d3fc7e0dd2e2dddb07205ba05e97267835c1dbd96f1694124",
+          "license_metadata": {
+            "value": 10,
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "status": "unresolved_original_assay_methods",
+      "conditions": {
+        "platform": null,
+        "cell": null,
+        "voltage": null,
+        "exposure": null,
+        "temperature": null,
+        "wild_type_verified": false
+      },
+      "interpretation": "Accessible supporting chemistry or unavailable full text does not establish assay conditions."
+    }
+  ],
+  "source_manifest_sha256": "c25ee0400a32d9674213f4143fe26fe2eb8bfe650eaa5e1b1e306652c833f8ae",
+  "decision": "No new exclusion inferred from missing access. Candidate membership frozen provisionally; unknown conditions must not be described as harmonized."
+}

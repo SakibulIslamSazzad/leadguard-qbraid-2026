@@ -1,0 +1,8 @@
+{
+  "status": "BENCHMARK_COMPLETE",
+  "records": 432,
+  "failed_records": 96,
+  "primary_all_correct": false,
+  "primary_success": false,
+  "claims": "Compiler resource feasibility only; no predictive, hardware fidelity or quantum speedup claim"
+}
