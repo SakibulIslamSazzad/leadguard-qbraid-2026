@@ -10,16 +10,44 @@
     "channelFeature_reindex": "Simultaneous reindexing of Q and M by a finite equivalence; max(source count, 1) denominator.",
     "overlapping_channels_not_stochastic": "Explicit abstract Fin 1 atom / Fin 2 overlapping-channel counterexample.",
     "quadraticForm_mix": "Finite real kernels and real mixture parameter; algebraic identity.",
-    "kernelPSD_convex_mix": "Both input finite real kernels symmetric PSD; 0 <= alpha <= 1."
+    "kernelPSD_convex_mix": "Both input finite real kernels symmetric PSD; 0 <= alpha <= 1.",
+    "realEnergy_expand": "Unscaled finite real Laplacian; quadratic-form expansion.",
+    "laplacian_real_energy": "Finite symmetric real adjacency; real-vector energy identity.",
+    "laplacian_complex_energy": "Finite symmetric real adjacency; real/imaginary energy decomposition into squared complex differences.",
+    "laplacian_complex_energy_nonneg": "Symmetric entrywise nonnegative real adjacency; nonnegative quadratic energy.",
+    "complexEnergy_eq_re": "The coordinate definition equals the real part of the complex Laplacian quadratic form.",
+    "laplacian_inner_energy": "Full complex inner-product energy identity; symmetry cancels its imaginary part.",
+    "walk_unitary": "Exactly Hermitian complex generator and real time; both exact unitary identities for the matrix exponential.",
+    "normalized_laplacian_energy": "Normalized energy identity with real scale; division uses Lean total division convention.",
+    "normalized_laplacian_energy_nonneg": "Symmetric nonnegative adjacency and strictly positive scale.",
+    "graphGenerator_hermitian": "Entrywise complex embedding of real symmetric Laplacian divided by a real scale.",
+    "graph_walk_unitary": "Instantiates exponential unitarity with graphGenerator.",
+    "probability_l1_of_amplitude_error": "Two exactly normalized complex vectors, nonnegative epsilon, squared amplitude error <= epsilon squared; probability L1 <= 2 epsilon.",
+    "event_error_of_l1": "Equal total probability mass and event weights in [0,1]; L1 <= 2 epsilon implies event error <= epsilon.",
+    "normalized_average_error": "Nonnegative averaging weights with max(sum,1) denominator do not amplify a uniform error.",
+    "channelFeature_error": "Channels in [0,1], exact equal column masses and per-column L1 error bound; includes absent and overlapping channels.",
+    "column_error_le_frobenius": "Every column squared amplitude residual is at most the explicit full Frobenius residual sum.",
+    "compiler_channel_error": "Two exactly column-unitary matrices, nonnegative epsilon and full Frobenius squared error <= epsilon squared; raw transfer error <= epsilon.",
+    "compiler_channel_error_normalized": "Same matrix/channel assumptions; Frobenius squared error <= m delta squared and delta >= 0 imply raw transfer error <= sqrt(m) delta.",
+    "coordinate_error_of_l1": "Equal total mass; a singleton event inherits half-L1 bound.",
+    "compiler_probability_entry_error": "Exactly column-unitary matrices and full Frobenius error contract imply each raw probability error <= epsilon.",
+    "compiler_return_error": "Same matrix error contract and nonnegative source mask; applies to channel or physical-mask averaged returns.",
+    "compiler_globalReturn_error": "Same matrix error contract; averages returns over every index in V.",
+    "quantumProb_phase": "Unit-modulus complex scalar leaves every matrix-entry probability unchanged.",
+    "phase_column_unitary": "A unit-modulus global phase preserves exact column unitarity.",
+    "compiler_channel_error_phase": "Transfer bound from a single global-phase-aligned Frobenius residual; original compiled probabilities unchanged.",
+    "standardized_feature_error": "Fixed mean and strictly positive fitted scale s; raw epsilon bound becomes epsilon/s."
   },
   "not_yet_formalized": [
-    "Laplacian PSD energy identity and spectral bound",
-    "Hermitian matrix exponential unitarity",
+    "Laplacian spectral upper bound and interval [0,2]",
     "Evolution covariance under atom permutations",
     "Gaussian kernel PSD",
-    "Finite-precision distribution and feature error bounds",
-    "Padding equivalence",
-    "Classical diffusion positivity"
+    "Padding matrix-exponential equivalence",
+    "Classical diffusion positivity",
+    "Library operator-norm-to-column-error bridge",
+    "Residual-aware bound for nonunitary numerical approximations",
+    "Full scaled feature-vector, kernel, fitted predictor and acquisition-decision perturbation bounds",
+    "Correctness of floating-point Python, importer or compiler implementations"
   ],
   "logical_dependencies": [
     "propext",
@@ -27,5 +55,6 @@
     "Quot.sound"
   ],
   "custom_axioms": false,
-  "admitted_proofs": false
+  "admitted_proofs": false,
+  "verification_receipt": "verification/verification.json"
 }

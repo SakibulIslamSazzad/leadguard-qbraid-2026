@@ -32,8 +32,8 @@ Formalize the mathematical model, not a conclusion that the quantum method must 
 
 ## Immediate mathematical milestones
 
-- First kernel-checked module: Laplacian transpose symmetry and zero row sum; probability nonnegativity and row/column sums under exact unitary identities; reindexing invariance of the channel feature; overlapping-channel counterexample; convex PSD-mixture closure.
-- Next proof tier: graph-Laplacian PSD energy identity, Hermitian matrix exponential unitarity, covariance of evolution under atom permutations, finite-precision distribution/feature error bounds, and the Gaussian kernel theorem or a precise library dependency establishing it.
+- The foundation module covers Laplacian symmetry, zero row sums and the energy identity; exponential walk unitarity; probability normalization; channel reindexing; overlapping-channel interpretation; convex PSD-mixture closure; and Frobenius-error propagation to raw transfer and return summaries. A fixed-scale preprocessing bound records possible amplification. Exact completed declarations and assumptions are recorded in the theorem register and hashed build receipt.
+- Next proof tier: a residual-aware bridge for nonunitary numerical matrices and the library operator-norm bridge, followed by covariance of evolution under atom permutations, padding equivalence, the spectral interval, and the Gaussian kernel theorem or a precise library dependency establishing it. Kernel/predictor perturbation requires a further argument.
 - Keep every theorem's proof status in a register. Unfinished targets are plans, not verified claims. Do not use `sorry`, `admit` or new axioms to label a theorem complete.
 
 ## Empirical milestones

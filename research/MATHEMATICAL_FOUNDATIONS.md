@@ -12,7 +12,7 @@ Symmetry gives H†=H. For a complex vector x,
 x^\dagger Hx=\frac{1}{2c}\sum_{i,j}A_{ij}|x_i-x_j|^2\geq0.
 \]
 
-The equality follows by expanding the squared difference, exchanging i and j in one diagonal contribution, and using Aᵢⱼ=Aⱼᵢ. Also H1=0 because each row of D−A sums to zero. Using |xᵢ−xⱼ|²≤2(|xᵢ|²+|xⱼ|²) and dᵢ≤c gives x†Hx≤2‖x‖², hence the spectrum lies in [0,2]. These are written derivations; the initial Lean module checks transpose symmetry and row-sum cancellation, while the energy identity and spectral bound remain next-tier proof obligations. They do not assert biological dynamics.
+The equality follows by expanding the squared difference, exchanging i and j in one diagonal contribution, and using Aᵢⱼ=Aⱼᵢ. Also H1=0 because each row of D−A sums to zero. The extended Lean module checks the real and full complex energy identities, cancellation of the imaginary part, nonnegative energy for nonnegative A, and the positive-scale normalization. Using |xᵢ−xⱼ|²≤2(|xᵢ|²+|xⱼ|²) and dᵢ≤c gives x†Hx≤2‖x‖², hence the spectrum lies in [0,2]; that spectral bound remains a written derivation and a separate formal obligation. These results do not assert biological dynamics.
 
 ## Quantum evolution and localized probabilities
 
@@ -22,7 +22,7 @@ For real t, define U(t)=exp(−itH). Since H is Hermitian, U†(t)=exp(itH) and 
 Q_{ij}\geq0,\qquad\sum_iQ_{ij}=1,\qquad\sum_jQ_{ij}=1.
 \]
 
-The column and row identities follow from the diagonal entries of U†U and UU†. Thus Q is doubly stochastic. Real symmetry of H additionally implies Uᵀ=U and Qᵀ=Q. These properties are properties of ideal matrices, not automatic facts about rounded matrices or compiled circuits.
+The column and row identities follow from the diagonal entries of U†U and UU†. Thus Q is doubly stochastic. Lean now derives both unitary identities directly from the exponential of the Hermitian generator, and instantiates this result with the normalized graph Laplacian. Real symmetry of H additionally implies Uᵀ=U and Qᵀ=Q; those transpose consequences are written here but are not additional completed Lean declarations. These properties concern ideal matrices, not automatic facts about rounded matrices or compiled circuits.
 
 For comparison, P(t)=exp(−tH), t≥0, is the classical diffusion semigroup. Nonnegative off-diagonal entries of −H and H1=0 give nonnegative, normalized diffusion probabilities; symmetry gives both row and column normalization. Quantum and diffusion summaries are compared using the same graph/channels, not different input information.
 
@@ -81,7 +81,7 @@ For ideal unitaries U,V aligned by one global phase, if ‖U−V‖op≤ε, then
 \leq\tfrac12\|u_j-v_j\|_2(\|u_j\|_2+\|v_j\|_2)\leq\varepsilon.
 \]
 
-The probability of any binary atom-property event differs by at most that total variation distance, so the averaged channel/return summaries inherit the bound. If V is not exactly unitary, the normalization assumptions and resulting bound must be adjusted; an independent unitarity residual test is not a proof of exact unitarity. Also ‖U−V‖op≤‖U−V‖F=√m·δ when δ is the normalized Frobenius error. These written bounds are next-tier formalization targets, not part of the first Lean module.
+The probability of any binary atom-property event differs by at most that total variation distance, so the averaged channel/return summaries inherit the bound. The extended Lean module proves the amplitude-to-probability bound, its propagation through event and source averages, and a full Frobenius-residual-to-feature theorem. In the benchmark's normalization this gives a raw-summary bound √m·δ, with a separate proof for phase alignment and a fixed-scaling bound ε/s. The library operator-norm-to-column-error bridge remains unformalized. If V is not exactly unitary, the normalization assumptions and resulting bound must be adjusted; an independent unitarity residual test is not a proof of exact unitarity. See `ERROR_BOUND_DERIVATION.md` for assumptions, padding masks, measured tolerance mapping and remaining obligations.
 
 ## Mathematical and empirical claims remain separate
 
