@@ -1,0 +1,23 @@
+{
+  "checked_at_utc": "2026-11-28T21:12:43.776204+00:00",
+  "result": "passed",
+  "exit_code": 0,
+  "command": "./verify.ps1 -MathlibRoot <pinned-mathlib-checkout> -LeanBin <Lean-4.19.0-bin>",
+  "lean_version": "Lean 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "mathlib_tracked_worktree_clean": true,
+  "theorems_checked": 10,
+  "file_sha256": {
+    ".gitignore": "07f6be267cb22103737d4e01f889362fa60732b399eff0003ae9d00a02b8ec78",
+    "Foundations.lean": "17fe56c179074044fb4dba2c440ff49e0403e1984e7e6d20feb860d50b4e074a",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "mathlib-lake-manifest.json": "134206d98c64064cea35395c7ab469d7f0782b1383deaecf63322abc1fd5b1d1",
+    "README.md": "e985a9673e0db06f44a474c252f22a124e91d30b3050777d4c09232439cd9c67",
+    "theorem-register.json": "c37fcf90ea0375c462e34b982ebd9c038966756e72bc0e184fd892ed999433e6",
+    "verification/proof-check.log": "58e5e8bbc63d97ffdbdddb8a8446c698600a2d9315c7fe506ccf207206402326",
+    "verify.ps1": "3a46a3eb9fd3146b67eef3a441721267799f4051f8a9f4de6dabbcde0de9aa83"
+  },
+  "olean_sha256": "8f8dec70445cdc46f6c89c0bf3454c13d2f21710c39fbcf8f3701eb101336322",
+  "olean_shared": false,
+  "notes": "Regenerate the binary with verify.ps1; standard logical axioms disclosed in register."
+}

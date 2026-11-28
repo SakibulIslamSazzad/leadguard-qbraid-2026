@@ -1,0 +1,31 @@
+{
+  "scope": "Ideal finite matrices, not executable chemistry/compiler verification",
+  "kernel_checked": {
+    "laplacian_transpose": "Real adjacency matrix with A.transpose = A; unscaled Laplacian.",
+    "laplacian_row_sum_zero": "Any finite real adjacency matrix; unscaled Laplacian.",
+    "quantumProb_nonneg": "Any complex matrix entry.",
+    "quantumProb_column_sum": "Exact identity U.conjTranspose * U = I.",
+    "quantumProb_row_sum": "Exact identity U * U.conjTranspose = I.",
+    "quantumProb_le_one": "Exact identity U.conjTranspose * U = I.",
+    "channelFeature_reindex": "Simultaneous reindexing of Q and M by a finite equivalence; max(source count, 1) denominator.",
+    "overlapping_channels_not_stochastic": "Explicit abstract Fin 1 atom / Fin 2 overlapping-channel counterexample.",
+    "quadraticForm_mix": "Finite real kernels and real mixture parameter; algebraic identity.",
+    "kernelPSD_convex_mix": "Both input finite real kernels symmetric PSD; 0 <= alpha <= 1."
+  },
+  "not_yet_formalized": [
+    "Laplacian PSD energy identity and spectral bound",
+    "Hermitian matrix exponential unitarity",
+    "Evolution covariance under atom permutations",
+    "Gaussian kernel PSD",
+    "Finite-precision distribution and feature error bounds",
+    "Padding equivalence",
+    "Classical diffusion positivity"
+  ],
+  "logical_dependencies": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "custom_axioms": false,
+  "admitted_proofs": false
+}
