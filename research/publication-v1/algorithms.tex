@@ -1,0 +1,84 @@
+% Include after loading algorithm, algpseudocode and amsmath.
+% Describes the frozen implementation; not a newly executed protocol.
+\begin{algorithm}[H]
+\caption{Fixed molecular walk summaries (CPU implementation)}\label{alg:features}
+\small
+\begin{algorithmic}[1]
+\Require Supplied molecule structure; bond-order adjacency $A$; ten fixed atom channels $M$
+\Ensure Quantum and diffusion feature vectors $\psi_Q,\psi_D\in\mathbb R^{346}$
+\State $n\gets |V|$; $d_i\gets\sum_j A_{ij}$; $c\gets\max(1,\max_i d_i)$
+\State $H\gets(\operatorname{diag}(d)-A)/c$; compute $H=V\Lambda V^\top$
+\State $s_b\gets\sum_i M_{ib}$; $r_b\gets\max(s_b,1)$
+\State $b_0\gets[s/n,\log(1+n),\log(1+\#\mathrm{bonds}),\log(1+\#\mathrm{fragments})]$
+\For{$k\in\{Q,D\}$}
+  \State $\psi_k\gets b_0$
+  \For{$t\in\{1,2,4\}$}
+    \If{$k=Q$}
+      \State $U_t\gets V\operatorname{diag}(e^{-it\lambda})V^\top$; $P_{ij}\gets|(U_t)_{ij}|^2$
+    \Else
+      \State $P\gets V\operatorname{diag}(e^{-t\lambda})V^\top$
+    \EndIf
+    \State $F_{ab}\gets(M^\top PM)_{ab}/r_b$; $R_b\gets\sum_iM_{ib}P_{ii}/r_b$
+    \State $g\gets\operatorname{tr}(P)/n$; append $[\operatorname{vec}(F),R,g]$ to $\psi_k$
+  \EndFor
+\EndFor
+\State \Return $\psi_Q,\psi_D$ \Comment{No labels, fitted time profile, or quantum hardware}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Frozen retrospective acquisition and separate evaluation}\label{alg:study}
+\small
+\begin{algorithmic}[1]
+\Require Frozen joint scaffold/document partitions; nine arms; seeds $1,\ldots,5$
+\Ensure Sealed predictions, acquisition log, and one-time aggregate evaluation
+\For{each seed and arm}
+  \State Initialize training $T$ with 64 labels, calibration $C$ with 32 labels, and unlabeled pool $P$
+  \For{$k=0,1,2$}
+    \State Select the arm's hyperparameters by grouped inner-CV mean validation AP on $T$
+    \State Fit fold-local scaling during CV; refit the selected base model on $T$ only
+    \State Standardize base scores using training-score mean and population SD
+    \State Fit fixed-$L_2$ logistic calibration on $C$; obtain pool and test probabilities
+    \State Persist test predictions at total label budget $96+32k$ without accessing test labels
+    \If{$k<2$}
+      \State Freeze pool uncertainty ranks from $u(x)=1-|2p(x)-1|$
+      \State Select 32 distinct pool parents using the arm's frozen acquisition policy
+      \State Persist selected IDs and their hash \textbf{before} the label broker reveals their labels
+      \State Add selected parents to $T$; remove them from $P$
+    \EndIf
+  \EndFor
+\EndFor
+\State Seal and hash \emph{all} checkpoint predictions; fitting runner stops
+\State Separate evaluator validates complete predictions and acquisition/label-access logs
+\State Only now read test labels; compute AP at each budget and
+\Statex \hspace{1em}$\mathrm{nAULC}=(\mathrm{AP}_{96}+2\mathrm{AP}_{128}+\mathrm{AP}_{160})/4$
+\State Average seeds; use 10,000 paired joint-component bootstrap resamples for five contrasts
+\State Report all arms, all failures, conditional 99\% intervals and the joint success rule
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Separate frozen compiler pilot and versioned diagnostics}\label{alg:compiler}
+\small
+\begin{algorithmic}[1]
+\Require 24 fixed source evolutions; three pipelines; two targets; three compilation seeds
+\Ensure Complete 432-record ledger with failures retained
+\For{each source evolution}
+  \State Embed $H$ as $H\oplus0$; preserve physical-atom masks and the common source circuit
+  \For{each frozen pipeline, target and seed}
+    \State Attempt import/rewrite and compilation under the unchanged settings
+    \If{an upstream stage fails}
+      \State Record the upstream failure and affected downstream records; do not omit them
+    \Else
+      \State Undo layout permutations; align one global phase for matrix comparison
+      \State Check both unitarity residuals, Frobenius/spectral error, probability error,
+      \Statex \hspace{1em}padding leakage and physical-summary error at the frozen tolerances
+      \State Record verified resources or final fidelity failure, with stage costs separated
+    \EndIf
+  \EndFor
+\EndFor
+\State Seal the original pilot; do not replace failures with successful-case-only averages
+\State Investigate importer and compiler controls in a separately versioned follow-up
+\State Keep the validated direct importer inactive until a new symmetric protocol is frozen
+\end{algorithmic}
+\end{algorithm}

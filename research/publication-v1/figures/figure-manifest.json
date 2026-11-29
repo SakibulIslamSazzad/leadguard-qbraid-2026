@@ -1,0 +1,61 @@
+{
+  "scope": "Presentation-only frozen aggregate results; no fitting, rescoring, new confidence intervals or holdout access",
+  "renderer_sha256": "64fe0969a890ece05e3b41b0d2dc3d0e14f8800d5e0eafc7ecbf036e6afedfb1",
+  "font": "Times New Roman",
+  "resolved_font": "C:\\Windows\\Fonts\\times.ttf",
+  "palette": [
+    "#2465B6",
+    "#C53645",
+    "#16815B"
+  ],
+  "input_sha256": {
+    "results/active-learning-v1/evaluation/checkpoint-metrics.csv": "716730b41bd656c695f1845cc36039ddf15af0e9d891f7453b42a08474f144ce",
+    "results/active-learning-v1/evaluation/learning-curve-areas.csv": "1288503bf08a205cb2c5323be6017739175cd45aa3222729171e14b113eea7bf",
+    "results/active-learning-v1/evaluation/mean-learning-curve-areas.csv": "f78c8d3f751cba2c3b0f7079dab0841ff31982df12be5dfd4b280334ef6379c3",
+    "results/active-learning-v1/evaluation/primary-contrasts.csv": "05fa33df893940703828c08ed615d847473b01f0a46717390f6fce28195ad2d9",
+    "results/active-learning-v1/evaluation/secondary-policy-contrasts.csv": "de5bb2c02d189bf51c3b323b0baeef442a9f6475e3f5e8cb652422dfc7a97b32",
+    "results/zx-pilot-v1/status-counts.csv": "d9e54046cde3fbc8489117fb7c49472d32f83344a9070a02b2afa17598f7d639",
+    "results/zx-pilot-v1/compilation-records.csv": "8c249c284f47ea033d3f8be8c0d44ba0d2511a34000ebbe837dd80f85f058683",
+    "results/zx-followup-v2/fixed-compiler-controls.csv": "34ea560cbb903fd140788fc16c6df573ea4d8a23a850f8e1920ba8395e0e03e8"
+  },
+  "pdf_font_checks": [
+    {
+      "file": "fig01_learning_curves_all_arms.pdf",
+      "fonts": [
+        "FTNSCV+TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "file": "fig02_primary_contrasts.pdf",
+      "fonts": [
+        "BIGMOM+TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "file": "fig03_compilation_outcomes_controls.pdf",
+      "fonts": [
+        "FXAIZR+TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "file": "fig04_policy_seed_variability.pdf",
+      "fonts": [
+        "BESAFO+TimesNewRomanPSMT"
+      ]
+    }
+  ],
+  "exports": {
+    "fig01_learning_curves_all_arms.png": "679e01c3ac0c1121e4fdd9ac4adc1366e8c4674f0cb8b5a373bacd57277c474b",
+    "fig01_learning_curves_all_arms.pdf": "6387ae0ab6ad4f2610b39868871047291fae486a6dde2623fc5f81dcf99626d7",
+    "fig01_learning_curves_all_arms.svg": "b349ee92cac14377531075b0905d8b074e67762b59c32a6f47cae927467cb666",
+    "fig02_primary_contrasts.png": "3ca509bd8e2a479e48f5a67d20ade220a29e9c08293ce512538924b85dbdbff6",
+    "fig02_primary_contrasts.pdf": "2d96cbaaa24f542d86a47347c8c26aaadc182c71fab541e9fb48761a266ae15f",
+    "fig02_primary_contrasts.svg": "b08b823fabd63151ee017bdc52d54ddf15490161de82cef9c6d3466da4a88f59",
+    "fig03_compilation_outcomes_controls.png": "0f133dd490eb3f036f8b2ba03d93ec7a5e6bdbdeb1b8ce28d1f798d9ed85cf39",
+    "fig03_compilation_outcomes_controls.pdf": "f5c30c5cd9ff8248b53f3b6193b6763f412908b926c5e87fa4021408f59b877d",
+    "fig03_compilation_outcomes_controls.svg": "fa7703d44f0b4122e224eb49f03a2b8dd6caf11bd6c232bba9f61be858008b53",
+    "fig04_policy_seed_variability.png": "419f10135a3446e238d7f62ee2d1a703af688ff2b54c397053c551f7cbad472b",
+    "fig04_policy_seed_variability.pdf": "360ca3ca1b944a6571ae82c32b720a120a1af7424d81458d2c7d4fb4091755d4",
+    "fig04_policy_seed_variability.svg": "a878356de490aaa8ab3bc3d3b9fc7b641b40b916b39196a79718031c065bbef8"
+  }
+}

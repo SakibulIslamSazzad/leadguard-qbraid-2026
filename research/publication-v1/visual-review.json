@@ -1,0 +1,9 @@
+{
+  "article_methods_pdf_pages": 3,
+  "pdf_rendering": "All pages rendered using Poppler and visually inspected",
+  "result_figures": 4,
+  "figure_review": "Contact sheet inspected; policy legend repositioned and revised figure inspected",
+  "plot_font": "Times New Roman; embedded TrueType PDF fonts and editable SVG text checked by renderer",
+  "issues_remaining": [],
+  "scope": "Layout/font review, not independent scientific peer review"
+}
