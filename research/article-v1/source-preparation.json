@@ -1,0 +1,8 @@
+{
+  "stage": "sources_prepared_after_Lean_success",
+  "residual_theorems": 16,
+  "foundation_theorems": 36,
+  "source_sha256": "14fe49b062af98ffb4adbd148cfb2fe3b5a3a2e45794c17496345c21e9790d09",
+  "reference_count": 13,
+  "data_source_sha256": "05fa33df893940703828c08ed615d847473b01f0a46717390f6fce28195ad2d9"
+}

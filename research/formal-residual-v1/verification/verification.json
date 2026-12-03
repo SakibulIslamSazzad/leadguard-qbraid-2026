@@ -1,0 +1,39 @@
+{
+  "result": "passed",
+  "exit_code": 0,
+  "checked_at_utc": "2026-11-29T02:51:48.9931072Z",
+  "lean_version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "foundation_source_sha256": "c505cdce06c2809e0242b4b43328f9445d14197882c2839f3b10734bcf168f9c",
+  "foundation_olean_sha256": "92fd2e25c33de10e740bf9944206d8eac514c2ce2f90c84e7b3a6bc3c49dce0a",
+  "source_sha256": "14fe49b062af98ffb4adbd148cfb2fe3b5a3a2e45794c17496345c21e9790d09",
+  "verifier_sha256": "50c38af07e234b0e3c2857b3c4814eabc284429088c3959a6c9a6625a8d21765",
+  "proof_log_sha256": "6eff9cd3e02f7fc58830caca5030b0c7def91f284639f8b0cd5316c309803707",
+  "olean_sha256": "369cb908dd14b15b0f0fc3c8662f19e1e55318634587567cf252c335f23aceed",
+  "theorem_names": [
+    "product_sum_bound",
+    "probability_l1_general",
+    "event_error_unequal_mass",
+    "frobeniusErrorSq_nonneg",
+    "gramResidualSq_nonneg",
+    "column_mass_residual",
+    "errorBudget_nonneg",
+    "residual_event_bound",
+    "residual_channel_bound",
+    "residual_probability_entry_bound",
+    "residual_return_bound",
+    "residual_globalReturn_bound",
+    "gram_phase_invariant",
+    "residual_channel_phase_bound",
+    "exact_unitary_budget",
+    "residual_channel_normalized_bound"
+  ],
+  "theorems_checked": 16,
+  "logical_dependencies": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "admitted_proofs": false,
+  "custom_axioms": false
+}

@@ -1,0 +1,27 @@
+{
+  "stage": "complete_research_manuscript_draft_not_submitted",
+  "files": {
+    ".gitignore": "47f1d63f507cff30c3eb5cdc55030b0eb0df98804abfca56d78c8a44a2f70b64",
+    "article-verification.json": "9640460b0cefa21f186c0630502c30a3cf4ec985b37499ca4e0d8d85761b556f",
+    "finalize_article.py": "c0bc017089b4a6950a05c89ba63b3d3873050dc09978274a5680144e4dedd6d5",
+    "formal_map.tex": "283900975dba870b6d6b0eb7a89d8becaa17d53047c0ae14d2ca87a51ab14ee8",
+    "leadguard-research-article.pdf": "d9599b17b0d37029ed426bfea22600343dc31880783e830ed1797122131ab61f",
+    "main.tex": "38da3f71ab5a95be4d9171cc723ba2b8676fe625be7b795a46b049519a73dc92",
+    "prepare_manuscript.py": "b18963fa5cd0d4987d4b000c5ae3188c3961372c8c9ae8312518ede5db91056e",
+    "primary_table.tex": "9a3b798df67006feddb7123500963c0097bd4be26367c1ac79f1bc46e68be8b2",
+    "README.md": "8a14a410fbcada8ac96d841e11a4d680755ecaab434b7b9dade7044e38d7ab9c",
+    "references.bib": "be38877eb64d754c1f114154f53de77484c993b820820b7cdd7c6ad01bd68b76",
+    "references.tex": "3e4141523f8c2365b9f96c05a8f4f7cf8ea24bdebc3caebf13dfe82dc035f547",
+    "review_layout.py": "8d08e37bee247e0cc4e61586b523c1ca223d8b4aaed14ac3740c5a890eb45bd9",
+    "source-preparation.json": "b7e22726ca3f87beb0c40f9c8cbaf07e99e26ca7b2e986377c5f69bc0c369825",
+    "verified_counts.tex": "190cbf4ca68f33e2fb8a8fba40f052af1c031caf2065253eea67e483d2e354f0",
+    "visual-review.json": "4529dee82b3a2ef8e2390d8743f63695072ac0ac6c8c3f4883317a7044020c9f"
+  },
+  "external_dependencies": {
+    "../publication-v1/algorithms.tex": "fb7d49e5c35767c558ef225dc75f7cb00d5df703a51ffff8bc286ff19bc46c2a",
+    "../publication-v1/figures/fig01_learning_curves_all_arms.pdf": "6387ae0ab6ad4f2610b39868871047291fae486a6dde2623fc5f81dcf99626d7",
+    "../publication-v1/figures/fig02_primary_contrasts.pdf": "2d96cbaaa24f542d86a47347c8c26aaadc182c71fab541e9fb48761a266ae15f",
+    "../publication-v1/figures/fig03_compilation_outcomes_controls.pdf": "f5c30c5cd9ff8248b53f3b6193b6763f412908b926c5e87fa4021408f59b877d",
+    "../publication-v1/figures/fig04_policy_seed_variability.pdf": "360ca3ca1b944a6571ae82c32b720a120a1af7424d81458d2c7d4fb4091755d4"
+  }
+}

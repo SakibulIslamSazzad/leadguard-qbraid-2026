@@ -1,0 +1,223 @@
+---
+title: "LeadGuard"
+subtitle: "A controlled test of quantum-walk features for low-data hERG liability prediction"
+author: "Md Asif Iqbal and Md Sakibul Islam"
+institute: "2026 Quantum Applications Hackathon · Drug Discovery"
+date: "December 2, 2026"
+format:
+  revealjs:
+    theme: [dark, ucf-gold-dark.scss]
+    width: 1600
+    height: 900
+    margin: 0.06
+    slide-number: c
+    embed-resources: true
+    html-math-method: katex
+    footer: "LeadGuard · sakibulislamsazzad@gmail.com"
+    transition: fade
+    center-title-slide: true
+    pdf-separate-fragments: false
+    pdf-max-pages-per-slide: 1
+---
+
+## Test early cardiac-liability prioritization on unfamiliar chemistry
+
+:::: {.columns}
+::: {.column width="52%"}
+### The application
+
+Prioritize small molecules for **hERG liability assays** when labeled examples are scarce.
+
+The development target is hit-to-lead triage. This experiment measures predictive performance, **not clinical safety or assays saved**.
+
+### The cohort
+
+**3,593 normalized parents** from ChEMBL 37; **680 held-out compounds** across 162 joint scaffold/document components.
+:::
+::: {.column width="45%"}
+::: {.card}
+**Locally frozen exploratory study**
+
+- 9 arms × 5 acquisition seeds
+- 64 initial training + 32 calibration labels
+- Two acquisition rounds of 32 labels
+- Total label budgets: **96 → 128 → 160**
+- Sealed predictions; separate evaluation once
+:::
+
+All 680 test compounds have unresolved assay-method metadata (tier C). **Assay compatibility is the central data limitation.**
+:::
+::::
+
+::: {.notes}
+Source: frozen protocol and results/active-learning-v1/evaluation/RESULTS.txt. Five acquisition seeds share one holdout, not independent campaigns. Training64/96/128 plus32 calibration. All680 have at least one tier-C method field; no all-tier-B confirmatory subset. Locally frozen does not mean externally preregistered. Holdout now consumed.
+:::
+
+## Quantum walks add a testable molecular representation
+
+:::: {.columns}
+::: {.column width="54%"}
+### Graph → walk → features → acquisition
+
+1. Construct the normalized molecular Laplacian.
+2. Evolve a continuous-time walk at three times.
+3. Summarize channel transfer and return **probabilities**.
+4. Mix the walk kernel with a descriptor anchor; fit and acquire labels.
+
+$$H=\frac{D-A}{\max(1,d_{\max})},\qquad U(t)=e^{-itH}.$$
+
+**346 features:** 13 base coordinates + 3 × 111 walk summaries across 10 chemical channels.
+:::
+::: {.column width="43%"}
+::: {.card}
+**Controls make the claim falsifiable**
+
+Chemical descriptors, Morgan, WL graph, random forest and diffusion comparators; random/diversity acquisition controls.
+
+Matched label budgets, shared holdout and paired evaluation.
+:::
+
+**Current implementation:** exact CPU eigendecomposition; no QPU or shot sampling. Classical simulation is tractable here.
+
+Walk/WL/diffusion use 12 tuning candidates; descriptor/Morgan/RF use 3. Compute budgets differ.
+:::
+::::
+
+::: {.notes}
+Source: frozen runner and feature code; research/article-v1/main.tex methods. Channels C,N,O,S,P,halogen,other,aromatic,+charge,-charge may overlap. Mixture allows alpha0 (anchor alone). Grouped CV and fold-local preprocessing.135checkpoints2970fits91800sealed test rows. No speedup or representational exclusivity claimed. Hardware loading, evolution, sampling and readout costs remain unestablished.
+:::
+
+## The quantum arm missed the joint advantage criterion
+
+:::: {.columns}
+::: {.column width="64%"}
+![](../research/publication-v1/figures/fig02_primary_contrasts.svg){width="100%"}
+:::
+::: {.column width="33%"}
+**Mean nAULC**
+
+| Arm | Score |
+|:--|--:|
+| WL graph + AL | **0.6605** |
+| Quantum walk + AL | 0.6405 |
+| Chemical descriptors + AL | 0.6335 |
+
+Quantum minus descriptors: **+0.0070**, 99% CI **[−0.0280, 0.0478]**.
+
+Only **2 of 5** co-primary contrasts passed. **Quantum advantage was not established.**
+:::
+::::
+
+::: {.aside}
+nAULC = (AP₉₆ + 2AP₁₂₈ + AP₁₆₀)/4. Error bars: 99% paired component-bootstrap intervals, conditional on five fixed acquisition trajectories.
+:::
+
+::: {.notes}
+Source: results/active-learning-v1/evaluation/primary-contrasts.csv and mean-learning-curve-areas.csv. AP=average precision. All five comparisons required positive99%CI,mean effect>=.02,4/5positive seeds. Only Morgan/RF passed; Chem8/WL/diffusion failed.10000paired bootstrap resamples of162holdout components do not regenerate acquisition histories. Failure is not equivalence or proof of inferiority. Method-mixed exploratory cohort. No secondary outcome substituted for primary.
+:::
+
+## Compilation fidelity is a gate before resource savings
+
+:::: {.columns}
+::: {.column width="58%"}
+![](../research/publication-v1/figures/fig03_compilation_outcomes_controls.svg){width="100%"}
+:::
+::: {.column width="39%"}
+**432 planned records**
+
+- 8 molecules; 5–6 qubits
+- 3 times × 3 pipelines
+- 2 target topologies × 3 seeds
+
+**336 verified; 96 failed** across rewrite and final-fidelity stages.
+
+A versioned direct phase importer passed **24 + 108 synthetic checks**, at unchanged tolerances. It remains **inactive in the benchmark**.
+
+No overall gate-saving or hardware-fidelity advantage is established.
+:::
+::::
+
+::: {.notes}
+Sources: results/zx-pilot-v1/status-counts.csv; results/zx-followup-v2/fixed-compiler-controls.csv,import-validation-complete.json;ZX_V2_DIAGNOSTICS.md.336valid72upstream12cachedrewrite24finalfidelityfailures. Standard132/144,ZXfull105/144,ZXteleport99/144valid. Success-only resource comparisons cannot support overall claims. One fixed-circuit diagnostic L3/L2 error5.3884e-5fails,L0~8.669e-13/L1~6.603e-14pass. Not full validated repair. No QPU/noise study. Synthetic importer checks did not change frozen benchmark.
+:::
+
+## A checked bound connects matrix errors to raw feature errors
+
+**52 Lean-checked theorems:** 36 foundations + 16 residual-aware results.
+
+For phase-aligned matrix error $\epsilon$ and Gram-residual bounds $\eta_U,\eta_W$, raw transfer/return event errors are bounded by
+
+$$B=\frac{\epsilon\left(\sqrt{1+\eta_U}+\sqrt{1+\eta_W}\right)+\eta_U+\eta_W}{2}.$$
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.card}
+**Verified mathematics**
+
+Laplacian energy identity; walk unitarity; phase-invariant matrix-to-feature bounds, including nonunitary residuals and unequal probability mass.
+:::
+:::
+::: {.column width="48%"}
+::: {.card}
+**Remaining certification work**
+
+Certified floating-point norm enclosures; executable compiler semantics; propagation through kernel fitting and acquisition decisions.
+:::
+:::
+::::
+
+::: {.aside}
+Conditional exact-matrix statements checked in Lean 4.19.0/mathlib. Not end-to-end system certification or a claim of new norm inequalities.
+:::
+
+::: {.notes}
+Sources: research/formal/Foundations.lean and proof receipt; research/formal-residual-v1/ResidualBounds.lean,theorem-register.json,verification/verification.json,REVIEW_REPORT.md. Epsilon is unnormalized Frobenius bound of U-zW,unit phasez;eta_U/W bound Frobenius Gram residuals U†U-I,W†W-I. Bounds nonnegative; normalized metrics need dimension conversion. Event/return masks satisfy weight assumptions,physical-only masks on padding. Extra eta/2 corrects unequal mass. No unfinished proofs; standard logical dependencies disclosed.320syntheticcases internal check,not external review. Novelty requires independent review.
+:::
+
+## Potential advantage needs a narrower, costed experiment
+
+:::: {.columns}
+::: {.column width="48%"}
+### Next research hypothesis
+
+On an **assay-compatible, fresh cohort**, selected walk summaries may improve low-label prioritization beyond strong graph and chemical controls.
+
+Test incremental value with descriptor-only, diffusion and WL controls; mixture ablation; repeated acquisition trajectories.
+
+**Predictive benefit and computational benefit are separate hypotheses.**
+:::
+::: {.column width="48%"}
+### Conditions for a hardware study
+
+- Validated circuit translation at existing tolerances
+- Readout estimating only required summaries
+- Full costs: loading, compilation, shots and postprocessing
+- A useful range beyond efficient classical simulation
+
+The present small dense walks **do not establish that range**.
+:::
+::::
+
+::: {.notes}
+Proposed,not measured work. Currentmodel classicallysimulated and primary jointcriterionfailed. No speedupasserted. Quantumhardwarehypothesis requires explicit graphaccess,statepreparation,evolution,readoutprecision and downstreamusefulness assumptions. Fullstatereconstruction is not a hiddenfreeoperation. Retirehardwarebranchifclassicalcontrols matchusefulaccuracyatlowertotalcost. Electronicstructure is a separatelyscopedpossiblebranch,not partofthisbenchmark.
+:::
+
+## Advance through four gates, with a reproducible prototype
+
+| Gate | Next deliverable | Advance only when… |
+|:--|:--|:--|
+| **1 · Data** | Fresh assay-compatible cohort + frozen protocol | Method and endpoint admission rules pass |
+| **2 · Compiler** | Versioned importer + complete rerun | Fidelity verified before resource comparison |
+| **3 · Utility** | New sealed label-efficiency comparison | Prespecified effect and uncertainty criteria pass |
+| **4 · Scaling** | Sampled hardware proof of concept | Full cost and error budget beat relevant controls |
+
+**Available now:** runnable study, sealed results, compilation diagnostics, proof receipts, research draft and this eight-slide deck.
+
+[github.com/SakibulIslamSazzad/leadguard-qbraid-2026](https://github.com/SakibulIslamSazzad/leadguard-qbraid-2026)
+
+**Team:** Md Asif Iqbal · Md Sakibul Islam  
+**Contact:** sakibulislamsazzad@gmail.com
+
+::: {.notes}
+Private repository: judges need authorizedaccess. Organizerexistingteamapprovalreportedbyteamlead. Articleisasupportingdraft,notpublished/accepted. Freshholdoutrequiredfornewpredictiveclaims. Hackathonofficialrequirementshttps://account.qbraid.com/hackathons/2026/quantum-applications:5–8slidesandprototypeinprivaterepositorysharedwithjudges. ExacthandoffviaorganizerDiscordinstructions.
+:::

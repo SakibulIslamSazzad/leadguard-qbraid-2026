@@ -1,0 +1,20 @@
+C:\Users\sakib\Documents\ChatGPT\Hackathons\qbraid-drug-discovery\research\formal-residual-v1\ResidualBounds.lean:133:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+C:\Users\sakib\Documents\ChatGPT\Hackathons\qbraid-drug-discovery\research\formal-residual-v1\ResidualBounds.lean:133:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeadGuard.Residual.residual_channel_normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.product_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.probability_l1_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.event_error_unequal_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.frobeniusErrorSq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.gramResidualSq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.column_mass_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.errorBudget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.residual_event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.residual_channel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.residual_probability_entry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.residual_return_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.residual_globalReturn_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.gram_phase_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.residual_channel_phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeadGuard.Residual.exact_unitary_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

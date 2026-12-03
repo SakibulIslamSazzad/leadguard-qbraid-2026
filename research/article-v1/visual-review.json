@@ -1,0 +1,10 @@
+{
+  "pdf_pages": 15,
+  "visual_review": "All final page renders inspected; reference orphan and table split corrected",
+  "text_checks": "Supplied author names match; no unresolved-reference markers in extracted text",
+  "overfull_boxes": 0,
+  "figures": 4,
+  "algorithms": 3,
+  "references": 13,
+  "scope": "Internal layout/content audit, not external peer review"
+}

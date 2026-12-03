@@ -1,0 +1,38 @@
+{
+  "scope": "Internal second-derivation and synthetic numerical cross-check, not external peer review",
+  "cases": 320,
+  "dimensions": [
+    1,
+    2,
+    3,
+    8
+  ],
+  "seed": 20261128,
+  "checks": [
+    "centered-event identity",
+    "unequal-mass event bound",
+    "column L1 and mass bounds",
+    "masked overlapping channels",
+    "absent channels",
+    "global-phase alignment",
+    "nonunitary matrices including singular examples"
+  ],
+  "counterexample_to_omitting_mass_term": {
+    "p": [
+      1.04
+    ],
+    "q": [
+      1.0
+    ],
+    "event_weight": [
+      1
+    ],
+    "event_error": 0.04,
+    "half_L1": 0.02,
+    "conclusion": "half-L1 alone is insufficient for unequal masses"
+  },
+  "rounding_tolerance": "1e-10 times max(1,B,L1-bound), for synthetic sanity checks only",
+  "minimum_numerical_slack": -1.8918671720463566e-16,
+  "script_sha256": "71cb37c31b937fd1027a44252895e2f9691b72508983c5c410448e1314424247",
+  "claim": "No counterexample found in these cases; Lean proof, not testing, establishes the conditional theorem"
+}

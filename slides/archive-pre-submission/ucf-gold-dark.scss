@@ -1,0 +1,155 @@
+/*-- scss:defaults --*/
+
+// UCF brand palette
+$ucf-gold:        #FFC904;   // Primary "Pegasus" gold
+$ucf-black:       #000000;
+$ucf-metallic:    #B4A269;   // Secondary metallic gold
+$ucf-ink:         #0B0B0C;   // Near-black stage
+$ucf-panel:       #17171A;   // Raised panel
+$ucf-text:        #F2F1EC;
+
+// Accent trio kept consistent with the project's figure style
+$accent-red:      #E05463;
+$accent-green:    #35B88B;
+$accent-blue:     #5B93DE;
+
+$font-family-sans-serif: "Times New Roman", Times, Georgia, serif !default;
+$presentation-font-size-root: 30px !default;
+$presentation-heading-font: "Times New Roman", Times, Georgia, serif !default;
+$presentation-heading-color: $ucf-gold !default;
+$presentation-heading-font-weight: 700 !default;
+
+$body-bg:    $ucf-ink !default;
+$body-color: $ucf-text !default;
+$link-color: $ucf-gold !default;
+$selection-bg: $ucf-metallic !default;
+
+$code-block-bg: $ucf-panel !default;
+$code-color: $ucf-metallic !default;
+
+/*-- scss:rules --*/
+
+.reveal {
+  background: radial-gradient(circle at 20% 0%, #1b1b1f 0%, #0B0B0C 60%);
+}
+
+.reveal h1 { letter-spacing: -0.01em; }
+
+.reveal h2 {
+  border-bottom: 2px solid rgba(255, 201, 4, 0.35);
+  padding-bottom: 0.25em;
+  margin-bottom: 0.7em;
+  font-size: 1.45em;
+}
+
+.reveal h3 { color: $ucf-metallic; }
+
+.reveal strong { color: $ucf-gold; }
+.reveal em { color: $ucf-metallic; font-style: italic; }
+
+// Title slide
+#title-slide .title {
+  color: $ucf-gold;
+  font-size: 2.1em;
+  line-height: 1.05;
+}
+#title-slide .subtitle {
+  color: $ucf-text;
+  font-size: 1.05em;
+  font-style: italic;
+}
+#title-slide .author, #title-slide .date, #title-slide .institute {
+  color: $ucf-metallic;
+  font-size: 0.72em;
+}
+#title-slide::after {
+  content: "";
+  display: block;
+  width: 180px;
+  height: 4px;
+  margin: 0.9em auto 0 auto;
+  background: linear-gradient(90deg, $ucf-gold, rgba(180, 162, 105, 0));
+}
+
+// Bullets
+.reveal ul { list-style: none; margin-left: 0.6em; }
+.reveal ul li { position: relative; padding-left: 0.1em; margin-bottom: 0.35em; }
+.reveal ul li::before {
+  content: "\25B8";            // small right triangle
+  color: $ucf-gold;
+  position: absolute;
+  left: -0.9em;
+}
+.reveal ol li::marker { color: $ucf-gold; }
+
+// Tables
+.reveal table {
+  border-collapse: collapse;
+  font-size: 0.72em;
+  margin: 0 auto;
+}
+.reveal table th {
+  color: $ucf-gold;
+  border-bottom: 2px solid $ucf-gold;
+  background: transparent;
+}
+.reveal table td { border-bottom: 1px solid rgba(242, 241, 236, 0.12); }
+.reveal table tr:last-child td { border-bottom: none; }
+
+// Figures: project plots are rendered on white, so give them a light plate
+.reveal .slide img:not(.plain) {
+  background: #FFFFFF;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 201, 4, 0.4);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+.reveal figcaption {
+  color: $ucf-metallic;
+  font-size: 0.62em;
+  font-style: italic;
+}
+
+// Callouts / asides
+.reveal .callout {
+  background: $ucf-panel;
+  border-left: 4px solid $ucf-gold;
+  border-radius: 4px;
+}
+.reveal .callout .callout-title { color: $ucf-gold; }
+
+.reveal aside, .reveal .aside {
+  color: rgba(242, 241, 236, 0.72);
+  font-size: 0.6em;
+  font-style: italic;
+}
+
+// Light helper classes
+.gold  { color: $ucf-gold; }
+.muted { color: rgba(242, 241, 236, 0.65); }
+.neg   { color: $accent-red; }
+.pos   { color: $accent-green; }
+.info  { color: $accent-blue; }
+
+.card {
+  background: $ucf-panel;
+  border: 1px solid rgba(255, 201, 4, 0.25);
+  border-radius: 8px;
+  padding: 0.6em 0.9em;
+  height: 100%;
+}
+
+.card-title {
+  display: block;
+  color: $ucf-gold;
+  font-weight: 700;
+  font-size: 1.05em;
+  margin-bottom: 0.3em;
+}
+
+.reveal .slide-number { color: $ucf-metallic; }
+.reveal .footer { color: rgba(180, 162, 105, 0.8); font-size: 0.5em; }
+
+// Section divider slides
+.reveal section.quarto-title-block h1 { color: $ucf-gold; }

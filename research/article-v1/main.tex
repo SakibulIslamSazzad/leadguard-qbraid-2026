@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,longtable,array}
+\usepackage{algorithm,algpseudocode,caption,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Frob}[1]{\left\lVert#1\right\rVert_F}
+\newcommand{\Prob}{\mathcal P}
+\input{verified_counts.tex}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\title{Verified Error Bounds and a Frozen Evaluation of\ Quantum-Walk Molecular Features for hERG Liability}
+\author{Md Asif Iqbal \and Md Sakibul Islam}
+\date{Research manuscript draft --- 28 November 2026\\\small Affiliations and corresponding-author details pending}
+\begin{document}
+\maketitle
+\begin{abstract}
+Quantum-derived molecular representations require separate evidence for mathematical validity, predictive utility and implementation fidelity. We study these layers for human hERG current-inhibition classification. A frozen retrospective acquisition experiment compares nine pipelines at total label budgets of 96, 128 and 160, including calibration-label costs, on a shared 680-compound holdout separated by joint scaffold/document components. Quantum-mixture active learning obtains mean normalized average-precision learning-curve area 0.6405, compared with 0.6605 for a bond-aware Weisfeiler--Lehman arm. The quantum-minus-WL conditional 99\% interval spans zero, and only two of five co-primary contrasts satisfy their individual criteria; the joint quantum-increment criterion is not met. Separately, a 432-record molecular-circuit pilot retains 336 verified records, 72 upstream failures and 24 final-fidelity failures. We formalize ideal walk contracts and a residual-aware bound that propagates matrix approximation and unitarity residuals to masked molecular summaries without assuming exact normalization. The Lean artifacts contain \TotalCount{} checked declarations, including \ResidualCount{} in the separately versioned residual extension. An internal alternative derivation and 320 synthetic checks accompany the proof; they are not external peer review or certified floating-point arithmetic. The study contributes a reproducible application-specific verification and evaluation case study, without establishing quantum speedup, predictive advantage, or clinical safety.
+\end{abstract}
+\noindent\textbf{Keywords:} quantum walks; hERG; molecular kernels; active learning; Lean; compiler fidelity; reproducibility.
+
+\section{Introduction}
+Early identification of human ether-a-go-go-related gene (hERG) current inhibition is one component of assessing off-target liabilities in drug discovery. A structural predictor of inhibition is not a clinical arrhythmia model and does not establish the safety or efficacy of a compound. Existing graph models already address hERG prediction, uncertainty and interpretation, as illustrated by AttenhERG~\cite{yang2024attenherg}. The relevant question here is narrower: does adding a fixed quantum-walk-derived similarity improve a label-budgeted hERG learning procedure beyond the tested classical alternatives?
+
+Quantum-derived features can be mathematically well defined without being biologically informative, difficult to simulate, or useful on hardware. Data-dependent classical comparisons are therefore necessary~\cite{huang2021data}. A second distinction concerns implementation: a matrix formula may satisfy exact normalization and invariance identities while an importer or compiler fails to preserve it numerically. Combining these observations motivates separate mathematical, statistical and engineering evidence rather than a single accuracy-based advantage claim.
+
+We present three linked artifacts. First, a frozen nine-arm retrospective acquisition comparison preserves its negative joint result and all prespecified controls. Second, a molecular compilation pilot records every planned condition and separates import/rewrite failures from final fidelity failures. Third, an exact-matrix Lean development establishes application-specific contracts, including an extension that accounts for nonzero unitarity residuals on both compared matrices. The predictive experiment uses CPU-computed features; the compiler pilot does not supply those predictions. The relationship is a shared mathematical representation and a verification contract, not an executed end-to-end compiled predictor.
+
+The contribution is an auditable application-specific integration. Quantum walks, multiple kernels, active learning, ZX rewriting and Lean verification all have substantial prior work. Standard Laplacian, Cauchy--Schwarz and exponential identities are not introduced as new mathematics. Novelty of the integrated case study remains subject to deeper comparison and independent peer review.
+
+\section{Related work and scope of the literature audit}
+Labeled-graph kernels such as WL are established efficient classical controls~\cite{shervashidze2011wl}. Q2SAR and its extension study descriptor-derived quantum/classical kernel mixtures for DYRK1A~\cite{giraldo2025q2sar,caruso2026q2sar}; a new endpoint alone does not make mixed-kernel QSAR novel. QBioFusion-QSAR emphasizes a Morgan anchor, fold-local preprocessing, matched descriptor controls and localized residual contributions, while reporting that repeated partitions do not improve its mean MCC over Morgan~\cite{alavi2026qbiofusion}. A later QPU-derived DYRK1A study examines differing compound selections and explicitly avoids a formal advantage claim~\cite{giraldo2026qpu}. These studies motivate careful attribution rather than equating complementary representations with improved decision utility.
+
+Cao and Wang construct graph kernels using quantum walks and signal processing~\cite{cao2025walk}. Our explicit CPU probability summaries and subsequent RBF kernel are a different implementation and inherit no complexity claim from that algorithm. Quantum active learning already includes comparisons where random sampling wins~\cite{ding2024active}. Molecular uncertainty studies likewise distinguish uncertainty quality from acquisition utility under distribution shift~\cite{yin2023uncertainty}.
+
+PyZX provides established diagrammatic optimization and equality-validation tools~\cite{kissinger2020pyzx}. Recent Lean frameworks already mechanize quantum-program logic and connect execution to algorithm specifications and resources~\cite{ren2026qedia,zhang2026leanquantumalg}. Our finite-matrix module is smaller in scope: it does not formalize the compiler, Python program, noisy hardware, or a complete learning algorithm.
+
+The accompanying contribution audit covers thirteen primary studies and records access depth. Some rows rely on publisher/arXiv abstracts, while selected primary PDF sections were examined for the closest recent preprints. The audit is not systematic or exhaustive. Absence of a method from an abstract is not evidence that the full paper lacks it, and reported scores from different endpoints are not combined into a leaderboard. ArXiv versions consulted are identified in the references; their appearance here does not certify peer-review status.
+
+\section{Data and frozen experimental design}\label{sec:data}
+\subsection{Endpoint and cohort admission}
+The new candidate cohort was curated from a ChEMBL\_37 snapshot for human KCNH2/hERG, target CHEMBL240. The binary endpoint is current-inhibition IC50 at or below 10\,$\mu$M versus above 10\,$\mu$M. Source-quality, unit-conversion, censoring, identity, duplicate, conflict and prior-overlap rules were frozen in the audit/admission specifications. Censored bounds are used only when they determine a class at the threshold; ambiguous bounds are not converted to exact potencies. Annotated variants and incompatible binding, flux, fluorescence or activator endpoints are excluded under those rules. Absence of a variant annotation is not independent sequence verification.
+
+The admitted cohort contains 3,593 normalized parents, with 1,704 positives and 1,889 negatives. Joint scaffold/document components determine partitioning, so recorded scaffold and source-document groups do not cross partitions. The shared test set contains 680 parents, 333 positive and 347 negative, in 162 components. For each of five acquisition seeds, the remaining assignment supplies 64 initial training parents, 32 calibration parents and 2,817 pool parents. The initial/calibration/pool assignments vary by seed; the test set is shared. Operational label access is separated by role, although counts and labels were inspected during earlier feasibility auditing. This is not complete historical blinding.
+
+Admission permits incompletely reported patch-clamp conditions when no positive evidence of incompatibility is present. Evidence tiers attach to contributing source assays/documents, not to a molecule's best source alone. All 680 test parents have at least one tier-C source with unresolved original-method details. Consequently, no fully verified-method test subset is available, and the endpoint should be described as exploratory pooled patch-clamp hERG classification rather than assay-harmonized confirmatory validation.
+
+\subsection{Label budgets, separation and model selection}
+The acquisition schedule starts with 64 training labels and uses two batches of 32. Every arm also pays for the same 32 calibration labels, producing total budgets 96, 128 and 160. No unqueried pool-label balancing is allowed. Query identifiers and hashes are persisted before the broker reveals selected labels; test probabilities from all checkpoints are sealed before the separate evaluator reads test labels.
+
+At every checkpoint, grouped inner validation selects hyperparameters using mean validation average precision (AP). Three-fold StratifiedGroupKFold uses the study seed and joint component IDs; invalid class support triggers the frozen two-fold attempt and then a logged first-candidate fallback. Ties retain the first candidate. Each scaler is fitted inside the corresponding training fold; final refitting uses current training labels only. Single-class and calibration failures have prespecified constant-probability fallbacks. The completed run records no fallbacks, 135 checkpoints and 2,970 model fits.
+
+Raw base-model scores are standardized with training-score statistics, then a fixed-regularization logistic calibrator is fitted to the 32 calibration labels. These labels therefore participate in the fitted acquisition pipeline and cannot provide independent calibration validation. Neither pool nor test outcomes select model hyperparameters.
+
+\section{Representations, kernels and acquisition}\label{sec:methods}
+\subsection{Fixed molecular graph summaries}
+For a molecule with $n$ atoms, let $A$ be its real symmetric nonnegative bond-order adjacency, $d_i=\sum_jA_{ij}$, $c=\max(1,\max_i d_i)$ and
+\begin{equation}\label{eq:H}
+H=\frac{\operatorname{diag}(d)-A}{c}.
+\end{equation}
+This graph generator is not an electronic molecular Hamiltonian. Ten binary atom channels encode C, N, O, S, P, halogen, other element, aromaticity, positive formal charge and negative formal charge. Element channels partition atoms; aromaticity and charge overlap them. The fixed halogen set follows the frozen implementation.
+
+For $t\in\{1,2,4\}$ define $U_t=e^{-itH}$ and $Q_{ij}(t)=|(U_t)_{ij}|^2$. A matched classical representation uses $P_t=e^{-tH}$ on the same graph and channels. Both are evaluated by CPU eigendecomposition. With $s_b=\sum_jM_{jb}$, summaries are
+\begin{align}
+F_{ab}(Q)&=\frac{\sum_{i,j}M_{ia}Q_{ij}M_{jb}}{\max(s_b,1)},\label{eq:F}\\
+R_b(Q)&=\frac{\sum_iM_{ib}Q_{ii}}{\max(s_b,1)},\qquad
+g(Q)=\frac{\operatorname{tr}(Q)}n.\label{eq:R}
+\end{align}
+Absent channels produce zero. Every nonempty binary source channel averages localized-start event probabilities; this is not evolution from one coherent channel superposition. The full overlapping-channel transfer matrix need not sum to one across channels. The vector contains thirteen count/size base coordinates and 111 summaries at each time, totaling 346 coordinates. Appendix~\ref{app:algorithms} gives article pseudocode aligned with the frozen implementation.
+
+\subsection{Classical controls and mixed kernels}
+The eight descriptors are molecular weight, logP, polar surface area, formal charge, counts of hydrogen-bond donors and acceptors, rotatable-bond count, and aromatic-ring count. Morgan radius-2, 2,048-bit fingerprints supply Tanimoto and random-forest inputs. Bond-aware cumulative WL features use depths 0 through 3 with normalized count kernels.
+
+For standardized chemical/walk blocks, RBF bandwidth is fixed at $\gamma=1/d$ for $d$ coordinates. Quantum and diffusion arms use
+\begin{equation}
+K_\alpha=(1-\alpha)K_{\rm chem8}+\alpha K_{\rm walk},\qquad
+\alpha\in\{0,0.25,0.5,1\}.
+\end{equation}
+Alpha zero exactly recovers the chemical anchor. The SVC grid is $C\in\{0.1,1,10\}$ with balanced class weights. Quantum/diffusion each search twelve candidates; WL searches twelve depth/regularization combinations. Chem8, Morgan and RF each search three candidates, with RF varying minimum leaf size across $\{1,3,5\}$ for 500 trees. Thus label budgets are matched, but tuning and compute budgets are not identical across all families. There is no PCA or learned time profile in the frozen study.
+
+\subsection{Nine arms and deterministic acquisition}
+Six active arms use Chem8, Morgan, WL, RF, quantum mixture and diffusion mixture. Chem8-random, quantum-random and Chem8-diversity provide three additional controls. The active policy ranks $u(x)=1-|2p(x)-1|$ with average-tie percentiles fixed for each batch. Greedy selection maximizes $0.5u_{\rm rank}(x)+0.5d(x)$, where
+\begin{equation}
+d(x)=1-\max_{z\in T\cup C\cup S}\operatorname{Tanimoto}(x,z).
+\end{equation}
+$T,C,S$ denote current training, calibration and the partially selected batch. Diversity ignores labels and updates after every selection; the model is not refitted within a batch. Test structures are excluded from this reference set. Frozen SHA256 keys and candidate IDs resolve ties. Random arms share the same fixed ordering and acquire identical lists. Diversity-only selection uses $d$ alone.
+
+\subsection{Primary metric and uncertainty}
+For every seed and arm, the primary normalized learning-curve area is
+\begin{equation}\label{eq:aulc}
+\operatorname{nAULC}=\frac{\operatorname{AP}_{96}+2\operatorname{AP}_{128}+\operatorname{AP}_{160}}4.
+\end{equation}
+AP is sklearn average precision, not trapezoidal PR-AUC. Five co-primary contrasts compare quantum-active against Chem8, Morgan, WL, RF and diffusion active arms. The frozen joint criterion requires every contrast to have a positive 99\% interval lower limit, mean difference at least 0.02, and positive differences in at least four of five seeds.
+
+The evaluator uses 10,000 paired bootstrap resamples of the 162 test components, with the same draw across arms, checkpoints and seeds. Equal-seed aggregation precedes interpretation of each primary contrast. All resamples are valid. Per-contrast 99\% percentile intervals form the frozen approximate Bonferroni familywise-95\% scheme, not exact simultaneous hypothesis tests. They condition on fitted trajectories and this test composition, and do not represent full future-campaign uncertainty. The five overlapping seeds are not independent external replications. No development-only power simulation was completed.
+
+\section{Mathematical contracts and residual-aware verification}\label{sec:theory}
+\subsection{Ideal walk contracts}
+For symmetric nonnegative $A$, the standard energy identity gives
+\begin{equation}\label{eq:energy}
+x^\dagger Hx=\frac1{2c}\sum_{i,j}A_{ij}|x_i-x_j|^2\ge0.
+\end{equation}
+Symmetry cancels the imaginary component. Hermiticity implies $(-itH)^\dagger=itH$, and commuting exponential factors yield $U_t^\dagger U_t=U_tU_t^\dagger=I$. The foundation module checks these identities, localized-probability normalization, consistent finite reindexing of channel summaries, the overlapping-channel counterexample and conditional PSD-mixture closure. It does not formalize the spectral interval, Gaussian-kernel PSD, full evolution covariance, or correctness of the numerical implementation.
+
+The earlier exact-unitary compiler bound uses $\Frob{U-zW}\le\epsilon$ and concludes raw-summary error at most $\epsilon$, for a unit-modulus phase $z$. Applying that result directly to finite-tolerance unitarity checks would overstate its assumptions. The residual extension removes the exact-unitarity requirement on both matrices.
+
+\subsection{Unequal-mass event inequality}
+\begin{lemma}\label{lem:event}
+For finite real vectors $p,q$ and weights $0\le a_i\le1$,
+\begin{equation}
+\left|\sum_i a_i(p_i-q_i)\right|
+\le\frac12\left(\sum_i|p_i-q_i|+\left|\sum_i(p_i-q_i)\right|\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $d_i=p_i-q_i$ and decompose the event as $\sum_i(a_i-\frac12)d_i+\frac12\sum_i d_i$. Since $|a_i-\frac12|\le\frac12$, the triangle inequality proves the claim. The Lean proof independently sums pointwise upper and lower inequalities. The mass term cannot generally be removed: for $p=(1.04)$, $q=(1)$ and $a=(1)$, event error is 0.04 but half-L1 is 0.02. No normalized-distribution interpretation is needed.
+\end{proof}
+
+\begin{lemma}\label{lem:l1}
+For arbitrary finite complex vectors $u,v$, if $\|u-v\|_2\le\epsilon$, $\|u\|_2\le a$ and $\|v\|_2\le b$, with nonnegative bounds, then
+\begin{equation}
+\sum_i\big||u_i|^2-|v_i|^2\big|\le\epsilon(a+b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Factor each difference of squared magnitudes and use the reverse triangle inequality to obtain $\big||u_i|^2-|v_i|^2\big|\le |u_i-v_i|(|u_i|+|v_i|)$. Summing and applying Cauchy--Schwarz separately to the two products gives the bound. The Lean statement uses explicit squared-sum upper bounds rather than relying on a particular library matrix-norm instance.
+\end{proof}
+
+\begin{theorem}[Residual-aware raw-summary bound]\label{thm:residual}
+Let $U,W\in\mathbb C^{m\times m}$ be arbitrary matrices and $|z|=1$. Suppose nonnegative bounds satisfy
+\begin{equation}\label{eq:residuals}
+\Frob{U-zW}\le\epsilon,\quad
+\Frob{U^\dagger U-I}\le\eta_U,\quad
+\Frob{W^\dagger W-I}\le\eta_W.
+\end{equation}
+For atom channels $0\le M_{ia}\le1$, the transfer summary in Eq.~\eqref{eq:F} satisfies
+\begin{equation}\label{eq:bound}
+|F_{ab}(\Prob(U))-F_{ab}(\Prob(W))|\le
+B:=\frac{\epsilon(\sqrt{1+\eta_U}+\sqrt{1+\eta_W})+\eta_U+\eta_W}{2},
+\end{equation}
+where $\Prob(U)_{ij}=|U_{ij}|^2$. The same bound holds for channel-return and appropriately masked global-return summaries. Neither matrix is assumed exactly unitary.
+\end{theorem}
+\begin{proof}
+The real diagonal of $U^\dagger U-I$ is $\|u_j\|_2^2-1$. Its absolute value is at most the Frobenius residual, so $\|u_j\|_2\le\sqrt{1+\eta_U}$; likewise $\|w_j\|_2\le\sqrt{1+\eta_W}$. Each column error is bounded by $\epsilon$. Lemma~\ref{lem:l1} bounds column L1 error by $\epsilon(\sqrt{1+\eta_U}+\sqrt{1+\eta_W})$. The difference of column probability masses is at most $\eta_U+\eta_W$. Lemma~\ref{lem:event} therefore bounds any individual channel event by $B$. Nonnegative source averaging divided by $\max(\sum_jM_{jb},1)$ cannot amplify a uniform bound. A singleton event gives the corresponding return bound. Multiplication by $z$ changes neither probabilities nor the Gram residual. At $\eta_U=\eta_W=0$, Eq.~\eqref{eq:bound} reduces to $B=\epsilon$.
+\end{proof}
+
+The exact Lean definitions are squared Frobenius sums, $\sum_{i,j}|U_{ij}-W_{ij}|^2$ and $\sum_{i,j}|(U^\dagger U-I)_{ij}|^2$. The main theorem admits any nonnegative upper bounds whose squares dominate these sums. It consequently applies to the norm values themselves, or to rigorous enclosing bounds. It does not certify values computed by an ordinary floating-point norm routine.
+
+\subsection{Normalization, masks and fixed preprocessing}
+The frozen verifier reports $\delta=\epsilon/\sqrt m$, $\rho_U=\eta_U/\sqrt m$ and $\rho_W=\eta_W/\sqrt m$. The normalized theorem substitutes $\epsilon=\sqrt m\delta$ and $\eta=\sqrt m\rho$ into Eq.~\eqref{eq:bound}. Here $m$ is the full padded dimension, not the atom count. In the compiler pilot $H$ is embedded as $H\oplus0$; physical masks are zero on padded positions. A physical-only global return uses its physical-atom mask, whereas the separate all-index global-return definition averages every index. The guarantee does not discard or renormalize padding outcomes.
+
+For a frozen mean and positive scale $s$, the checked scalar preprocessing result gives error at most $B/s$. No theorem here propagates the perturbation through the complete fitted predictor or certifies unchanged acquisition rankings. A refit or a near-tied greedy decision can change discontinuously. Formal padding-evolution correspondence and floating-point implementation correspondence remain separate obligations.
+
+\subsection{Review and machine-checking scope}
+The internal review used the centered-event derivation above as an alternative to the positive/negative inequalities used in Lean. A deterministic synthetic check covers 320 matrix pairs with dimensions 1, 2, 3 and 8, nonunitarity, singular examples, global phases, overlapping channels, absent channels and physical masks. No counterexample was found within the stated numerical tolerance. Those tests neither establish the theorem nor certify rounding error; the Lean kernel checks the conditional theorem.
+
+The separately versioned residual module has \ResidualCount{} checked declarations and imports the unchanged 36-declaration foundation. Verification checks the pinned Lean 4.19.0/mathlib revision, dependency lock, foundation source/binary hashes, current source hash and each theorem's axiom audit. There are no admitted proofs or added axioms. The disclosed logical dependencies are propositional extensionality, classical choice and quotient soundness. This is an internal mathematical review and machine verification, not external peer review, a proof of the compiler, or certification of research novelty.
+
+\section{Predictive results}\label{sec:prediction}
+Quantum-mixture active learning attains mean nAULC 0.6405. The WL arm has the highest mean among the nine tested arms, 0.6605, followed by the quantum arm, Chem8-active at 0.6335 and diffusion-active at 0.6169. Figure~\ref{fig:curves} shows the trajectories and all arms; seed points are descriptive variability, not confidence intervals.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{../publication-v1/figures/fig01_learning_curves_all_arms.pdf}
+\caption{Frozen hERG learning trajectories and complete arm comparison. (A) Thick lines show seed-mean test AP and thin lines the five seed trajectories for four principal active arms. Total budgets include 32 calibration labels. The horizontal reference is the test positive fraction, 333/680. (B) All nine arms ordered descriptively by mean nAULC; diamonds are means and circles seeds. The seeds share one test cohort and are not independent replications.}\label{fig:curves}
+\end{figure}
+
+\input{primary_table.tex}
+The quantum-minus-WL mean difference is $-0.0200$ with conditional 99\% interval $[-0.0720,0.0321]$. Only Morgan and RF contrasts satisfy their individual criteria; Chem8, WL and diffusion do not. The joint criterion is therefore not met (Table~\ref{tab:contrasts}; Fig.~\ref{fig:contrasts}). This does not establish equivalence, absence of a practically useful effect, or quantum inferiority. Positive comparisons against weaker tested controls cannot replace the complete co-primary comparison.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{../publication-v1/figures/fig02_primary_contrasts.pdf}
+\caption{Five co-primary quantum-increment contrasts. Points are equal-seed differences in mean nAULC; intervals are the frozen 99\% percentile intervals from 10,000 paired joint-component resamples. The dashed line marks the +0.02 effect target. Individual pass also requires a positive interval lower limit and at least four positive seeds; all five passes were required. Intervals condition on the fitted trajectories and do not characterize future campaign uncertainty.}\label{fig:contrasts}
+\end{figure}
+
+At the final budget alone, quantum-active AP is 0.6427 and WL-active AP is 0.6759. These descriptive checkpoint values do not replace Eq.~\eqref{eq:aulc}. Secondary policy differences include both signs across seeds, as shown in Appendix~\ref{app:policy}; no additional significance test is introduced. Threshold-dependent sensitivity/specificity and Brier/log-loss outputs are retained with the artifacts, without clinical interpretation.
+
+The recorded runner time is approximately 681.6 seconds, with feature construction reported at 53.7 seconds and 2,970 model fits. These are workload-specific measurements, not controlled scaling or speedup experiments; timings are not asserted to be additive. The study used CPU eigendecomposition and no QPU or finite-shot measurement.
+
+\section{Compilation pilot and precision diagnostics}\label{sec:compiler}
+Eight molecules are selected without labels or predictive performance, using frozen size strata and hash ordering from the initial/pool structures. The selected graphs contain 22--57 atoms and require 5--6 qubits after padding. Three fixed times give 24 common source evolutions. Standard compilation, full ZX simplification and ZX phase teleportation are evaluated on all-to-all and line targets at three seeds, yielding 432 planned final records. This deliberately size-stratified workload is not a representative chemical population sample.
+
+The frozen pipeline verifies layout-corrected matrices against intended evolution, after one global-phase alignment. It checks both unitarity residuals, normalized Frobenius error, spectral error, maximum localized-start probability error, padding leakage and raw physical-summary error. Source preparation and cached rewrite costs are accounted for separately. Supervised stage times and sampled process-tree memory are engineering measurements; sampled memory is not a guaranteed true peak.
+
+All 432 planned records are reconciled: 336 pass independent numerical verification, 72 are affected by upstream import/rewrite failures, and 24 fail final fidelity checks. The complete primary resource criterion is not met. Successful-only gate reductions are not substituted for complete-pipeline success. An upstream parser failure is not evidence that the intended ZX rewrite is mathematically unsound.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{../publication-v1/figures/fig03_compilation_outcomes_controls.pdf}
+\caption{Original compilation outcomes and separately versioned controls. (A) Every planned final record, 72 per pipeline/target row; green denotes verified artifacts, blue upstream failures and red final-fidelity failures. Conditions are correlated and come from eight molecules. (B) Six controls for one fixed circuit: levels 0/1 pass the unchanged full suite and levels 2/3 fail. The dashed line is the original $10^{-8}$ normalized Frobenius threshold. This diagnoses a precision problem; it is not a complete repaired benchmark or a hardware result.}\label{fig:compiler}
+\end{figure}
+
+The follow-up distinguishes scientific-notation import failure, precision loss from decimal-text conversion and higher-level compilation residuals. A direct phase importer passes 24 source checks and 108 synthetic import/rewrite checks at the existing tolerances. It has not been activated in the original benchmark. For one fixed circuit, level-3 residual is approximately $5.39\times10^{-5}$, compared with $8.67\times10^{-13}$ at level 0 and $6.60\times10^{-14}$ at level 1. These controls do not identify every failing transformation or establish a universally repaired compiler. The residual theorem provides a principled reporting contract, not grounds to relax tolerances or retrospectively rescue failures.
+
+\section{Discussion and limitations}
+The strongest supported interpretation is that mathematical validity, predictive increment and compiler fidelity are separate claims. The representation has verified exact-matrix properties. The predictive study does not satisfy its joint increment rule. The compiler pilot exposes failures that prevent its full resource-success criterion. None of these findings logically reverses either of the others.
+
+The residual extension closes a specific assumption mismatch by accounting for both approximate normalization and matrix approximation error. Its standard inequalities are not claimed as newly discovered mathematics. The potentially useful contribution is a concrete, machine-checked contract for the implemented family of molecular summaries, an explicit map to the reported residual conventions and complete reporting of failures. Its novelty and practical value require independent domain and formal-methods review.
+
+Assay uncertainty limits the biological interpretation of the entire test cohort. Parent normalization and recorded scaffold/document separation do not establish all possible forms of independence or remove source-condition confounding. The holdout is consumed. Revising endpoint rules, models, acquisition policies or comparators after examining it would require a new version and must not be presented as confirmation on untouched data. Further investigation of weak classical arms must use development information and implementation checks, not optimization against this test set.
+
+The conditional component-bootstrap intervals omit new-trajectory, new-site and future-assay variability. There is no power-based equivalence conclusion. Calibration uses only 32 fitted labels and confers no distribution-free guarantee under scaffold or assay shift. Unequal tuning counts and historical design-label overhead prevent equal-compute or monetary assay-saving claims.
+
+The formal artifact models exact finite matrices. A passing numerical test is not an interval certificate of its reported residual. Library-level spectral-norm bridges, full padding/evolution covariance, Gaussian-kernel PSD, downstream predictor perturbations and acquisition stability are outside the proved extension. No source-level proof establishes that Python, the importer or Qiskit implements the formal definitions. The compiled pilot does not feed the frozen predictor, and no hardware, finite-shot, clinical or prospective experimental validation is supplied.
+
+The next research steps are independent review of the statements and implementation map, certified numerical upper bounds, formal propagation through fixed preprocessing and kernels, and a symmetric validated compiler repair frozen before a complete rerun. A new predictive study requires a genuinely new assay-compatible cohort and prespecified precision/power targets, not a favorable reanalysis of the current holdout.
+
+\section{Conclusion}
+This case study combines a frozen hERG acquisition comparison, a complete compiler-fidelity ledger and machine-checked matrix-to-summary contracts. The residual-aware theorem permits nonunitary approximate matrices and includes the necessary unequal-mass correction. The completed predictive and resource studies remain negative under their frozen joint criteria. The result is a transparent foundation for further verification and evaluation, rather than evidence of quantum advantage or clinical safety.
+
+\section*{Data, code and proof availability}
+Code, aggregate results, figure sources, protocols and Lean artifacts are maintained in the private repository \url{https://github.com/SakibulIslamSazzad/leadguard-qbraid-2026}. Raw labels, row-level predictions, cached circuits and runtime environments are separate local artifacts. The source cohort derives from the documented ChEMBL\_37 snapshot; exact queries and source hashes are retained. Reviewer access, redistribution conditions, a suitable archival release and persistent identifiers must be arranged before submission. No public release or repository permission change is implied by this draft. Proof checking uses pinned Lean 4.19.0/mathlib with source and dependency hashes. Original empirical artifacts are preserved.
+
+\section*{Author and research declarations}
+The supplied author names are Md Asif Iqbal and Md Sakibul Islam, in that order. Affiliations, corresponding author/email, contribution roles, funding and competing-interest declarations remain to be confirmed by the authors before submission. No affiliations or declarations of absent conflicts are inferred.
+
+Generative AI tools assisted coding, literature discovery, mathematical proof construction and manuscript drafting. The work requires human review of sources, statements, code, authorship and conclusions before submission. Lean checks the supplied formal propositions; it does not replace that review. The internal alternative derivation and synthetic tests reported here are not external peer review. This draft has not been submitted, accepted or published, and no journal endorsement is implied.
+
+\input{references.tex}
+\clearpage\appendix
+\section{Algorithms and implementation correspondence}\label{app:algorithms}
+The following algorithms summarize the frozen implementations. The primary specifications are the saved active-learning protocol, feature code, fitting step, broker and separate evaluator. The compiler algorithm describes a separate workload and versioned diagnostics. No proposed importer or residual-aware threshold is silently substituted into the original pilot.
+\input{../publication-v1/algorithms.tex}
+
+\clearpage
+\section{Descriptive acquisition-policy variability}\label{app:policy}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{../publication-v1/figures/fig04_policy_seed_variability.pdf}
+\caption{Previously saved secondary policy comparisons. Marker shapes identify paired seed differences in nAULC; black ticks denote means. Contrasts compare quantum-active with quantum-random, Chem8-active with Chem8-random, and Chem8-active with Chem8-diversity. They are descriptive, share one test cohort and introduce no new confidence intervals or significance tests. Different signs warn against reporting a selected favorable trajectory.}\label{fig:policy}
+\end{figure}
+
+\clearpage
+\section{Formal statement correspondence}
+\input{formal_map.tex}
+The residual module is additive and preserves the original foundation source. Verification rejects source changes during a run, unfinished proofs, missing theorem audits and unexpected axiom dependencies. The direct Frobenius sums avoid silently mixing matrix norm conventions. The statement-level implementation map and numerical-certificate limitations remain necessary parts of interpreting the formal result.
+\end{document}

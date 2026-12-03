@@ -1,0 +1,21 @@
+{
+  "compiler": "tectonic",
+  "compile_exit_code": 0,
+  "pages": 15,
+  "residual_theorems": 16,
+  "foundation_theorems": 36,
+  "total_theorems": 52,
+  "residual_source_sha256": "14fe49b062af98ffb4adbd148cfb2fe3b5a3a2e45794c17496345c21e9790d09",
+  "foundation_source_sha256": "c505cdce06c2809e0242b4b43328f9445d14197882c2839f3b10734bcf168f9c",
+  "main_tex_sha256": "38da3f71ab5a95be4d9171cc723ba2b8676fe625be7b795a46b049519a73dc92",
+  "pdf_sha256": "d9599b17b0d37029ed426bfea22600343dc31880783e830ed1797122131ab61f",
+  "frozen_aggregate_inputs_and_figures_unchanged": true,
+  "new_model_fitting_or_holdout_access": false,
+  "missing_author_details": [
+    "affiliations",
+    "corresponding author/email",
+    "contribution roles",
+    "funding",
+    "competing interests"
+  ]
+}

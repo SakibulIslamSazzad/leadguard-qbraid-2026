@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_RESIDUAL_MODULE_V1",
+  "theorems": 16,
+  "foundation_theorems": 36,
+  "external_peer_review": false,
+  "empirical_benchmark_modified": false,
+  "files": {
+    ".gitignore": "5453a3c64e54274bc8ae9efecaf20c8a61ae9f85a5a6924a03f700e61245cec2",
+    "freeze_verification.py": "e7e3fa5bde94e1b9f1d8c0173ff8424bb4b63e4815abee9bcc446863190c40bc",
+    "README.md": "05087b099d673363f8f4cd44cb0fd4e737c1695bac46e0168568328077e7bcdd",
+    "ResidualBounds.lean": "14fe49b062af98ffb4adbd148cfb2fe3b5a3a2e45794c17496345c21e9790d09",
+    "review_bound.py": "71cb37c31b937fd1027a44252895e2f9691b72508983c5c410448e1314424247",
+    "REVIEW_REPORT.md": "7d66d48d0e68c908745be1e06c7e8ef845045320910c405c06eb5ac61045c65e",
+    "synthetic-review.csv": "b02c9ce147d04682d95b722eaf1f9ed08b8483b5a887c1d53733e33d2a4fff20",
+    "synthetic-review.json": "d72fa7c49fdff5b426fb98a4f4034f2befb84b930bf03fce71b67d45335c6100",
+    "theorem-register.json": "4e37d4958edc9ed8238f772c2021efd25eb72048e0c97e85641788d6633893c5",
+    "verification/proof-check.log": "6eff9cd3e02f7fc58830caca5030b0c7def91f284639f8b0cd5316c309803707",
+    "verification/verification.json": "65cc8d3fe3b209f2025f2d47e0165ba3327f4fd165cc4be1ef3f848f92628830",
+    "verify.ps1": "50c38af07e234b0e3c2857b3c4814eabc284429088c3959a6c9a6625a8d21765"
+  }
+}

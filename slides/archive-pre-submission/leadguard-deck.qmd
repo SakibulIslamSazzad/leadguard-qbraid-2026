@@ -1,0 +1,119 @@
+---
+title: "LeadGuard"
+subtitle: "Label-efficient hERG liability prediction, and a measurable test of where quantum can help"
+author: "Sakibul Islam Sazzad"
+institute: "sakibulislamsazzad@gmail.com · 2026 Quantum Applications Hackathon — Drug Discovery"
+date: today
+format:
+  revealjs:
+    theme: [dark, ucf-gold-dark.scss]
+    slide-number: c
+    embed-resources: true
+    html-math-method: katex
+    footer: "LeadGuard · sakibulislamsazzad@gmail.com"
+    transition: fade
+    center-title-slide: true
+---
+
+## Early safety triage is where lead series quietly die {.smaller}
+
+![](figs/fig1-problem.png){width="84%" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="50%"}
+**Why this matters.** A patch-clamp run costs real money and weeks. A model that flags **84% of the library** to catch its blockers has not triaged anything — the chemist still pays for almost every assay.
+:::
+::: {.column width="50%"}
+**Why it is hard.** The compounds that need a prediction are the unfamiliar ones: half the test set sits below 0.50 Tanimoto to anything in training. Accuracy on familiar chemistry does not transfer.
+:::
+::::
+
+::: {.notes}
+Lead with the commercial pain, not the method. The left panel is the shift; the right panel is the wasted budget.
+:::
+
+## Our bet: quantum features that must beat a classical anchor {.smaller}
+
+![](figs/fig2-approach.png){width="88%" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="50%"}
+**The idea.** Continuous-time quantum walks on the bond-weighted molecular graph give permutation-invariant transfer and return amplitudes — a structural signature that fingerprints cannot express, mixed with a chemical-descriptor anchor.
+:::
+::: {.column width="50%"}
+**The discipline.** Nine arms, five seeds, identical label budgets and tuning. The mixture weight can go to zero, so the design can conclude *quantum adds nothing* — and the Hamiltonian is a graph Laplacian, so we claim no speedup.
+:::
+::::
+
+## What we built: an audit trail a judge can re-run {.smaller}
+
+![](figs/fig3-pipeline.png){width="88%" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="50%"}
+**Why this matters.** ADMET ML is unreliable largely because results are not reproducible or leak-free. Our differentiator is not a score — it is that every number has a frozen protocol, an input hash and a prediction hash behind it.
+:::
+::: {.column width="50%"}
+**How it is addressed.** Scripts refuse to overwrite a frozen experiment. 135 checkpoints, 2,970 model fits, 91,800 sealed probability rows, scored exactly once. The repository is the deliverable.
+:::
+::::
+
+## Honest result: the quantum arm missed the bar {.smaller}
+
+![](figs/fig4-evidence.png){width="84%" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="50%"}
+**What happened.** It beat Morgan and random forest, but its intervals against chem8, Weisfeiler–Leman and the matched classical diffusion walk all crossed zero. All five were required.
+:::
+::: {.column width="50%"}
+**Why you should care.** We pre-registered a rule that could fail, and it failed. That is the difference between a quantum pitch and a quantum result.
+:::
+::::
+
+## The hardware shortcut is not there either {.smaller}
+
+![](figs/fig5-zx.png){width="86%" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="50%"}
+**What we tested.** Could ZX-calculus rewriting implement the *same* walk unitary with fewer routed two-qubit gates? 432 planned records, all reconciled: 336 verified, 72 blocked upstream, 24 failed final compilation — including 12 on the standard baseline.
+:::
+::: {.column width="50%"}
+**What it means.** ZX-full is 2.21× *more* expensive; ZX-teleport is identical. Two concrete routes to cheap quantum ADMET are now eliminated with receipts, before anyone spent QPU budget on them.
+:::
+::::
+
+## Signal tracks structure — so test physics next {.smaller}
+
+![](figs/fig6-strategy.png){width="76%" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="50%"}
+**What the data says.** Performance rises with how much molecular structure the representation encodes. Our best arm is a graph kernel; being quantum, by itself, bought nothing.
+:::
+::: {.column width="50%"}
+**Where advantage can still live.** The untested rung is *physics*: simulated electronic-structure descriptors that fingerprints and graph kernels cannot represent at all.
+:::
+::::
+
+::: aside
+Consistent with Blunt *et al.* 2022 (DOI 10.1021/acs.jctc.2c00574): the near-term quantum contribution is descriptor generation, not classification.
+:::
+
+## Roadmap: four kill gates before we claim anything {.smaller}
+
+![](figs/fig7-roadmap.png){width="76%" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="50%"}
+**The first gate is data, not qubits.** Every molecule in the consumed cohort had a tier-C assay source. Nothing else is worth measuring until the holdout is single-protocol.
+:::
+::: {.column width="50%"}
+**Success is assays saved, not AUROC.** The last gate is a blinded panel scored on liabilities found per assay spent. If the classical model wins, LeadGuard ships classically.
+:::
+::::
+
+::: aside
+Asks: an eligible startup lead · assay-domain expertise · qBraid QPU and GPU credits. Contact: sakibulislamsazzad@gmail.com
+:::

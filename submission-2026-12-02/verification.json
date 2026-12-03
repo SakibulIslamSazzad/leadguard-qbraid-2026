@@ -1,0 +1,62 @@
+{
+  "slides": 8,
+  "pdf_pages": 8,
+  "pptx_embedded_images": 8,
+  "pptx_content_pixel_match": true,
+  "pixel_check_exclusion": "bottom 3 pixels: animated Reveal progress indicator",
+  "pptx_type": "Visual export; editable QMD supplied",
+  "proof_count": 52,
+  "submission_sent": false,
+  "files": [
+    {
+      "path": "slides/leadguard-deck.qmd",
+      "bytes": 9977,
+      "sha256": "ffd59f0694ff371dc49790e8597a5d3a2c2582cd73be11764a60b9c647066f8c"
+    },
+    {
+      "path": "slides/ucf-gold-dark.scss",
+      "bytes": 3984,
+      "sha256": "88ff98a27fc2063e6483d3c92305f97062f31296a8c75ec981609d42b3fec33a"
+    },
+    {
+      "path": "slides/leadguard-submission.pdf",
+      "bytes": 258887,
+      "sha256": "b6950081ce56be1ad88be217b5de980edcefc02675c7cd1fa8fe067895e60998"
+    },
+    {
+      "path": "slides/leadguard-submission.pptx",
+      "bytes": 2090622,
+      "sha256": "6a7b50191d7b28ebee7a6cf533099e4de8426ba47ef944546b77755ff0cda879"
+    },
+    {
+      "path": "slides/leadguard-html.zip",
+      "bytes": 1883384,
+      "sha256": "d5de67338089b807b785d2faa4c65f94804e5a90d1b6bfad3782dbe5574e5c82"
+    },
+    {
+      "path": "slides/README.md",
+      "bytes": 1339,
+      "sha256": "62d046a5b8fa1e2084fb5b0a3af343797a3e521bd692d7c2225e2f87c989ff8f"
+    },
+    {
+      "path": "submission-2026-12-02/DISCORD_POST.md",
+      "bytes": 1732,
+      "sha256": "94901b88c7aec93bdccff2407e3fbe2fc8e1066686d491a7b1388da92f8aa60a"
+    },
+    {
+      "path": "submission-2026-12-02/SUBMIT_HERE.md",
+      "bytes": 1414,
+      "sha256": "f3023d1eb637ff1ffbe6bea22b2dfbe5b9ac6ca7026572c3960242600453aac2"
+    },
+    {
+      "path": "research/article-v1/leadguard-research-article.pdf",
+      "bytes": 345860,
+      "sha256": "d9599b17b0d37029ed426bfea22600343dc31880783e830ed1797122131ab61f"
+    },
+    {
+      "path": "research/formal-residual-v1/ResidualBounds.lean",
+      "bytes": 13368,
+      "sha256": "14fe49b062af98ffb4adbd148cfb2fe3b5a3a2e45794c17496345c21e9790d09"
+    }
+  ]
+}
